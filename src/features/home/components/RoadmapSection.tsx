@@ -3,13 +3,6 @@ import { ProjectCard, ProjectCardData } from "./ProjectCard";
 
 const roadmap: ProjectCardData[] = [
   {
-    title: "Extensão Chrome — Radar",
-    status: "Beta",
-    statusColor: "bg-[#ccff00]",
-    description: "Side panel para buscar vagas e acionar o assistente de carreira com IA sem sair do navegador.",
-    tags: ["Chrome MV3", "IA"],
-  },
-  {
     title: "Sistema de Afiliados",
     status: "Em validação",
     statusColor: "bg-yellow-500",

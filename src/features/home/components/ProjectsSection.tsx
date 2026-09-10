@@ -29,6 +29,16 @@ const projects: ProjectCardData[] = [
     link: "https://radar.unificando.com.br",
     tags: ["Next.js", "MCP", "IA"],
   },
+  {
+    title: "Extensão Radar",
+    status: "No ar",
+    statusColor: "bg-green-500",
+    description:
+      "Side panel do Chrome para buscar vagas e acionar o assistente de carreira com IA sem sair do navegador. Disponível na Chrome Web Store.",
+    link: "https://chromewebstore.google.com/detail/radar-unificando-%E2%80%94-an%C3%A1lis/kcbfealbhifapbhnlbajfgefafjiobdh",
+    ctaLabel: "Instalar na Chrome Web Store",
+    tags: ["Chrome MV3", "IA", "Chrome Web Store"],
+  },
 ];
 
 export const ProjectsSection: React.FC = () => {

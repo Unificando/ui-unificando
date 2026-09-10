@@ -8,6 +8,7 @@ export type ProjectCardData = {
   description: string;
   tags: string[];
   link?: string;
+  ctaLabel?: string;
 };
 
 interface ProjectCardProps {
@@ -57,7 +58,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           rel="noopener noreferrer"
           className="text-xs font-black uppercase tracking-widest text-slate-950 inline-flex items-center gap-2 group-hover:gap-3 transition-all border-b-2 border-slate-950 pb-1"
         >
-          Acessar {project.title} <span aria-hidden="true">→</span>
+          {project.ctaLabel ?? `Acessar ${project.title}`} <span aria-hidden="true">→</span>
         </a>
       )}
     </motion.div>
