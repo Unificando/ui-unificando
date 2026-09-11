@@ -25,8 +25,8 @@ Laboratório de Projetos Autorais & IA. Criamos produtos digitais que resolvem p
 - **Extensão Radar (Chrome)** ([Chrome Web Store](https://chromewebstore.google.com/detail/radar-unificando-%E2%80%94-an%C3%A1lis/kcbfealbhifapbhnlbajfgefafjiobdh)): Side panel do Chrome para busca de vagas e assistente de carreira IA sem sair do navegador.
 
 ## DevTools (npm)
-- **prompts-unificando** ([npm](https://www.npmjs.com/package/prompts-unificando)): Biblioteca de prompts padronizados para auditoria, refatoração, testes, segurança/LGPD e SEO — agnóstica de stack e de LLM, via npx.
-- **promptcraft-unificando** ([npm](https://www.npmjs.com/package/promptcraft-unificando)): CLI que monta um prompt de Engenheiro de Prompt a partir de uma ideia crua, com pipe para Claude Code e Gemini CLI.
+- **@unificando/prompts** ([npm](https://www.npmjs.com/package/@unificando/prompts)): Biblioteca de prompts padronizados para auditoria, refatoração, testes, segurança/LGPD e SEO — agnóstica de stack e de LLM, via npx.
+- **@unificando/refina** ([npm](https://www.npmjs.com/package/@unificando/refina)): CLI que monta um prompt de Engenheiro de Prompt a partir de uma ideia crua, com pipe para Claude Code e Gemini CLI.
 
 ## Capacidades
 - **IA Aplicada**: agentes, RAG, embeddings locais e LLMs aplicados a problemas reais, com privacidade por design e custo sob controle
