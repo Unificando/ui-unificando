@@ -13,11 +13,12 @@ const projects: ProjectCardData[] = [
   },
   {
     title: "Med Unificando",
-    status: "No ar",
-    statusColor: "bg-green-500",
+    status: "Desativado",
+    statusColor: "bg-slate-400",
     description:
-      "Consulta inteligente de medicamentos intercambiáveis da ANVISA com busca semântica por IA local — e MCP Server para agentes de IA.",
-    link: "https://med.unificando.com.br",
+      "Consulta de medicamentos intercambiáveis da ANVISA com busca semântica por IA local e MCP Server. Desativado em dez/2026, em caráter preventivo; código aberto no GitHub.",
+    link: "https://github.com/renatojuniordw/med-unificando",
+    ctaLabel: "Ver no GitHub",
     tags: ["Next.js", "IA", "ANVISA", "MCP"],
   },
   {

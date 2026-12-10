@@ -24,11 +24,12 @@ export const DEVTOOLS: ProjectCardData[] = [
 export const OPEN_SERVERS: ProjectCardData[] = [
   {
     title: "MCP Med Unificando",
-    status: "No ar",
-    statusColor: "bg-green-500",
+    status: "Desativado",
+    statusColor: "bg-slate-400",
     description:
-      "Servidor MCP em produção: a base ANVISA/CMED exposta como 12 ferramentas read-only para agentes de IA (Claude, Cursor, opencode).",
-    link: "https://med.unificando.com.br/mcp",
+      "Servidor MCP desativado em dez/2026: expunha a base ANVISA/CMED como 12 ferramentas read-only para agentes de IA. Código aberto no GitHub.",
+    link: "https://github.com/renatojuniordw/med-unificando",
+    ctaLabel: "Ver no GitHub",
     tags: ["MCP", "Streamable HTTP", "Read-only"],
   },
 ];

@@ -6,7 +6,7 @@
 https://unificando.com.br
 
 ## Summary
-Laboratório de Projetos Autorais & IA. Criamos produtos digitais que resolvem problemas reais: ferramentas utilitárias (PDF Unificando), busca semântica com IA 100% local (Med Unificando) e job board com assistente de carreira IA (Radar Unificando, também com extensão para Chrome). Cada projeto no ar é uma demonstração prática do que sabemos fazer.
+Laboratório de Projetos Autorais & IA. Criamos produtos digitais que resolvem problemas reais: ferramentas utilitárias (PDF Unificando), busca semântica com IA 100% local (Med Unificando, desativado em dez/2026; código no GitHub) e job board com assistente de carreira IA (Radar Unificando, também com extensão para Chrome). Cada projeto é uma demonstração prática do que sabemos fazer.
 
 ## Páginas principais
 - [Home](https://unificando.com.br/): Landing page principal
@@ -20,7 +20,7 @@ Laboratório de Projetos Autorais & IA. Criamos produtos digitais que resolvem p
 
 ## Projetos
 - **PDF Unificando** ([pdf.unificando.com.br](https://pdf.unificando.com.br)): Suíte de 16 ferramentas PDF gratuitas com processamento efêmero — privacidade por design, sem cadastro.
-- **Med Unificando** ([med.unificando.com.br](https://med.unificando.com.br)): Busca semântica em linguagem natural sobre medicamentos intercambiáveis da ANVISA, com embeddings 100% locais (ONNX) e preços CMED.
+- **Med Unificando** (desativado em dez/2026, em caráter preventivo; [código no GitHub](https://github.com/renatojuniordw/med-unificando)): Busca semântica em linguagem natural sobre medicamentos intercambiáveis da ANVISA, com embeddings 100% locais (ONNX) e preços CMED.
 - **Radar Unificando** ([radar.unificando.com.br](https://radar.unificando.com.br)): Busca de vagas em tempo real (Gupy via MCP + InHire) com assistente de carreira IA: score ATS, currículo adaptado e recomendação de cursos.
 - **Extensão Radar (Chrome)** ([Chrome Web Store](https://chromewebstore.google.com/detail/radar-unificando-%E2%80%94-an%C3%A1lis/kcbfealbhifapbhnlbajfgefafjiobdh)): Side panel do Chrome para busca de vagas e assistente de carreira IA sem sair do navegador.
 

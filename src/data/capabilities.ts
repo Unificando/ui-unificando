@@ -82,7 +82,7 @@ export const LAB_PD_AREAS: Capability[] = [
     tag: "P&D",
     title: "Busca semântica 100% local",
     description:
-      "Embeddings no navegador, sem enviar dados para APIs externas. Já aplicado no Med Unificando.",
+      "Embeddings no navegador, sem enviar dados para APIs externas. Aplicado no Med Unificando (hoje desativado; código no GitHub).",
   },
   {
     tag: "P&D",
@@ -94,7 +94,7 @@ export const LAB_PD_AREAS: Capability[] = [
     tag: "P&D",
     title: "MCP + fontes oficiais",
     description:
-      "Integração com APIs públicas via Model Context Protocol com fallback automático — e o Med Unificando expõe seu próprio MCP Server (12 ferramentas read-only) para agentes de IA.",
+      "Integração com APIs públicas via Model Context Protocol com fallback automático — e o Med Unificando expunha seu próprio MCP Server (12 ferramentas read-only), hoje desativado.",
   },
   {
     tag: "P&D",

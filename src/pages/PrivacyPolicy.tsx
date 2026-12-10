@@ -76,7 +76,7 @@ export const PrivacyPolicy: React.FC = () => {
              ))}
           </div>
           <p className="text-sm font-black uppercase text-slate-600 italic">
-            * Os produtos do laboratório funcionam sem cadastro. No Med Unificando, as buscas por IA são processadas 100% no navegador — nenhum dado de busca é enviado a servidores ou APIs externas.
+            * Os produtos do laboratório funcionam sem cadastro. No Med Unificando (hoje desativado), as buscas por IA são processadas 100% no navegador — nenhum dado de busca é enviado a servidores ou APIs externas.
           </p>
         </div>
       ),
@@ -125,7 +125,7 @@ export const PrivacyPolicy: React.FC = () => {
       content: (
         <div className="bg-slate-950 text-white p-6 border-4 border-slate-950 shadow-[8px_8px_0px_#ccff00]">
           <p className="font-mono font-bold text-sm uppercase leading-relaxed">
-            O laboratório aplica IA com responsabilidade. NÃO utilizamos dados de usuários para treinar modelos de IA. Onde a IA é usada em nossos produtos, o processamento é local (como no Med Unificando) ou acontece através de provedores terceiros, sujeitos às políticas próprias de cada provedor.
+            O laboratório aplica IA com responsabilidade. NÃO utilizamos dados de usuários para treinar modelos de IA. Onde a IA é usada em nossos produtos, o processamento é local (como era no Med Unificando, hoje desativado) ou acontece através de provedores terceiros, sujeitos às políticas próprias de cada provedor.
           </p>
         </div>
       ),

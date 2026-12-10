@@ -47,7 +47,7 @@ Os comentários do arquivo reforçam: "Laboratory, Home e Solutions consomem est
 ### `src/constants/devtools.ts`
 
 - `DEVTOOLS: ProjectCardData[]` — cards dos pacotes npm (`@unificando/prompts`, `@unificando/refina`) com `status: "No ar"`, `statusColor: "bg-green-500"`, link e tags.
-- `OPEN_SERVERS: ProjectCardData[]` — `MCP Med Unificando` (link `https://med.unificando.com.br/mcp`).
+- `OPEN_SERVERS: ProjectCardData[]` — `MCP Med Unificando` (desativado; link para o GitHub).
 - O tipo `ProjectCardData` vem de `src/features/home/components/ProjectCard.tsx`.
 
 ### `src/constants/social.ts`
@@ -76,7 +76,7 @@ Os **ProjectCards** da Home (ex.: "PDF Unificando", "Med Unificando", "Radar Uni
 | Produto | URL | Descrição (fonte: `llms.txt`) |
 | ------- | --- | ----------------------------- |
 | PDF Unificando | https://pdf.unificando.com.br | Suíte de 16 ferramentas PDF gratuitas com processamento efêmero — privacidade por design, sem cadastro |
-| Med Unificando | https://med.unificando.com.br | Busca semântica em linguagem natural sobre medicamentos intercambiáveis da ANVISA, embeddings 100% locais (ONNX), preços CMED |
+| Med Unificando (desativado dez/2026) | https://github.com/renatojuniordw/med-unificando | Busca semântica em linguagem natural sobre medicamentos intercambiáveis da ANVISA, embeddings 100% locais (ONNX), preços CMED |
 | Radar Unificando | https://radar.unificando.com.br | Busca de vagas em tempo real (Gupy via MCP + InHire) com assistente de carreira IA: score ATS, currículo adaptado, recomendação de cursos |
 
 > Os subdomínios **não** aparecem no `sitemap.xml` do site institucional (possuem sitemaps próprios); aparecem em `llms.txt` e no conteúdo das páginas.
