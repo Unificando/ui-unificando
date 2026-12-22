@@ -1,10 +1,12 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import { NavItem, LayoutProps } from "../../types/layout";
 import { ROUTES } from "../../routes";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { WhatsAppFloating } from "../common/WhatsAppFloating";
+
+const ChatWidget = React.lazy(() => import("../common/ChatWidget"));
 
 const navItems: NavItem[] = [
   { label: "Início", path: ROUTES.HOME },
@@ -34,6 +36,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
       {!isLinksPage && <Footer />}
       {!isLinksPage && <WhatsAppFloating />}
+      {!isLinksPage && (
+        <Suspense fallback={null}>
+          <ChatWidget />
+        </Suspense>
+      )}
     </div>
   );
 };

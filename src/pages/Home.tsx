@@ -2,8 +2,10 @@ import React from "react";
 import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
 import { ROUTES } from "../routes";
+import { useHubStatus } from "../hooks/useHubStatus";
 import { DEVTOOLS, OPEN_SERVERS } from "../constants/devtools";
 import { HeroSection } from "../features/home/components/HeroSection";
+import { NeedSearch } from "../features/home/components/NeedSearch";
 import { ProjectsSection } from "../features/home/components/ProjectsSection";
 import { DevToolsSection } from "../features/home/components/DevToolsSection";
 import { RoadmapSection } from "../features/home/components/RoadmapSection";
@@ -12,7 +14,11 @@ import { SolutionsSection } from "../features/home/components/SolutionsSection";
 import { JourneySection } from "../features/home/components/JourneySection";
 import { CtaSection } from "../features/home/components/CtaSection";
 
+// Fora do componente: referência estável para o hook não refazer a busca a cada render.
+const TOOLS = [...DEVTOOLS, ...OPEN_SERVERS];
+
 export const Home: React.FC = () => {
+  const tools = useHubStatus(TOOLS);
   return (
     <PageTransition>
       <SEO
@@ -64,6 +70,7 @@ export const Home: React.FC = () => {
       />
 
       <HeroSection />
+      <NeedSearch />
       <ProjectsSection />
       <DevToolsSection
         id="devtools"
@@ -74,7 +81,7 @@ export const Home: React.FC = () => {
         }
         description="P&D publicado como open source — bibliotecas de engenharia de prompt e um servidor MCP real, abertos e em uso."
         className="py-24 md:py-32 bg-slate-100 border-b-2 border-slate-950"
-        items={[...DEVTOOLS, ...OPEN_SERVERS]}
+        items={tools}
       />
       <RoadmapSection />
       <CapabilitiesSection />

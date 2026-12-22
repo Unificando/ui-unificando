@@ -1,4 +1,4 @@
-import { ProjectCardData } from "../features/home/components/ProjectCard";
+import type { ProjectCardData } from "../features/home/components/ProjectCard";
 
 export const DEVTOOLS: ProjectCardData[] = [
   {

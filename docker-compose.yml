@@ -21,3 +21,13 @@ services:
       - /var/run:uid=101,gid=101
     cap_drop:
       - ALL
+    # Rede do hub (cortex-unificando): o nginx faz proxy do chat para hub-api:11020.
+    # Se o hub roda em outro lugar, ajuste o `set $hub` em nginx.conf e remova esta rede.
+    networks:
+      - default
+      - hub
+
+networks:
+  hub:
+    external: true
+    name: ${HUB_NETWORK:-cortex-unificando-prod_default}
