@@ -33,6 +33,7 @@ export const NeedSearch: React.FC = () => {
           <input
             value={value}
             onChange={(e) => setValue(e.target.value)}
+            name="q"
             maxLength={200}
             aria-label="O que você precisa?"
             placeholder="O que você precisa? Ex.: juntar PDFs, achar vagas..."

@@ -21,7 +21,7 @@ O site separa **conteúdo** (dados) de **apresentação** (componentes). Texto, 
 | Projetos (ProjectCard da Home) | `src/features/home/components/ProjectsSection.tsx` (ou `ProjectCard` — ver seção 4) | `src/pages/Home.tsx` |
 | DevTools npm (`@unificando/prompts`, `@unificando/refina`) | `src/constants/devtools.ts` → `DEVTOOLS` | `src/features/home/components/DevToolsSection.tsx` |
 | Servidores abertos (`MCP Med Unificando`) | `src/constants/devtools.ts` → `OPEN_SERVERS` | `DevToolsSection` |
-| WhatsApp / Instagram (número, handles) | `src/constants/social.ts` → `CONTACT_INFO`, `SOCIAL_LINKS` | Header? Footer, WhatsAppFloating, ContactForm, LinksPage |
+| WhatsApp / Instagram (número, handles) | `src/constants/social.ts` → `CONTACT_INFO`, `SOCIAL_LINKS` | Header? Footer, ContactForm, LinksPage |
 | Overlay de ruído (textura) | `src/constants/backgrounds.ts` → `NOISE_BACKGROUND` | Hero, CTA, Laboratory |
 | Rotas e caminhos | `src/routes.ts` → `ROUTES` | todo o app (navegação, SEO, sitemap indireto) |
 | Texto de navegação (Início/Laboratório/Método/Sobre) | `src/components/layout/Layout.tsx` → `navItems` | `Header` |

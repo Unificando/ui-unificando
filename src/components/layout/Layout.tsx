@@ -4,7 +4,6 @@ import { NavItem, LayoutProps } from "../../types/layout";
 import { ROUTES } from "../../routes";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { WhatsAppFloating } from "../common/WhatsAppFloating";
 
 const ChatWidget = React.lazy(() => import("../common/ChatWidget"));
 
@@ -35,7 +34,6 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       </main>
 
       {!isLinksPage && <Footer />}
-      {!isLinksPage && <WhatsAppFloating />}
       {!isLinksPage && (
         <Suspense fallback={null}>
           <ChatWidget />

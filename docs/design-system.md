@@ -118,7 +118,7 @@ Isso permitiria trocar `bg-[#ccff00]` por `bg-neon` e `shadow-[8px_8px_0px_#000]
 | Camada   | Valor | Uso                                                    |
 | -------- | ----- | ------------------------------------------------------ |
 | `z-[100]`| 100   | Skip-link "pular para conteúdo" quando focado          |
-| `z-50`   | 50    | Header fixo, Modal, WhatsAppFloating                   |
+| `z-50`   | 50    | Header fixo, Modal, ChatWidget                   |
 | `z-40`   | 40    | Menu mobile (overlay slide-in)                         |
 | `z-10`   | 10    | Conteúdo relativo (ex.: formulário acima do fundo)     |
 
@@ -139,7 +139,7 @@ Sombras são um elemento central do Brutalismo. Sempre sem `blur`, sempre com co
 | Hard Neon            | `shadow-[3px_3px_0px_#ccff00]` / `shadow-[4px_4px_0px_#ccff00]` | Destaques sobre fundo escuro (footer, ErrorBoundary) |
 | Modal / Formulário   | `shadow-[12px_12px_0px_#000]` | Caixa do ContactForm                 |
 
-Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pressionar (`focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#000]`, ex.: inputs do ContactForm) ou ampliar ao passar o mouse (`group-hover:shadow-[8px_8px_0px_#000]`, ex.: WhatsAppFloating).
+Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pressionar (`focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#000]`, ex.: inputs do ContactForm) ou ampliar ao passar o mouse (`group-hover:shadow-[8px_8px_0px_#000]`).
 
 ---
 
@@ -181,15 +181,6 @@ Local: `src/components/layout/Footer.tsx`.
 - Logo em bloco neon com sombra `shadow-[6px_6px_0px_#000] md:shadow-[8px_8px_0px_#000]`.
 - Colunas "Laboratório" (Projetos/Capacidades/Método), "Links" (Sobre/Contato/WhatsApp), ícone social Instagram (botão quadrado `border-4` com hover neon).
 - Rodapé com copyright `bg-slate-950 text-[#ccff00]`, links Privacidade/Termos, bloco `bg-slate-50 border-4` "Recife - PE" e assinatura do Renato.
-
-### 5.4 WhatsAppFloating
-
-Local: `src/components/common/WhatsAppFloating.tsx`.
-
-- `motion.a` fixo `bottom-20 md:bottom-6 right-6 z-50`, entra com `delay: 1.5, duration: 0.5` (opacity/scale/y), hover `scale 1.05 / translateY -5`.
-- Balão "FALE CONOSCO" (`bg-white border-4 shadow-hard`) revelado no hover (desktop).
-- Quadrado `w-14 h-14 md:w-16 md:h-16 bg-[#ccff00] border-4 border-slate-950` com `WhatsAppIcon` (fonte única do símbolo: `src/components/common/icons/WhatsAppIcon.tsx`, path oficial do Simple Icons).
-- Clique dispara `cta_click` com `location: "floating_button"`.
 
 ### 5.5 ContactForm
 
@@ -289,7 +280,6 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 | ------ | ------------- | ---- |
 | **Transição de página** | `AnimatePresence mode="wait"` + `Suspense` + `Routes key={location.pathname}`; páginas envolvidas em `PageTransition` (fade `0.2s linear`) | `src/router/index.tsx`, páginas |
 | **Reveal on scroll** | `motion.div initial={{opacity:0, y:20}} whileInView viewport={{once:true}} transition={{delay, duration:0.5, ease:"easeOut"}}` com stagger por índice (`delay: i * 0.05`) | grids de Laboratory e Home (capacidades/P&D) |
-| **Entrada do WhatsAppFloating** | `initial={{opacity:0, scale:0.8, y:20}} animate transition={{delay:1.5, duration:0.5}}`, hover/tap via `whileHover`/`whileTap` | `WhatsAppFloating.tsx` |
 | **Modal** | overlay fade + container `scale 0.95 / y 20 → 1 / 0`, com `AnimatePresence` para exit | `Modal.tsx` |
 | **Hover lift** | `hover:-translate-y-1 transition-transform` | logo header, cards, badges sociais |
 
@@ -315,7 +305,6 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 ### Padrões Mobile Específicos
 
 - **Header:** hamburger (até `lg`) abre painel slide-in sobre `bg-slate-950` (`transition-transform duration-300`); links grandes `text-2xl` em listra com `border-b-2 border-slate-800`.
-- **WhatsAppFloating:** balão "FALE CONOSCO" oculto em mobile (`hidden md:block`); botão posicionado mais alto (`bottom-20`) para não cobrir conteúdo/CTA.
 - **Conteúdo:** seções com `py-24 md:py-32` e grids `grid-cols-1` → `md:grid-cols-2` → `lg:grid-cols-3`.
 
 ---

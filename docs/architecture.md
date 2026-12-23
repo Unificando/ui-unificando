@@ -26,7 +26,7 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 
 ### `src/App.tsx`
 
-- Monta `Layout` (Header fixo + `<main>` com `pt-20` + Footer + WhatsAppFloating) envolvendo `AppRouter`.
+- Monta `Layout` (Header fixo + `<main>` com `pt-20` + Footer + ChatWidget) envolvendo `AppRouter`.
 - Faz **scroll-to-top** em toda mudança de rota (`useEffect` em `location.pathname` → `window.scrollTo(0, 0)`).
 
 ---
@@ -40,7 +40,7 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 | `src/routes.ts` | Constante `ROUTES` — fonte única dos caminhos. |
 | `src/router/index.tsx` | `AppRouter`: lazy loading, Suspense, AnimatePresence, tabela de rotas. |
 | `src/index.css` | Único CSS global: `@import "tailwindcss"`, Inter, smooth scroll. |
-| `src/components/common/` | Componentes transversais: `SEO`, `CtaButton`, `Modal`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`, `WhatsAppFloating`, `icons/WhatsAppIcon`. |
+| `src/components/common/` | Componentes transversais: `SEO`, `CtaButton`, `Modal`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`, `icons/WhatsAppIcon`. |
 | `src/components/layout/` | `Layout`, `Header`, `Footer` (estrutura global). |
 | `src/components/contact/` | `ContactForm` (formulário de contato + validação + envio WhatsApp). |
 | `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`, `CtaSection`. |
@@ -101,7 +101,7 @@ export const ROUTES = {
 | `*` | NotFound | 404 + SEO noindex |
 | `/servicos` | (redirect) | `<Navigate to="/laboratorio" replace />` |
 
-**Nota:** a página `/links` é renderizada **sem** `Header`, `Footer` e `WhatsAppFloating` (`Layout.tsx` verifica `location.pathname === ROUTES.LINKS`). É o único caso de layout especial.
+**Nota:** a página `/links` é renderizada **sem** `Header`, `Footer` e `ChatWidget` (`Layout.tsx` verifica `location.pathname === ROUTES.LINKS`). É o único caso de layout especial.
 
 ---
 
@@ -118,7 +118,7 @@ constants/ + data/  ──►  pages/ + features/  ──►  components/common/
   - `HelmetProvider` (metadados por página);
   - `dataLayer` do Google (via `src/utils/analytics.ts`), acessado por `window`.
   - Estado local via `useState` em componentes (formulário, menu mobile, modal).
-- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; componentes como `CtaButton`, `WhatsAppFloating` e `ContactForm` emitem eventos `cta_click`, `lead_submit`, `lead_submit_success`, `lead_submit_error`.
+- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; componentes como `CtaButton` e `ContactForm` emitem eventos `cta_click`, `lead_submit`, `lead_submit_success`, `lead_submit_error`.
 
 ---
 

@@ -384,7 +384,7 @@ const ChatWidget: React.FC = () => {
   const showCharCounter = value.length >= 350;
 
   return (
-    <div className="fixed bottom-36 right-6 z-50 flex flex-col items-end gap-3 md:bottom-24">
+    <div className="fixed bottom-20 right-6 z-50 flex flex-col items-end gap-3 md:bottom-6">
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
         {statusAnnouncement}
       </div>
