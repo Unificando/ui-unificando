@@ -7,5 +7,6 @@ export const ROUTES = {
   PRIVACY: "/privacidade",
   TERMS: "/termos",
   LINKS: "/links",
+  PROJECT_CASE: "/projetos/:slug",
   LEGACY_SERVICES: "/servicos",
 } as const;

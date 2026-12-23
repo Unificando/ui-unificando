@@ -1,0 +1,107 @@
+import React, { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ROUTES } from "../routes";
+import { SEO } from "../components/common/SEO";
+import { PageTransition } from "../components/common/PageTransition";
+import { LoadingFallback } from "../components/common/LoadingFallback";
+import { ChatMessageContent } from "../components/common/chat/ChatMessageContent";
+import { fetchCase, type Case } from "../utils/cases";
+import { NotFound } from "./NotFound";
+
+type State = { slug: string; data: Case | null } | "error";
+
+export const ProjectCase: React.FC = () => {
+  const { slug = "" } = useParams();
+  const [state, setState] = useState<State | undefined>();
+
+  useEffect(() => {
+    const ac = new AbortController();
+    fetchCase(slug, ac.signal)
+      .then((data) => setState({ slug, data }))
+      .catch(() => !ac.signal.aborted && setState("error"));
+    return () => ac.abort();
+  }, [slug]);
+
+  if (state === undefined || (state !== "error" && state.slug !== slug)) return <LoadingFallback />;
+  if (state === "error" || !state.data) return <NotFound />;
+  const c = state.data;
+
+  return (
+    <PageTransition>
+      <SEO title={`${c.title} | Unificando`} description={c.seoDescription} canonical={`/projetos/${c.slug}`} />
+      <article className="max-w-4xl mx-auto px-6 lg:px-12 py-16 md:py-24">
+        <Link to={`${ROUTES.HOME}#projetos`} className="text-xs font-black uppercase tracking-widest border-b-2 border-slate-950">
+          ← Projetos
+        </Link>
+        <span className="block mt-8 mb-4 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">{c.category}</span>
+        <h1 className="text-4xl md:text-7xl font-black text-slate-950 uppercase tracking-tighter leading-[0.9] mb-6">{c.title}</h1>
+        <div className="border-l-4 border-[#ccff00] pl-4 mb-6">
+          <ChatMessageContent text={c.tagline} />
+        </div>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {c.techs.map((t) => (
+            <span key={t} className="text-[10px] font-black uppercase tracking-widest bg-slate-950 text-white px-3 py-1">
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-6 mb-12">
+          {c.liveUrl && (
+            <a href={c.liveUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-black uppercase tracking-widest border-b-2 border-slate-950">
+              Acessar →
+            </a>
+          )}
+          {c.githubUrl && (
+            <a href={c.githubUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-black uppercase tracking-widest border-b-2 border-slate-950">
+              GitHub →
+            </a>
+          )}
+        </div>
+
+        <Block title={c.overviewTitle}>
+          <ChatMessageContent text={c.overview} />
+        </Block>
+
+        {c.features.length > 0 && (
+          <Block title={c.featuresTitle}>
+            <ul className="grid md:grid-cols-2 gap-4">
+              {c.features.map((f) => (
+                <li key={f.title} className="p-4 border-2 border-slate-950 bg-white">
+                  <h3 className="font-black uppercase tracking-tight mb-1">{f.title}</h3>
+                  <p className="text-sm text-slate-700">{f.description}</p>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
+
+        {c.caseStudy && (
+          <>
+            <Block title="Desafio">
+              <ChatMessageContent text={c.caseStudy.challenge} />
+            </Block>
+            <Block title="Solução">
+              <ChatMessageContent text={c.caseStudy.solution} />
+            </Block>
+            <Block title="Resultado">
+              <ChatMessageContent text={c.caseStudy.result} />
+            </Block>
+          </>
+        )}
+
+        {c.sections.map((s) => (
+          <Block key={s.title} title={s.title}>
+            <ChatMessageContent text={s.body} />
+          </Block>
+        ))}
+      </article>
+    </PageTransition>
+  );
+};
+
+const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <section className="mb-12">
+    <h2 className="text-2xl md:text-3xl font-black text-slate-950 uppercase tracking-tighter mb-4">{title}</h2>
+    {children}
+  </section>
+);

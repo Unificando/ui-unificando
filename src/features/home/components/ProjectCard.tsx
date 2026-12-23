@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 export type ProjectCardData = {
   title: string;
@@ -9,6 +10,7 @@ export type ProjectCardData = {
   tags: string[];
   link?: string;
   ctaLabel?: string;
+  caseSlug?: string; // preenchido quando o cortex tem case publicado do projeto
 };
 
 interface ProjectCardProps {
@@ -50,6 +52,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </span>
         ))}
       </div>
+
+      {project.caseSlug && (
+        <Link
+          to={`/projetos/${project.caseSlug}`}
+          className="mr-6 text-xs font-black uppercase tracking-widest text-slate-950 inline-flex items-center gap-2 border-b-2 border-slate-950 pb-1"
+        >
+          Ver case <span aria-hidden="true">→</span>
+        </Link>
+      )}
 
       {project.link && (
         <a

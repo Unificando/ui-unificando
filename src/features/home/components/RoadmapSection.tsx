@@ -1,6 +1,5 @@
 import React from "react";
 import { ProjectCard, ProjectCardData } from "./ProjectCard";
-import { IdeaForm } from "./IdeaForm";
 
 const roadmap: ProjectCardData[] = [
   {
@@ -53,8 +52,6 @@ export const RoadmapSection: React.FC = () => {
             <ProjectCard key={project.title} project={project} index={i} />
           ))}
         </div>
-
-        <IdeaForm />
       </div>
     </section>
   );

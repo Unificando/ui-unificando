@@ -40,6 +40,11 @@ const LinksPage = React.lazy(() =>
     default: module.LinksPage,
   })),
 );
+const ProjectCase = React.lazy(() =>
+  import("../pages/ProjectCase").then((module) => ({
+    default: module.ProjectCase,
+  })),
+);
 export const AppRouter: React.FC = () => {
   const location = useLocation();
 
@@ -59,6 +64,7 @@ export const AppRouter: React.FC = () => {
           <Route path={ROUTES.PRIVACY} element={<PrivacyPolicy />} />
           <Route path={ROUTES.TERMS} element={<TermsOfService />} />
           <Route path={ROUTES.LINKS} element={<LinksPage />} />
+          <Route path={ROUTES.PROJECT_CASE} element={<ProjectCase />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
