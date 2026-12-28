@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { PageTransition } from "../components/common/PageTransition";
 import { SEO } from "../components/common/SEO";
-import { ROUTES } from "../routes";
+import { ROUTES, SITE_URL } from "../routes";
 
 export const PrivacyPolicy: React.FC = () => {
   const sections = [
@@ -183,7 +183,7 @@ export const PrivacyPolicy: React.FC = () => {
                "@type": "ListItem",
                "position": 1,
                "name": "Início",
-               "item": "https://unificando.com.br"
+               "item": SITE_URL
              },{
                "@type": "ListItem",
                "position": 2,

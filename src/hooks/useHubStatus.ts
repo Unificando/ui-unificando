@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ProjectCardData } from "../features/home/components/ProjectCard";
+import type { ProjectCardData } from "../types/ui";
 import { applyHubStatus, fetchHubStatus } from "../utils/hubStatus";
 import { applyCases, fetchCases } from "../utils/cases";
 

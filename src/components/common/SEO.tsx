@@ -1,6 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { SEOProps } from "../../types/ui";
+import { SITE_URL } from "../../routes";
 
 export const SEO: React.FC<SEOProps> = ({
   title,
@@ -10,7 +11,7 @@ export const SEO: React.FC<SEOProps> = ({
   jsonLd,
   robots,
 }) => {
-  const siteUrl = import.meta.env.VITE_SITE_URL || "https://unificando.com.br";
+  const siteUrl = import.meta.env.VITE_SITE_URL || SITE_URL;
   const fullCanonical = canonical ? `${siteUrl}${canonical}` : siteUrl;
   const fullImage = ogImage
     ? `${siteUrl}${ogImage}`
@@ -52,8 +53,8 @@ export const SEO: React.FC<SEOProps> = ({
             "@context": "https://schema.org",
             "@type": "Organization",
             name: "Unificando",
-            url: "https://unificando.com.br",
-            logo: "https://unificando.com.br/LOGO_UNIFICANDO.svg",
+            url: SITE_URL,
+            logo: `${SITE_URL}/LOGO_UNIFICANDO.svg`,
             description:
               "Laboratório de projetos autorais, ferramentas utilitárias e soluções com inteligência artificial.",
           },

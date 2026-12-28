@@ -1,14 +1,6 @@
 import { writeFileSync } from "fs";
 
-const SITE_URL = "https://unificando.com.br";
-
-const routes = [
-  { path: "/", priority: "1.0", changeFreq: "weekly" },
-  { path: "/laboratorio", priority: "0.9", changeFreq: "monthly" },
-  { path: "/sobre", priority: "0.7", changeFreq: "monthly" },
-  { path: "/privacidade", priority: "0.3", changeFreq: "yearly" },
-  { path: "/termos", priority: "0.3", changeFreq: "yearly" },
-];
+import { SITE_URL, SITEMAP_ROUTES as routes } from "../src/routes.ts";
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

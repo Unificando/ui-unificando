@@ -1,5 +1,4 @@
-import { TITLE_TO_HUB_SLUG } from "../constants/hub.ts";
-import type { ProjectCardData } from "../features/home/components/ProjectCard";
+import type { ProjectCardData } from "../types/ui";
 
 // Cases dos projetos da vitrine, via proxy same-origin do nginx (que fixa surface=unificando).
 export type CaseCard = { slug: string };
@@ -41,7 +40,6 @@ export function fetchCase(slug: string, signal?: AbortSignal): Promise<Case | nu
 export function applyCases(cards: ProjectCardData[], items: CaseCard[]): ProjectCardData[] {
   const slugs = new Set(items.map((i) => i.slug));
   return cards.map((c) => {
-    const slug = TITLE_TO_HUB_SLUG[c.title];
-    return slugs.has(slug) ? { ...c, caseSlug: slug } : c;
+    return c.hubSlug && slugs.has(c.hubSlug) ? { ...c, caseSlug: c.hubSlug } : c;
   });
 }

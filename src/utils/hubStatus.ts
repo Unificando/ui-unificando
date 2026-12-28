@@ -1,5 +1,4 @@
-import { TITLE_TO_HUB_SLUG } from "../constants/hub.ts";
-import type { ProjectCardData } from "../features/home/components/ProjectCard";
+import type { ProjectCardData } from "../types/ui";
 
 // status do cortex (fonte da verdade) → rótulo e cor do card.
 const STATUS: Record<string, { status: string; statusColor: string }> = {
@@ -14,7 +13,7 @@ const STATUS: Record<string, { status: string; statusColor: string }> = {
 export function applyHubStatus(cards: ProjectCardData[], items: { slug: string; status: string }[]): ProjectCardData[] {
   const bySlug = new Map(items.map((i) => [i.slug, i.status]));
   return cards.map((card) => {
-    const override = STATUS[bySlug.get(TITLE_TO_HUB_SLUG[card.title]) ?? ""];
+    const override = STATUS[bySlug.get(card.hubSlug ?? "") ?? ""];
     return override ? { ...card, ...override } : card;
   });
 }

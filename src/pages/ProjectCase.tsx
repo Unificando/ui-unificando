@@ -24,7 +24,23 @@ export const ProjectCase: React.FC = () => {
   }, [slug]);
 
   if (state === undefined || (state !== "error" && state.slug !== slug)) return <LoadingFallback />;
-  if (state === "error" || !state.data) return <NotFound />;
+  if (state === "error")
+    return (
+      <PageTransition>
+        <SEO title="Case indisponível | Unificando" description="Não foi possível carregar este case agora." robots="noindex, nofollow" />
+        <div className="max-w-4xl mx-auto px-6 py-24 text-center">
+          <p className="mb-6 font-bold text-slate-950">Não consegui carregar este case agora.</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="border-4 border-slate-950 bg-[#ccff00] px-8 py-4 text-sm font-black uppercase tracking-widest"
+          >
+            Tentar de novo
+          </button>
+        </div>
+      </PageTransition>
+    );
+  if (!state.data) return <NotFound />;
   const c = state.data;
 
   return (

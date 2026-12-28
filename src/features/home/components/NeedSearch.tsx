@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { searchCards } from "../../../utils/needSearch";
-import type { ProjectCardData } from "./ProjectCard";
+import type { ProjectCardData } from "../../../types/ui";
 
 const EXAMPLES = [
   "Juntar ou comprimir PDFs",

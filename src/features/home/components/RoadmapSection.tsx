@@ -1,5 +1,6 @@
 import React from "react";
-import { ProjectCard, ProjectCardData } from "./ProjectCard";
+import { ProjectCard } from "./ProjectCard";
+import type { ProjectCardData } from "../../../types/ui";
 
 const roadmap: ProjectCardData[] = [
   {

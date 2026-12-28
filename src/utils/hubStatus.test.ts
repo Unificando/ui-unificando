@@ -2,7 +2,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { applyHubStatus } from "./hubStatus.ts";
 
-const card = (title: string, status = "No ar") => ({ title, status, statusColor: "bg-green-500", description: "", tags: [] });
+const SLUG: Record<string, string> = { "Med Unificando": "med-unificando", "MCP Med Unificando": "med-unificando", "Radar Unificando": "radar-unificando", "PDF Unificando": "pdf-unificando" };
+const card = (title: string, status = "No ar") => ({ title, hubSlug: SLUG[title], status, statusColor: "bg-green-500", description: "", tags: [] });
 
 describe("applyHubStatus", () => {
   it("o status do hub vence o do código, inclusive no card do MCP", () => {

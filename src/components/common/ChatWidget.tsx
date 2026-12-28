@@ -1,44 +1,18 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-  CHAT_LIMITS,
-  ChatRequestError,
-  sendChatFeedback,
-  streamChat,
-  type ChatSource,
-  type ChatTurn,
-} from "../../utils/chat";
+import { CHAT_LIMITS } from "../../utils/chat";
+import { useChat } from "../../hooks/useChat";
 import {
   ArrowDownIcon,
-  BookIcon,
   ChatBubbleIcon,
-  CheckIcon,
   CloseIcon,
   CollapseIcon,
-  CopyIcon,
   ExpandIcon,
-  RefreshIcon,
   SendIcon,
   StopIcon,
-  ThumbDownIcon,
-  ThumbUpIcon,
   TrashIcon,
 } from "./chat/ChatIcons";
-import { ChatMessageContent } from "./chat/ChatMessageContent";
-
-interface Message {
-  id: string;
-  role: "user" | "assistant";
-  text: string;
-  sources?: ChatSource[];
-  traceId?: string | null;
-  rating?: 1 | -1;
-  error?: boolean;
-  retryPrompt?: string;
-}
-
-const STORAGE_KEY = "unificando:tinho-chat:v1";
-const MAX_PERSISTED_MESSAGES = 30;
+import { ChatMessage } from "./chat/ChatMessage";
 
 const STARTER_PROMPTS = [
   "Quais projetos autorais o Renato já criou?",
@@ -46,91 +20,11 @@ const STARTER_PROMPTS = [
   "Me indique um artigo do blog para começar",
 ] as const;
 
-function makeId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-}
-
-function loadPersistedMessages(): Message[] {
-  try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter(
-        (m): m is Message =>
-          Boolean(m) &&
-          typeof m === "object" &&
-          (m.role === "user" || m.role === "assistant") &&
-          typeof m.text === "string" &&
-          m.text.length > 0,
-      )
-      .slice(-MAX_PERSISTED_MESSAGES)
-      .map((m) => ({
-        ...m,
-        id: typeof m.id === "string" ? m.id : makeId(),
-      }));
-  } catch {
-    return [];
-  }
-}
-
-function savePersistedMessages(messages: Message[]): void {
-  try {
-    const toStore = messages
-      .filter((m) => m.text.trim().length > 0)
-      .slice(-MAX_PERSISTED_MESSAGES);
-    if (toStore.length === 0) {
-      window.sessionStorage.removeItem(STORAGE_KEY);
-    } else {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
-    }
-  } catch {
-    // sessionStorage unavailable (private mode or quota)
-  }
-}
-
-function errorText(e: unknown): string {
-  if (e instanceof ChatRequestError) {
-    if (e.status === 429) return "Muitas perguntas seguidas. Tente de novo em instantes.";
-    if (e.status === 503) return "O assistente está indisponível no momento.";
-  }
-  return "Não consegui responder agora. Tente novamente em instantes.";
-}
-
-/** Só as fontes que a resposta cita ([n]). */
-const cited = (text: string, sources: ChatSource[]) => {
-  const used = new Set([...text.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])));
-  return sources.filter((s) => used.has(s.n));
-};
-
-const ThinkingIndicator: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion }) => (
-  <div className="flex items-center gap-2 py-0.5 text-xs font-bold uppercase tracking-wider text-slate-600">
-    <span>Tinho pensando</span>
-    <span className="inline-flex items-center gap-1" aria-hidden="true">
-      {[0, 1, 2].map((dot) => (
-        <span
-          key={dot}
-          className={`inline-block h-1.5 w-1.5 bg-slate-950 ${
-            reducedMotion ? "" : "animate-bounce"
-          }`}
-          style={reducedMotion ? undefined : { animationDelay: `${dot * 120}ms` }}
-        />
-      ))}
-    </span>
-  </div>
-);
-
 const ChatWidget: React.FC = () => {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(() => loadPersistedMessages());
   const [value, setValue] = useState("");
-  const [busy, setBusy] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
   const [statusAnnouncement, setStatusAnnouncement] = useState("");
@@ -140,7 +34,6 @@ const ChatWidget: React.FC = () => {
     n: number;
   } | null>(null);
 
-  const abortRef = useRef<AbortController | null>(null);
   const dialogRef = useRef<HTMLElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
@@ -153,15 +46,7 @@ const ChatWidget: React.FC = () => {
     window.requestAnimationFrame(() => setStatusAnnouncement(text));
   }, []);
 
-  // Abort active request on unmount
-  useEffect(() => () => abortRef.current?.abort(), []);
-
-  // Persist completed messages in sessionStorage
-  useEffect(() => {
-    if (!busy) {
-      savePersistedMessages(messages);
-    }
-  }, [messages, busy]);
+  const { messages, busy, ask, rate, stop, clear } = useChat(announce);
 
   // Smart auto-scroll: only scroll if user is already near bottom
   useEffect(() => {
@@ -254,74 +139,10 @@ const ChatWidget: React.FC = () => {
     });
   };
 
-  const patchLast = (patch: Partial<Message>) =>
-    setMessages((prev) => prev.map((m, i) => (i === prev.length - 1 ? { ...m, ...patch } : m)));
-
-  async function ask(question: string) {
-    const trimmed = question.trim();
-    if (!trimmed || busy || trimmed.length > CHAT_LIMITS.message) return;
-
-    const history: ChatTurn[] = messages
-      .filter((m) => !m.error && m.text.trim().length > 0)
-      .slice(-CHAT_LIMITS.sentHistory)
-      .map((m) => ({ role: m.role, content: m.text.slice(0, CHAT_LIMITS.historyContent) }));
-
+  function send(question: string) {
     isNearBottomRef.current = true;
     setShowScrollBottom(false);
-    setMessages((prev) => [
-      ...prev,
-      { id: makeId(), role: "user", text: trimmed },
-      { id: makeId(), role: "assistant", text: "" },
-    ]);
-
-    const ac = new AbortController();
-    abortRef.current = ac;
-    setBusy(true);
-
-    let text = "";
-    let sources: ChatSource[] = [];
-    try {
-      for await (const ev of streamChat({ message: trimmed, history }, ac.signal)) {
-        if (ev.type === "meta") patchLast({ traceId: ev.traceId });
-        else if (ev.type === "sources") sources = ev.sources;
-        else if (ev.type === "token") {
-          text += ev.text;
-          patchLast({ text });
-        } else if (ev.type === "error") throw new Error(ev.message);
-      }
-      if (!text) throw new Error("empty");
-      patchLast({ text, sources: cited(text, sources) });
-    } catch (e) {
-      if (ac.signal.aborted) {
-        patchLast({
-          text: text ? `${text}\n\n*(resposta interrompida)*` : "Resposta interrompida.",
-          error: true,
-          retryPrompt: trimmed,
-        });
-        announce("Geração da resposta interrompida.");
-      } else {
-        patchLast({
-          text: errorText(e),
-          error: true,
-          retryPrompt: trimmed,
-        });
-        announce("Erro ao obter resposta do assistente.");
-      }
-    } finally {
-      setBusy(false);
-      abortRef.current = null;
-    }
-  }
-
-  async function rate(index: number, rating: 1 | -1) {
-    const msg = messages[index];
-    if (!msg?.traceId || msg.rating) return;
-    setMessages((prev) => prev.map((m, i) => (i === index ? { ...m, rating } : m)));
-    if (await sendChatFeedback(msg.traceId, rating)) {
-      announce("Obrigado pelo feedback.");
-    } else {
-      setMessages((prev) => prev.map((m, i) => (i === index ? { ...m, rating: undefined } : m)));
-    }
+    void ask(question);
   }
 
   async function copyMessage(id: string, text: string) {
@@ -338,12 +159,10 @@ const ChatWidget: React.FC = () => {
   }
 
   function clearConversation() {
-    abortRef.current?.abort();
-    setMessages([]);
+    clear();
     setOpenSourcesIds({});
     setHighlightedSource(null);
     setShowScrollBottom(false);
-    savePersistedMessages([]);
     announce("Conversa limpa.");
     textareaRef.current?.focus({ preventScroll: true });
   }
@@ -370,7 +189,7 @@ const ChatWidget: React.FC = () => {
     const q = value.trim();
     if (!q || busy || q.length > CHAT_LIMITS.message) return;
     setValue("");
-    void ask(q);
+    send(q);
   }
 
   function handleTextareaKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
@@ -500,7 +319,7 @@ const ChatWidget: React.FC = () => {
                           <button
                             key={prompt}
                             type="button"
-                            onClick={() => void ask(prompt)}
+                            onClick={() => send(prompt)}
                             disabled={busy}
                             className="group flex min-h-11 w-full items-center justify-between gap-2 border-2 border-slate-950 bg-white px-3.5 py-2.5 text-left text-xs font-bold text-slate-950 shadow-[3px_3px_0px_#000] transition-all hover:-translate-y-0.5 hover:bg-[#ccff00] hover:shadow-[5px_5px_0px_#000] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950 disabled:opacity-50"
                           >
@@ -512,171 +331,24 @@ const ChatWidget: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  messages.map((m, i) => {
-                    const isUser = m.role === "user";
-                    const isLast = i === messages.length - 1;
-                    const isStreamingThis = !isUser && isLast && busy;
-                    const hasSources = Boolean(m.sources && m.sources.length > 0);
-                    const isSourcesOpen = Boolean(openSourcesIds[m.id]);
-
-                    return (
-                      <article
-                        key={m.id}
-                        aria-label={isUser ? "Sua mensagem" : "Resposta do Tinho"}
-                        className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
-                      >
-                        <span className="mb-1 text-[10px] font-black uppercase tracking-widest text-slate-500">
-                          {isUser ? "Você" : "Tinho"}
-                        </span>
-
-                        <div
-                          role={m.error ? "alert" : undefined}
-                          className={`max-w-[92%] border-2 border-slate-950 px-3.5 py-2.5 ${
-                            isUser
-                              ? "bg-slate-950 text-white shadow-[3px_3px_0px_#ccff00]"
-                              : m.error
-                                ? "bg-red-50 text-red-900 shadow-[3px_3px_0px_#000]"
-                                : "bg-white text-slate-900 shadow-[3px_3px_0px_#000]"
-                          }`}
-                        >
-                          {isUser ? (
-                            <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
-                              {m.text}
-                            </p>
-                          ) : !m.text ? (
-                            <ThinkingIndicator reducedMotion={prefersReducedMotion} />
-                          ) : m.error ? (
-                            <div className="space-y-2">
-                              <ChatMessageContent text={m.text} />
-                              {m.retryPrompt && !busy && (
-                                <button
-                                  type="button"
-                                  onClick={() => void ask(m.retryPrompt!)}
-                                  className="inline-flex min-h-9 items-center gap-1.5 border-2 border-slate-950 bg-white px-2.5 py-1 text-xs font-black uppercase tracking-wider text-slate-950 transition-colors hover:bg-[#ccff00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
-                                >
-                                  <RefreshIcon className="h-3.5 w-3.5" />
-                                  <span>Tentar novamente</span>
-                                </button>
-                              )}
-                            </div>
-                          ) : (
-                            <ChatMessageContent
-                              text={m.text}
-                              sources={m.sources}
-                              onCitationClick={(n) => handleCitationClick(m.id, n)}
-                            />
-                          )}
-                        </div>
-
-                        {/* Cited sources */}
-                        {!isUser && hasSources && m.sources && (
-                          <div className="mt-2 w-full max-w-[92%]">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setOpenSourcesIds((prev) => ({ ...prev, [m.id]: !prev[m.id] }))
-                              }
-                              aria-expanded={isSourcesOpen}
-                              aria-controls={`sources-list-${m.id}`}
-                              className="inline-flex min-h-8 items-center gap-1.5 border-2 border-slate-950 bg-white px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-slate-950 transition-colors hover:bg-[#ccff00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
-                            >
-                              <BookIcon className="h-3.5 w-3.5" />
-                              <span>
-                                Fontes ({m.sources.length}) {isSourcesOpen ? "−" : "+"}
-                              </span>
-                            </button>
-
-                            {isSourcesOpen && (
-                              <ul
-                                id={`sources-list-${m.id}`}
-                                className="mt-1.5 space-y-1 border-2 border-slate-950 bg-white p-2.5 text-xs"
-                              >
-                                {m.sources.map((s) => {
-                                  const isHighlighted =
-                                    highlightedSource?.messageId === m.id &&
-                                    highlightedSource.n === s.n;
-                                  return (
-                                    <li
-                                      key={s.n}
-                                      id={`source-${m.id}-${s.n}`}
-                                      className={`flex items-start gap-2 px-1.5 py-1 transition-colors ${
-                                        isHighlighted ? "bg-[#ccff00] font-bold" : ""
-                                      }`}
-                                    >
-                                      <span className="mt-0.5 inline-flex h-4 min-w-4 shrink-0 items-center justify-center border border-slate-950 bg-slate-950 px-1 font-mono text-[10px] font-black text-[#ccff00]">
-                                        {s.n}
-                                      </span>
-                                      <span className="min-w-0 leading-snug text-slate-900">
-                                        {s.title}
-                                        {s.heading ? (
-                                          <span className="text-slate-600"> — {s.heading}</span>
-                                        ) : null}
-                                      </span>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            )}
-                          </div>
-                        )}
-
-                        {/* Assistant action bar (copy + feedback) */}
-                        {!isUser && !m.error && m.text && !isStreamingThis && (
-                          <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
-                            <button
-                              type="button"
-                              onClick={() => void copyMessage(m.id, m.text)}
-                              aria-label={copiedId === m.id ? "Resposta copiada" : "Copiar resposta"}
-                              className="inline-flex min-h-8 items-center gap-1 border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold text-slate-700 transition-colors hover:border-slate-950 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
-                            >
-                              {copiedId === m.id ? (
-                                <>
-                                  <CheckIcon className="h-3.5 w-3.5 text-emerald-700" />
-                                  <span>Copiado</span>
-                                </>
-                              ) : (
-                                <>
-                                  <CopyIcon className="h-3.5 w-3.5" />
-                                  <span>Copiar</span>
-                                </>
-                              )}
-                            </button>
-
-                            {m.traceId && (
-                              <div className="inline-flex items-center gap-1" role="group" aria-label="Avaliar resposta">
-                                {m.rating ? (
-                                  <span className="px-1.5 text-[11px] font-bold text-slate-600">
-                                    Obrigado pelo feedback
-                                  </span>
-                                ) : (
-                                  <>
-                                    <button
-                                      type="button"
-                                      onClick={() => void rate(i, 1)}
-                                      aria-label="Marcar resposta como útil"
-                                      title="Resposta útil"
-                                      className="inline-flex h-8 w-8 items-center justify-center border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-950 hover:bg-[#ccff00] hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
-                                    >
-                                      <ThumbUpIcon className="h-3.5 w-3.5" />
-                                    </button>
-                                    <button
-                                      type="button"
-                                      onClick={() => void rate(i, -1)}
-                                      aria-label="Marcar resposta como pouco útil"
-                                      title="Resposta pouco útil"
-                                      className="inline-flex h-8 w-8 items-center justify-center border border-slate-300 bg-white text-slate-700 transition-colors hover:border-slate-950 hover:bg-red-100 hover:text-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
-                                    >
-                                      <ThumbDownIcon className="h-3.5 w-3.5" />
-                                    </button>
-                                  </>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </article>
-                    );
-                  })
+                  messages.map((m, i) => (
+                    <ChatMessage
+                      key={m.id}
+                      message={m}
+                      index={i}
+                      isLast={i === messages.length - 1}
+                      busy={busy}
+                      reducedMotion={prefersReducedMotion}
+                      sourcesOpen={Boolean(openSourcesIds[m.id])}
+                      highlightedN={highlightedSource?.messageId === m.id ? highlightedSource.n : null}
+                      copied={copiedId === m.id}
+                      onAsk={send}
+                      onToggleSources={() => setOpenSourcesIds((prev) => ({ ...prev, [m.id]: !prev[m.id] }))}
+                      onCitationClick={(n) => handleCitationClick(m.id, n)}
+                      onCopy={() => void copyMessage(m.id, m.text)}
+                      onRate={(idx, r) => void rate(idx, r)}
+                    />
+                  ))
                 )}
               </div>
 
@@ -720,7 +392,7 @@ const ChatWidget: React.FC = () => {
                 {busy ? (
                   <button
                     type="button"
-                    onClick={() => abortRef.current?.abort()}
+                    onClick={() => stop()}
                     aria-label="Interromper resposta"
                     className="inline-flex h-10 shrink-0 items-center gap-1.5 border-2 border-slate-950 bg-red-600 px-3 text-xs font-black uppercase tracking-wider text-white transition-transform hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
                   >

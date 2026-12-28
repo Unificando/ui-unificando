@@ -14,6 +14,7 @@ const pin = (build: (path: string, q: URLSearchParams) => string) => ({
 });
 
 export default defineConfig({
+  define: { __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
   server: {
     port: 11004,
     proxy: {

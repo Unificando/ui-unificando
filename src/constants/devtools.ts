@@ -1,8 +1,9 @@
-import type { ProjectCardData } from "../features/home/components/ProjectCard";
+import type { ProjectCardData } from "../types/ui";
 
 export const DEVTOOLS: ProjectCardData[] = [
   {
     title: "@unificando/prompts",
+    hubSlug: "prompts",
     status: "No ar",
     statusColor: "bg-green-500",
     description:
@@ -12,6 +13,7 @@ export const DEVTOOLS: ProjectCardData[] = [
   },
   {
     title: "@unificando/refina",
+    hubSlug: "refina",
     status: "No ar",
     statusColor: "bg-green-500",
     description:
@@ -24,6 +26,7 @@ export const DEVTOOLS: ProjectCardData[] = [
 export const OPEN_SERVERS: ProjectCardData[] = [
   {
     title: "MCP Med Unificando",
+    hubSlug: "med-unificando",
     status: "Desativado",
     statusColor: "bg-slate-400",
     description:

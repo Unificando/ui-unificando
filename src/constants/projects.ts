@@ -1,8 +1,12 @@
-import type { ProjectCardData } from "../features/home/components/ProjectCard";
+import type { ProjectCardData } from "../types/ui";
+
+/** Card de projeto no ar e com link (rodapé e /links). */
+export const isLive = (p: ProjectCardData) => Boolean(p.link) && p.status === "No ar";
 
 export const PROJECTS: ProjectCardData[] = [
   {
     title: "PDF Unificando",
+    hubSlug: "pdf-unificando",
     status: "No ar",
     statusColor: "bg-green-500",
     description:
@@ -12,6 +16,7 @@ export const PROJECTS: ProjectCardData[] = [
   },
   {
     title: "Med Unificando",
+    hubSlug: "med-unificando",
     status: "Desativado",
     statusColor: "bg-slate-400",
     description:
@@ -22,6 +27,7 @@ export const PROJECTS: ProjectCardData[] = [
   },
   {
     title: "Radar Unificando",
+    hubSlug: "radar-unificando",
     status: "No ar",
     statusColor: "bg-green-500",
     description:
@@ -31,6 +37,7 @@ export const PROJECTS: ProjectCardData[] = [
   },
   {
     title: "Extensão Radar",
+    hubSlug: "radar-unificando-extension",
     status: "No ar",
     statusColor: "bg-green-500",
     description:

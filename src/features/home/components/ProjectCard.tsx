@@ -2,16 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
-export type ProjectCardData = {
-  title: string;
-  status: string;
-  statusColor: string;
-  description: string;
-  tags: string[];
-  link?: string;
-  ctaLabel?: string;
-  caseSlug?: string; // preenchido quando o cortex tem case publicado do projeto
-};
+import type { ProjectCardData } from "../../../types/ui";
 
 interface ProjectCardProps {
   project: ProjectCardData;

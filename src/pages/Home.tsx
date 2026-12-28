@@ -1,7 +1,7 @@
 import React from "react";
 import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
-import { ROUTES } from "../routes";
+import { ROUTES, SITE_URL } from "../routes";
 import { useHubStatus } from "../hooks/useHubStatus";
 import { DEVTOOLS, OPEN_SERVERS } from "../constants/devtools";
 import { HeroSection } from "../features/home/components/HeroSection";
@@ -28,19 +28,19 @@ export const Home: React.FC = () => {
           "@graph": [
             {
               "@type": "WebSite",
-              "@id": "https://unificando.com.br/#website",
+              "@id": `${SITE_URL}/#website`,
               "name": "Unificando",
-              "url": "https://unificando.com.br",
+              "url": SITE_URL,
               "datePublished": "2024-01-01",
-              "dateModified": "2026-12-28",
+              "dateModified": __BUILD_DATE__,
             },
             {
               "@type": "Organization",
-              "@id": "https://unificando.com.br/#organization",
+              "@id": `${SITE_URL}/#organization`,
               "name": "Unificando",
               "description": "Laboratório de Projetos Autorais & IA — ferramentas utilitárias, sistemas com inteligência artificial e produtos digitais.",
-              "url": "https://unificando.com.br",
-              "logo": "https://unificando.com.br/LOGO_UNIFICANDO.svg",
+              "url": SITE_URL,
+              "logo": `${SITE_URL}/LOGO_UNIFICANDO.svg`,
               "founder": {
                 "@type": "Person",
                 "name": "Renato Bezerra",
