@@ -18,11 +18,9 @@ Os testes usam o **runner de testes nativo do Node** (`node:test`) — **não** 
 
 | Arquivo | Módulo testado | Cobertura |
 | ------- | -------------- | --------- |
-| `src/utils/validators.test.ts` | `validatePhone` (`src/utils/validators.ts`) | Formatação de telefone BR/internacional: com DDI `+55`, fallback sem `+`, comprimento mínimo, casos inválidos (curtos, vazios) |
-| `src/hooks/useContactValidation.test.ts` | `useContactValidation` (`src/hooks/useContactValidation.ts`) | Validação do formulário de contato: nome vazio, challenge vazio, nome < 3 caracteres, whatsapp inválido, dados válidos com/sem whatsapp. O hook é chamado dentro de cada `it` (evita violar regra de hooks) |
 | `src/utils/analytics.test.ts` | `pushDataLayer` / `trackCtaClick` (`src/utils/analytics.ts`) | Inicialização do `window.dataLayer`, push de eventos, acúmulo, comportamento sem `window` (SSR) e evento `cta_click` com label/location/to. Simula `window` via `Object.defineProperty(globalThis, "window", ...)` |
 
-**Total:** 15 casos (4 + 6 + 5). A auditoria de engenharia de 2026-09-03 registrou **100% de cobertura line/branch** nesses módulos de lógica — os testes cobrem todos os ramos (branches) das funções.
+**Total:** 17 casos. A auditoria de engenharia de 2026-09-03 registrou **100% de cobertura line/branch** nesses módulos de lógica — os testes cobrem todos os ramos (branches) das funções.
 
 ---
 

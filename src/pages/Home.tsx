@@ -34,12 +34,7 @@ export const Home: React.FC = () => {
               "name": "Unificando",
               "url": "https://unificando.com.br",
               "datePublished": "2024-01-01",
-              "dateModified": "2026-09-02",
-              "potentialAction": {
-                "@type": "SearchAction",
-                target: "https://unificando.com.br/search?q={search_term_string}",
-                "query-input": "required name=search_term_string",
-              },
+              "dateModified": "2026-12-28",
             },
             {
               "@type": "Organization",
@@ -47,7 +42,13 @@ export const Home: React.FC = () => {
               "name": "Unificando",
               "description": "Laboratório de Projetos Autorais & IA — ferramentas utilitárias, sistemas com inteligência artificial e produtos digitais.",
               "url": "https://unificando.com.br",
-              "logo": "https://unificando.com.br/assets/img/LOGO_UNIFICANDO.svg",
+              "logo": "https://unificando.com.br/LOGO_UNIFICANDO.svg",
+              "founder": {
+                "@type": "Person",
+                "name": "Renato Bezerra",
+                "url": "https://renatobezerra.com.br",
+                "jobTitle": "Engenheiro de Software",
+              },
 
               "address": {
                 "@type": "PostalAddress",

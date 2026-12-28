@@ -8,8 +8,6 @@ const routes = [
   { path: "/laboratorio", priority: "0.9", changeFreq: "monthly" },
   { path: "/metodo-unificando", priority: "0.8", changeFreq: "monthly" },
   { path: "/sobre", priority: "0.7", changeFreq: "monthly" },
-  { path: "/contato", priority: "0.8", changeFreq: "monthly" },
-  { path: "/links", priority: "0.5", changeFreq: "monthly" },
   { path: "/privacidade", priority: "0.3", changeFreq: "yearly" },
   { path: "/termos", priority: "0.3", changeFreq: "yearly" },
 ];

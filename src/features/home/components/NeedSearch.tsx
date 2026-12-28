@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import { ROUTES } from "../../../routes";
+import { SOCIAL_LINKS } from "../../../constants/social";
 import { searchCards } from "../../../utils/needSearch";
 import type { ProjectCardData } from "./ProjectCard";
 
@@ -80,7 +79,7 @@ export const NeedSearch: React.FC = () => {
           maxLength={200}
           aria-label="Descreva o que você precisa fazer"
           placeholder="Descreva o que você precisa fazer..."
-          className="flex-1 bg-white border-4 border-slate-950 px-4 py-3 text-base font-medium text-slate-950 outline-none focus:bg-[#ccff00]/20"
+          className="flex-1 bg-white border-4 border-slate-950 px-4 py-3 text-base font-medium text-slate-950 outline-none focus:bg-[#ccff00]/20 focus-visible:ring-4 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
         />
         <button
           type="submit"
@@ -117,9 +116,10 @@ export const NeedSearch: React.FC = () => {
             <p className="font-medium text-slate-700">
               Nenhum projeto encontrado para “{lastQuery}”. Hoje temos ferramentas de PDF, busca de vagas e devtools de IA.
             </p>
-            <Link to={ROUTES.CONTACT} className={linkCls}>
-              Falar sobre uma ideia →
-            </Link>
+            <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className={linkCls}>
+              Falar sobre uma ideia no WhatsApp →
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
           </div>
         )}
 

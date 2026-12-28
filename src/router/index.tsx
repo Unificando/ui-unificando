@@ -19,9 +19,6 @@ const HowItWorks = React.lazy(() =>
 const About = React.lazy(() =>
   import("../pages/About").then((module) => ({ default: module.About })),
 );
-const Contact = React.lazy(() =>
-  import("../pages/Contact").then((module) => ({ default: module.Contact })),
-);
 const NotFound = React.lazy(() =>
   import("../pages/NotFound").then((module) => ({ default: module.NotFound })),
 );
@@ -60,7 +57,10 @@ export const AppRouter: React.FC = () => {
           />
           <Route path={ROUTES.HOW_IT_WORKS} element={<HowItWorks />} />
           <Route path={ROUTES.ABOUT} element={<About />} />
-          <Route path={ROUTES.CONTACT} element={<Contact />} />
+          <Route
+            path={ROUTES.LEGACY_CONTACT}
+            element={<Navigate to={ROUTES.HOME} replace />}
+          />
           <Route path={ROUTES.PRIVACY} element={<PrivacyPolicy />} />
           <Route path={ROUTES.TERMS} element={<TermsOfService />} />
           <Route path={ROUTES.LINKS} element={<LinksPage />} />

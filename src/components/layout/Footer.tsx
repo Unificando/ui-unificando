@@ -27,10 +27,11 @@ export const Footer: React.FC = () => {
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Instagram (abre em nova aba)"
               className="bg-slate-950 text-[#ccff00] hover:bg-[#ccff00] hover:text-slate-950 w-12 h-12 md:w-16 md:h-16 flex items-center justify-center transition-colors border-4 border-slate-950 shadow-[3px_3px_0px_#000] md:shadow-[4px_4px_0px_#000] hover:-translate-y-1 hover:shadow-[6px_6px_0px_#000]"
             >
               <svg
+                aria-hidden="true"
                 className="w-6 h-6 md:w-8 md:h-8 fill-current"
                 viewBox="0 0 24 24"
               >
@@ -47,23 +48,15 @@ export const Footer: React.FC = () => {
             <li>
               <Link
                 to={ROUTES.LAB}
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-1"
+                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-2"
               >
                 PROJETOS
               </Link>
             </li>
             <li>
               <Link
-                to={ROUTES.LAB}
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-1"
-              >
-                CAPACIDADES
-              </Link>
-            </li>
-            <li>
-              <Link
                 to={ROUTES.HOW_IT_WORKS}
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-1"
+                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-2"
               >
                 MÉTODO
               </Link>
@@ -78,17 +71,9 @@ export const Footer: React.FC = () => {
             <li>
               <Link
                 to={ROUTES.ABOUT}
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-1"
+                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-2"
               >
                 SOBRE
-              </Link>
-            </li>
-            <li>
-              <Link
-                to={ROUTES.CONTACT}
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-1"
-              >
-                CONTATO
               </Link>
             </li>
             <li>
@@ -96,9 +81,10 @@ export const Footer: React.FC = () => {
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-1"
+                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-2"
               >
                 WHATSAPP
+                <span className="sr-only"> (abre em nova aba)</span>
               </a>
             </li>
           </ul>
@@ -108,7 +94,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-24 pt-8 border-t-4 border-slate-950 text-xs font-black uppercase tracking-widest flex flex-col md:flex-row justify-between items-center gap-6">
         <p className="bg-slate-950 text-[#ccff00] px-4 py-2 border-2 border-slate-950">
           © {new Date().getFullYear()} UNIFICANDO. TODOS OS DIREITOS
-          RESERVADOS.
+          RESERVADOS. • RECIFE - PE
         </p>
         <div className="flex gap-8">
           <Link
@@ -125,10 +111,6 @@ export const Footer: React.FC = () => {
           </Link>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-8 py-8 bg-slate-50 border-4 border-slate-950 text-[10px] font-mono text-slate-800 text-center uppercase font-bold text-balance">
-        <p>UNIFICANDO © {new Date().getFullYear()} • RECIFE - PE</p>
-      </div>
-
       <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-6 text-center">
         <a
           href="https://renatobezerra.com.br"
@@ -137,6 +119,7 @@ export const Footer: React.FC = () => {
           className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-600 hover:text-slate-950 transition-colors inline-block border border-slate-200 px-3 py-1"
         >
           Construído por Renato Bezerra → Engenheiro de Software & IA
+          <span className="sr-only"> (abre em nova aba)</span>
         </a>
       </div>
     </footer>

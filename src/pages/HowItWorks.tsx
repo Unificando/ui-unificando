@@ -155,7 +155,7 @@ export const HowItWorks: React.FC = () => {
             Projetos autorais, produtos utilitários ou sistemas com IA — o processo é o mesmo.
           </p>
 
-          <CtaButton label="Quero falar de uma ideia" />
+          <CtaButton label="Quero falar de uma ideia" variant="dark" trackingLocation="method_cta" />
         </div>
       </section>
 

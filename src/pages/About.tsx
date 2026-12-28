@@ -2,7 +2,10 @@ import React from "react";
 
 import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
+import { Link } from "react-router-dom";
 import { ROUTES } from "../routes";
+import { SOCIAL_LINKS } from "../constants/social";
+import { trackCtaClick } from "../utils/analytics";
 
 export const About: React.FC = () => {
   return (
@@ -16,7 +19,7 @@ export const About: React.FC = () => {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           "datePublished": "2024-01-01",
-          "dateModified": "2026-03-12",
+          "dateModified": "2026-12-28",
           "mainEntity": {
             "@id": "https://unificando.com.br/#organization",
             "@type": "Organization",
@@ -24,7 +27,7 @@ export const About: React.FC = () => {
             "foundingDate": "2024",
             "description": "Laboratório de projetos autorais, ferramentas utilitárias e sistemas com inteligência artificial.",
             "url": "https://unificando.com.br",
-            "logo": "https://unificando.com.br/assets/img/LOGO_UNIFICANDO.svg",
+            "logo": "https://unificando.com.br/LOGO_UNIFICANDO.svg",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Recife",
@@ -74,10 +77,10 @@ export const About: React.FC = () => {
                 O QUE SOMOS
               </div>
 
-              <h3 className="text-4xl lg:text-5xl font-black text-slate-950 mb-8 uppercase tracking-tighter leading-[0.9]">
+              <h2 className="text-4xl lg:text-5xl font-black text-slate-950 mb-8 uppercase tracking-tighter leading-[0.9]">
                 LABORATÓRIO DE <br />
                 <span className="block mt-2 bg-white px-2 border-4 border-slate-950 shadow-[4px_4px_0px_#000] w-max">PRODUTOS.</span>
-              </h3>
+              </h2>
 
               <div className="space-y-6 text-slate-950 font-mono font-bold uppercase leading-relaxed text-sm">
                 <p>
@@ -149,7 +152,7 @@ export const About: React.FC = () => {
                 id: "03",
                 title: "SUPORTE REAL",
                 description:
-                  "Problemas acontecem. Quando acontecerem, você fala com pessoas, não com filas infinitas.",
+                  "Problemas acontecem. Quando acontecerem, você fala direto com quem construiu, sem filas infinitas.",
               },
             ].map((principle, index) => (
               <div
@@ -198,7 +201,26 @@ export const About: React.FC = () => {
             className="inline-block bg-[#ccff00] text-slate-950 px-8 py-4 text-xs font-black uppercase tracking-[0.2em] hover:bg-white transition-all border-2 border-[#ccff00] shadow-[6px_6px_0px_#fff]"
           >
             CONHECER RENATO →
+            <span className="sr-only"> (abre em nova aba)</span>
           </a>
+          <div className="mt-16 pt-12 border-t border-slate-800 flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to={ROUTES.LAB}
+              className="inline-block bg-white text-slate-950 px-8 py-4 text-xs font-black uppercase tracking-[0.2em] hover:bg-[#ccff00] transition-all border-2 border-white"
+            >
+              VER PROJETOS
+            </Link>
+            <a
+              href={SOCIAL_LINKS.whatsapp}
+              onClick={() => trackCtaClick({ label: "Falar no WhatsApp", location: "about_footer", to: "external_whatsapp" })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block border-2 border-white text-white px-8 py-4 text-xs font-black uppercase tracking-[0.2em] hover:bg-white hover:text-slate-950 transition-all"
+            >
+              FALAR NO WHATSAPP
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+          </div>
         </div>
       </section>
     </PageTransition>

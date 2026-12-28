@@ -45,7 +45,7 @@ export const JourneySection: React.FC = () => {
           Projetos autorais, produtos utilitários ou sistemas com IA — o processo é o mesmo.
         </p>
 
-        <CtaButton />
+        <CtaButton trackingLocation="home_journey" />
       </div>
     </section>
   );

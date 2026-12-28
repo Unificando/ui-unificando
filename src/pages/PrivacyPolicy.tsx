@@ -25,7 +25,7 @@ export const PrivacyPolicy: React.FC = () => {
           </li>
           <li className="flex items-start gap-3">
             <span className="bg-slate-950 text-[#ccff00] px-2 border-2 border-slate-950 font-black">✓</span>
-            <span>Pessoas que entram em contato pelo formulário, e-mail ou WhatsApp.</span>
+            <span>Pessoas que entram em contato por e-mail ou WhatsApp.</span>
           </li>
         </ul>
       ),
@@ -65,7 +65,7 @@ export const PrivacyPolicy: React.FC = () => {
           <p>Os dados coletados variam conforme o produto utilizado e podem incluir:</p>
           <div className="grid sm:grid-cols-2 gap-4">
              {[
-               "Nome e WhatsApp (apenas via contato)",
+               "Nome e telefone (quando você chama no WhatsApp)",
                "Dados de navegação e analytics (GA4, Meta Pixel)",
                "Dados técnicos (IP, navegador, data e hora)",
                "Arquivos enviados ao PDF Unificando (processamento efêmero)",
@@ -86,7 +86,6 @@ export const PrivacyPolicy: React.FC = () => {
       content: (
         <div className="flex flex-wrap gap-4">
           {[
-            "Formulário de contato",
             "Cookies de analytics e publicidade",
             "Uploads efêmeros de arquivos",
             "Logs de segurança e infraestrutura",

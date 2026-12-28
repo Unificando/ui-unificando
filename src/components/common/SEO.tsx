@@ -15,7 +15,7 @@ export const SEO: React.FC<SEOProps> = ({
   const fullCanonical = canonical ? `${siteUrl}${canonical}` : siteUrl;
   const fullImage = ogImage
     ? `${siteUrl}${ogImage}`
-    : `${siteUrl}/og-image.svg`;
+    : `${siteUrl}/og-image.png`;
 
   const defaultKeywords = "Unificando, laboratório digital, projetos autorais, IA aplicada, ferramentas utilitárias, produtos digitais, P&D, inteligência artificial, desenvolvimento de produto, Recife";
 
@@ -25,11 +25,11 @@ export const SEO: React.FC<SEOProps> = ({
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords || defaultKeywords} />
-      <link rel="canonical" href={fullCanonical} />
+      {!robots?.includes("noindex") && <link rel="canonical" href={fullCanonical} />}
       {robots ? <meta name="robots" content={robots} /> : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />}
 
       {/* AI Crawlers */}
-      <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large" />
+      {!robots?.includes("noindex") && <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large" />}
       <meta name="chatgpt" content="all" />
       <meta name="ai-crawler" content="all" />
       <link rel="llms" href="/llms.txt" title="AI Discovery" type="text/plain" />
@@ -40,6 +40,9 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={fullCanonical} />
       <meta property="og:image" content={fullImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content="Unificando — laboratório de projetos autorais e IA" />
       <meta property="og:site_name" content="Unificando" />
       <meta property="og:locale" content="pt_BR" />
 
@@ -56,7 +59,7 @@ export const SEO: React.FC<SEOProps> = ({
             "@type": "Organization",
             name: "Unificando",
             url: "https://unificando.com.br",
-            logo: "https://unificando.com.br/assets/img/LOGO_UNIFICANDO.svg",
+            logo: "https://unificando.com.br/LOGO_UNIFICANDO.svg",
             description:
               "Laboratório de projetos autorais, ferramentas utilitárias e soluções com inteligência artificial.",
           },

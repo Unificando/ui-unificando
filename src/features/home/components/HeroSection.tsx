@@ -1,12 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../../routes";
+import { SOCIAL_LINKS } from "../../../constants/social";
+import { trackCtaClick } from "../../../utils/analytics";
 import { NOISE_BACKGROUND } from "../../../constants/backgrounds";
 
 export const HeroSection: React.FC = () => {
-  const navigate = useNavigate();
-
   return (
     <section className="relative pt-24 pb-12 md:pt-48 md:pb-32 overflow-hidden bg-slate-950 text-white selection:bg-[#ccff00] selection:text-slate-950">
       <div
@@ -54,31 +52,27 @@ export const HeroSection: React.FC = () => {
             >
               <span className="flex items-center gap-3">
                 VER PROJETOS
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
                 </svg>
               </span>
             </motion.button>
 
-            <motion.button
+            <motion.a
+              href={SOCIAL_LINKS.whatsapp}
+              onClick={() => trackCtaClick({ label: "Falar sobre um projeto", location: "home_hero", to: "external_whatsapp" })}
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => navigate(ROUTES.CONTACT)}
               className="border-2 border-white text-white px-6 py-4 md:px-10 md:py-6 text-sm md:text-base font-black uppercase tracking-[0.2em] hover:bg-white hover:text-slate-950 transition-all"
               style={{ borderRadius: "1px" }}
             >
               FALAR SOBRE UM PROJETO
-            </motion.button>
+              <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
+            </motion.a>
           </div>
 
-          <div className="text-sm border-t border-slate-900 pt-6 md:pt-8 max-w-xl">
-            <a
-              href="#projetos"
-              className="text-slate-500 uppercase tracking-widest font-bold text-[10px] hover:text-white transition-colors duration-300 flex items-center gap-2 w-max"
-            >
-              ↓ Conhecer projetos
-            </a>
-          </div>
         </motion.div>
       </div>
     </section>

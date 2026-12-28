@@ -13,7 +13,6 @@ Laboratório de Projetos Autorais & IA. Criamos produtos digitais que resolvem p
 - [Laboratório](https://unificando.com.br/laboratorio): Capacidades, stack e frentes de P&D
 - [Método](https://unificando.com.br/metodo-unificando): Processo de trabalho (prototipação → validação → deploy)
 - [Sobre](https://unificando.com.br/sobre): Manifesto e princípios
-- [Contato](https://unificando.com.br/contato): Formulário de contato
 - [Links](https://unificando.com.br/links): Todos os canais
 - [Privacidade](https://unificando.com.br/privacidade): Política LGPD
 - [Termos](https://unificando.com.br/termos): Termos de uso

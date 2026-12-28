@@ -54,12 +54,7 @@ O design da Unificando segue o estilo **Neo-Brutalista**, caracterizado por:
 | Cor            | Valor      | Uso                                                        |
 | -------------- | ---------- | ---------------------------------------------------------- |
 | `red-500`      | `#ef4444`  | Blocos "o que não somos"/alertas (About)                   |
-| `red-600`      | `#dc2626`  | Ícones/estado de erro no Modal, asterisco obrigatório      |
-| `green-500`    | `#22c55e`  | Indicador "No ar" (status de projetos), ponto "resposta 24h" |
-| `green-600`    | `#16a34a`  | Estado de sucesso no Modal                                 |
-| `green-700`    | `#15803d`  | Hover do botão de sucesso no Modal                         |
-| `yellow-600`   | `#ca8a04`  | Estado warning no Modal                                    |
-| `WhatsApp Green` | `#25D366` | Botão "ENVIAR MENSAGEM" do formulário de contato (hover `#1ebd5a`) |
+| `green-500`    | `#22c55e`  | Indicador "No ar" (status de projetos) |
 
 > **Regra de ouro:** `purple`/`violet`/`indigo` são **proibidos** no projeto.
 > O código ainda contém usos residuais de indigo (ver "Divergências conhecidas" na seção 10) que devem ser removidos em manutenções futuras — não os replique.
@@ -118,9 +113,9 @@ Isso permitiria trocar `bg-[#ccff00]` por `bg-neon` e `shadow-[8px_8px_0px_#000]
 | Camada   | Valor | Uso                                                    |
 | -------- | ----- | ------------------------------------------------------ |
 | `z-[100]`| 100   | Skip-link "pular para conteúdo" quando focado          |
-| `z-50`   | 50    | Header fixo, Modal, ChatWidget                   |
+| `z-50`   | 50    | Header fixo, ChatWidget                   |
 | `z-40`   | 40    | Menu mobile (overlay slide-in)                         |
-| `z-10`   | 10    | Conteúdo relativo (ex.: formulário acima do fundo)     |
+| `z-10`   | 10    | Conteúdo relativo (ex.: conteúdo acima do fundo)     |
 
 > O antigo `z-30` (sticky summary do extinto configurador de planos) não existe mais — o site atual não tem página de planos.
 
@@ -137,9 +132,8 @@ Sombras são um elemento central do Brutalismo. Sempre sem `blur`, sempre com co
 | Hard Sm (preto)      | `shadow-[2px_2px_0px_#000]` | Elementos menores, labels               |
 | Hard White           | `shadow-[4px_4px_0px_#fff]` (logo) / `shadow-[6px_6px_0px_#fff]` (CtaButton) | Destaques neon sobre fundo claro |
 | Hard Neon            | `shadow-[3px_3px_0px_#ccff00]` / `shadow-[4px_4px_0px_#ccff00]` | Destaques sobre fundo escuro (footer, ErrorBoundary) |
-| Modal / Formulário   | `shadow-[12px_12px_0px_#000]` | Caixa do ContactForm                 |
 
-Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pressionar (`focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#000]`, ex.: inputs do ContactForm) ou ampliar ao passar o mouse (`group-hover:shadow-[8px_8px_0px_#000]`).
+Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pressionar (`focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#000]`) ou ampliar ao passar o mouse (`group-hover:shadow-[8px_8px_0px_#000]`).
 
 ---
 
@@ -149,7 +143,7 @@ Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pres
 
 ### 5.1 CtaButton (único primitivo)
 
-Local: `src/components/common/CtaButton.tsx`. Navega para `/contato` e dispara analytics `cta_click` quando `trackingLabel` é passado.
+Local: `src/components/common/CtaButton.tsx`. É um link para o WhatsApp (`SOCIAL_LINKS.whatsapp`, nova aba) e sempre dispara `cta_click`; `variant="dark"` para uso sobre fundo lima.
 
 ```tsx
 // Props: label (default "Vamos construir algo?"), size ("md" | "lg"), className, trackingLabel, trackingLocation
@@ -179,28 +173,8 @@ Local: `src/components/layout/Footer.tsx`.
 
 - Fundo `bg-white`, separador `border-t-8 border-slate-950`, grid `grid-cols-2 md:grid-cols-4`.
 - Logo em bloco neon com sombra `shadow-[6px_6px_0px_#000] md:shadow-[8px_8px_0px_#000]`.
-- Colunas "Laboratório" (Projetos/Capacidades/Método), "Links" (Sobre/Contato/WhatsApp), ícone social Instagram (botão quadrado `border-4` com hover neon).
+- Colunas "Laboratório" (Projetos/Capacidades/Método), "Links" (Sobre/WhatsApp), ícone social Instagram (botão quadrado `border-4` com hover neon).
 - Rodapé com copyright `bg-slate-950 text-[#ccff00]`, links Privacidade/Termos, bloco `bg-slate-50 border-4` "Recife - PE" e assinatura do Renato.
-
-### 5.5 ContactForm
-
-Local: `src/components/contact/ContactForm.tsx`.
-
-- Caixa `bg-white p-8 md:p-12 border-4 border-slate-950 shadow-[12px_12px_0px_#000] max-w-lg`, com tag decorativa "//" no canto.
-- Inputs brutalistas: `border-4 border-slate-950 px-5 py-4 font-black uppercase`, foco com "afundamento" (`focus:translate-*` + sombra reduzida).
-- Honeypot `company` (campo escondido) para bots.
-- Validação via `useContactValidation` (ver `docs/testing.md`); erros abrem `Modal` com `type: warning`.
-- Envio redireciona para o WhatsApp (`SOCIAL_LINKS.whatsapp` + mensagem `wa.me`), disparando `lead_submit` / `lead_submit_success` / `lead_submit_error` no dataLayer.
-- Botão principal `bg-[#25D366]` (WhatsApp green), hover `#1ebd5a` com "afundamento".
-- Selo "RESPOSTA EM ATÉ 24H" com ponto verde `animate-pulse`.
-
-### 5.6 Modal
-
-Local: `src/components/common/Modal.tsx`.
-
-- **Divergência:** o Modal **não segue o brutalist** — usa `rounded-2xl`, `shadow-2xl`, ícones circulares coloridos (`bg-green-100`, `bg-red-100`, `bg-yellow-100`) e botão `rounded-xl`. É um componente de feedback (success/error/warning) usado pelo ContactForm.
-- Pontos fortes de acessibilidade: `role="dialog" aria-modal`, `tabIndex={-1}` + foco no open, focus trap (Tab circula), fecha com `Escape`, restaura foco ao elemento que abriu, trava scroll do body.
-- A referência brutalista desejada para uma futura reformulação está na seção 11.
 
 ### 5.7 LoadingFallback
 
@@ -280,7 +254,6 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 | ------ | ------------- | ---- |
 | **Transição de página** | `AnimatePresence mode="wait"` + `Suspense` + `Routes key={location.pathname}`; páginas envolvidas em `PageTransition` (fade `0.2s linear`) | `src/router/index.tsx`, páginas |
 | **Reveal on scroll** | `motion.div initial={{opacity:0, y:20}} whileInView viewport={{once:true}} transition={{delay, duration:0.5, ease:"easeOut"}}` com stagger por índice (`delay: i * 0.05`) | grids de Laboratory e Home (capacidades/P&D) |
-| **Modal** | overlay fade + container `scale 0.95 / y 20 → 1 / 0`, com `AnimatePresence` para exit | `Modal.tsx` |
 | **Hover lift** | `hover:-translate-y-1 transition-transform` | logo header, cards, badges sociais |
 
 ### 6.2 Diretrizes (convenções)
@@ -288,7 +261,7 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 - **Easing de entrada:** `ease: "easeOut"` (equivalente a `[0.23, 1, 0.32, 1]`).
 - **Easing de saída:** `[0.4, 0, 1, 1]` (In).
 - **Durações:** `0.2s` para micro-interações e transições de página; `0.4–0.5s` para reveals de seção.
-- **Sem loops decorativos:** não há shimmer; `animate-pulse` é usado pontualmente (sinal "resposta 24h", pontos de status "No ar").
+- **Sem loops decorativos:** não há shimmer; `animate-pulse` é usado pontualmente (pontos de status "No ar").
 - **Grain/textura:** overlay de ruído SVG via `feTurbulence` (data-URI) com `mix-blend-overlay`, centralizado em `src/constants/backgrounds.ts` (`NOISE_BACKGROUND`), reutilizado em Hero, CTA e Laboratory.
 
 ---
@@ -326,12 +299,7 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 
 ### 9.1 Erro (Danger)
 
-- **Cor de facto:** `red-500`/`red-600` (Tailwind) — ex.: bloco "o que não somos" com sombra `[4px_4px_0px_#ef4444]` (About), ícone/botão do Modal em `bg-red-600`.
-- **Estética:** bordas pretas grossas sobre vermelho, texto `slate-950`/branco.
-
-### 9.2 Sucesso
-
-- **Cor de facto:** `green-600` (Modal), `green-500` (status "No ar"), `#25D366` (botão WhatsApp do formulário).
+- **Cor de facto:** `red-500`/`red-600` (Tailwind) — ex.: bloco "o que não somos" com sombra `[4px_4px_0px_#ef4444]` (About), `#25D366` (WhatsApp).
 - **Estética:** blocos sólidos com borda `border-4 border-slate-950` e sombra hard.
 
 ### 9.3 Loading (Skeletons / spinners)
@@ -342,9 +310,9 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 ### 9.4 Acessibilidade (Focus States)
 
 - **Skip link:** link "PULAR PARA O CONTEÚDO" (`sr-only focus:not-sr-only`, `z-[100]`, fundo branco, borda), em `Layout.tsx`.
-- **Ring/foco:** preferir `focus:outline-none` + sombra/borda que "afunda" (inputs do ContactForm) ou borda visível; o padrão `ring-4 ring-slate-950 ring-offset-2 ring-offset-[#ccff00]` é a referência desejada.
+- **Ring/foco:** preferir `focus:outline-none` + sombra/borda que "afunda" ou borda visível; o padrão `ring-4 ring-slate-950 ring-offset-2 ring-offset-[#ccff00]` é a referência desejada.
 - **Contraste:** texto sobre neon usa `slate-950`; texto sobre fundo escuro usa branco ou `#ccff00`.
-- **ARIA:** Header usa `aria-label`/`aria-expanded`/`aria-controls` no hamburger; Modal e LoadingFallback têm `role` adequado; ícones decorativos com `aria-hidden`.
+- **ARIA:** Header usa `aria-label`/`aria-expanded`/`aria-controls` no hamburger; LoadingFallback tem `role="status"`; ícones decorativos com `aria-hidden`.
 
 ---
 
@@ -352,30 +320,6 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 
 Documentado para guiar manutenções futuras — **não** são padrões a replicar:
 
-1. **`LoadingFallback.tsx`** — spinner `border-indigo-600` + `rounded-full` (viola purple ban e regra de bordas).
-2. **`Layout.tsx`** — `selection:bg-indigo-100 selection:text-indigo-900` (purple ban).
-3. **`Modal.tsx`** — `rounded-2xl`, `shadow-2xl`, ícones circulares (foge do brutalist; estética "soft").
 4. **Documentação antiga** citava `animate-in`/`fade-in`/shimmer e dropdown com `scheduleClose` — **removidos** nas refatorações de 2026-09-03; este documento já reflete o estado atual.
 
 ---
-
-## 11. Referência (modal brutalista desejado)
-
-Caso o `Modal` seja reformulado para o estilo brutalist, esta é a referência:
-
-```tsx
-<div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-  <div className="bg-white border-4 border-slate-950 p-8 max-w-lg w-full shadow-[12px_12px_0px_#000] relative">
-    <button className="absolute -top-4 -right-4 bg-[#ccff00] border-4 border-slate-950 p-2 shadow-[4px_4px_0px_#000] font-black">
-      X
-    </button>
-    <h3 className="text-3xl font-black uppercase mb-4">Título do Modal</h3>
-    <p className="mb-6">Conteúdo explicativo com tipografia clara.</p>
-    <div className="flex gap-4">
-      <button className="flex-1 bg-slate-950 text-white py-3 font-black uppercase">
-        Confirmar
-      </button>
-    </div>
-  </div>
-</div>
-```

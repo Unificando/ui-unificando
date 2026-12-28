@@ -11,7 +11,7 @@ Antes de dar uma tarefa como concluída, os 4 comandos precisam estar **verdes**
 ```bash
 npm run lint        # ESLint 10 (flat config)
 npx tsc --noEmit    # TypeScript strict
-npm test            # node --test (15 casos, cobertura 100% na lógica)
+npm test            # node --test (17 casos, cobertura 100% na lógica)
 npm run build       # gera sitemap + build de produção (valida o bundle)
 ```
 
@@ -80,7 +80,6 @@ A pasta `.refactor/` guarda o que foi produzido durante refatorações/auditoria
 Documentado em `docs/design-system.md` (seção 10) e aqui para referência rápida:
 
 - **Indigo residual:** `LoadingFallback.tsx` (spinner) e `Layout.tsx` (`selection:bg-indigo-100`) violam o purple ban.
-- **Modal soft:** `Modal.tsx` usa `rounded-2xl`/`shadow-2xl` (foge do brutalist).
 - **Dockerfile legado:** ARGs `VITE_TURNSTILE_SITE_KEY`/`VITE_N8N_WEBHOOK_URL`/`VITE_CHATWOOT_TOKEN` não são lidos pelo código (apenas `VITE_SITE_URL` é usado).
 - **Code-splitting de framer-motion** (entra no bundle inicial).
 - **Cobertura de componentes com jsdom** (hoje só lógica pura é testada).

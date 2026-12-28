@@ -18,13 +18,13 @@ Interface front-end do site institucional **Unificando — Laboratório de Proje
 
 ```
 src/
-├── components/      # UI transversal (common/), layout (Header/Footer) e contact/ (ContactForm)
+├── components/      # UI transversal (common/) e layout (Header/Footer)
 ├── features/        # Seções por feature (home/, method/)
 ├── pages/           # Páginas (uma por rota, lazy)
 ├── router/          # AppRouter: lazy + Suspense + AnimatePresence
 ├── routes.ts        # Constante ROUTES (fonte única dos caminhos)
 ├── hooks/           # Lógica reutilizável (validação, menu)
-├── utils/           # Funções puras (analytics, validators)
+├── utils/           # Funções puras (analytics)
 ├── data/            # Conteúdo centralizado (capacidades, P&D)
 ├── constants/       # Constantes de marca (social, devtools, backgrounds)
 ├── types/           # Tipos TypeScript compartilhados

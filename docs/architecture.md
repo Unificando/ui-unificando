@@ -6,7 +6,7 @@
 
 ## 1. Visão Geral
 
-Aplicação **SPA (Single Page Application)** construída com **Vite 6 + React 19 + TypeScript 5.8 (strict)** e estilizada com **Tailwind CSS v4** (CSS-first, sem `tailwind.config`). Animações com **Framer Motion 12**; navegação com **react-router-dom 7**; gestão de metadados/SEO com **react-helmet-async**. Não há backend próprio — o site é estático e o "backend" é o próprio WhatsApp (formulário de contato redireciona para `wa.me`).
+Aplicação **SPA (Single Page Application)** construída com **Vite 6 + React 19 + TypeScript 5.8 (strict)** e estilizada com **Tailwind CSS v4** (CSS-first, sem `tailwind.config`). Animações com **Framer Motion 12**; navegação com **react-router-dom 7**; gestão de metadados/SEO com **react-helmet-async**. Não há backend próprio — o site é estático e o "backend" é o próprio WhatsApp (todo CTA de contato abre `wa.me` direto).
 
 ### Stack de entrada (`src/index.tsx`)
 
@@ -40,17 +40,16 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 | `src/routes.ts` | Constante `ROUTES` — fonte única dos caminhos. |
 | `src/router/index.tsx` | `AppRouter`: lazy loading, Suspense, AnimatePresence, tabela de rotas. |
 | `src/index.css` | Único CSS global: `@import "tailwindcss"`, Inter, smooth scroll. |
-| `src/components/common/` | Componentes transversais: `SEO`, `CtaButton`, `Modal`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`, `icons/WhatsAppIcon`. |
+| `src/components/common/` | Componentes transversais: `SEO`, `CtaButton`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`. |
 | `src/components/layout/` | `Layout`, `Header`, `Footer` (estrutura global). |
-| `src/components/contact/` | `ContactForm` (formulário de contato + validação + envio WhatsApp). |
 | `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`, `CtaSection`. |
 | `src/features/method/components/` | `MethodPhase` (timeline das fases do método). |
-| `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `HowItWorks`, `About`, `Contact`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `NotFound`. |
-| `src/hooks/` | `useContactValidation`, `useHeaderMenu` (+ testes). |
-| `src/utils/` | `analytics.ts`, `validators.ts` (+ testes). |
+| `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `HowItWorks`, `About`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `NotFound`. |
+| `src/hooks/` | `useHeaderMenu` (+ testes). |
+| `src/utils/` | `analytics.ts` (+ testes). |
 | `src/data/` | Dados centralizados de capacidades/P&D (`capabilities.ts`). |
 | `src/constants/` | `devtools.ts`, `social.ts`, `backgrounds.ts` (conteúdo estático e constantes de marca). |
-| `src/types/` | Tipos compartilhados: `index.ts` (re-export), `layout.ts`, `ui.ts`, `contact.ts`, `form.ts`. |
+| `src/types/` | Tipos compartilhados: `index.ts` (re-export), `layout.ts`, `ui.ts`. |
 | `src/assets/img/` | `LOGO_UNIFICANDO.svg`. |
 | `src/vite-env.d.ts` | Tipagem de `import.meta.env` (declara `VITE_SITE_URL`). |
 
@@ -68,7 +67,7 @@ export const ROUTES = {
   LAB: "/laboratorio",
   HOW_IT_WORKS: "/metodo-unificando",
   ABOUT: "/sobre",
-  CONTACT: "/contato",
+  LEGACY_CONTACT: "/contato", // redireciona para a Home (a página de contato foi removida; contato é só via WhatsApp)
   PRIVACY: "/privacidade",
   TERMS: "/termos",
   LINKS: "/links",
@@ -94,7 +93,6 @@ export const ROUTES = {
 | `/laboratorio` | Laboratory | Header, grid de capacidades (`LAB_CAPABILITIES`), áreas de P&D (`LAB_PD_AREAS`), DevTools, CTA |
 | `/metodo-unificando` | HowItWorks | Timeline de 3 fases (`MethodPhase`), princípios, transparência, CTA |
 | `/sobre` | About | Manifesto, o que somos/não somos, princípios, quem constrói |
-| `/contato` | Contact | Benefícios + ContactForm (grid 2 colunas, fundo lime) |
 | `/privacidade` | PrivacyPolicy | Política LGPD (documento extenso) |
 | `/termos` | TermsOfService | Termos de uso |
 | `/links` | LinksPage | Todos os canais (página sem Header/Footer/WhatsApp — ver `Layout.tsx`) |
@@ -117,8 +115,8 @@ constants/ + data/  ──►  pages/ + features/  ──►  components/common/
 - **Estado:** não há store global (sem Redux/Zustand/Context de estado). O único "estado global" relevante é:
   - `HelmetProvider` (metadados por página);
   - `dataLayer` do Google (via `src/utils/analytics.ts`), acessado por `window`.
-  - Estado local via `useState` em componentes (formulário, menu mobile, modal).
-- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; componentes como `CtaButton` e `ContactForm` emitem eventos `cta_click`, `lead_submit`, `lead_submit_success`, `lead_submit_error`.
+  - Estado local via `useState` em componentes (menu mobile, busca da home).
+- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; `CtaButton`, Header e LinksPage emitem `cta_click` (destino `external_whatsapp`).
 
 ---
 

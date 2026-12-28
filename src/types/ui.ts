@@ -1,15 +1,5 @@
 import type React from "react";
 
-export type ModalType = "success" | "error" | "warning";
-
-export interface ModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  title: string;
-  message: string;
-  type?: ModalType;
-}
-
 export interface PageTransitionProps {
   children: React.ReactNode;
   className?: string;

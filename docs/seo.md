@@ -15,7 +15,7 @@ Toda página usa `<SEO>` no topo do seu JSX. O componente injeta tudo via **reac
 | `title` | sim | — | `<title>` + `og:title` + `twitter:title` |
 | `description` | sim | — | meta description + `og:description` + `twitter:description` |
 | `canonical` | não | `"/"` → site raiz | caminho relativo, ex. `/laboratorio`; vira `https://unificando.com.br/laboratorio` |
-| `ogImage` | não | `/og-image.svg` | caminho relativo; vira URL absoluta |
+| `ogImage` | não | `/og-image.png` | caminho relativo; vira URL absoluta |
 | `jsonLd` | não | `Organization` default | objeto ou array injetado como `<script type="application/ld+json">` |
 | `robots` | não | `index, follow, max-snippet:-1, max-image-preview:large` | meta robots customizada |
 | `keywords` | não | lista default (`Unificando, laboratório digital, ...Recife`) | meta keywords |
@@ -34,14 +34,12 @@ Toda página usa `<SEO>` no topo do seu JSX. O componente injeta tudo via **reac
 
 | Página | Tipo(s) | Destaques |
 | ------ | ------- | --------- |
-| Home | `WebSite` + `SearchAction` + `Organization` | endereço `PostalAddress` (Recife/PE/BR), `ContactPoint`, logo, sameAs Instagram |
+| Home | `WebSite` + `Organization` (com `founder`) | endereço `PostalAddress` (Recife/PE/BR), `ContactPoint`, logo, sameAs Instagram |
 | `/laboratorio` | `CollectionPage` | coleção de capacidades |
 | `/metodo-unificando` | `HowTo` com 3 `HowToStep` | processo em etapas (prototipação → validação → deploy) |
 | `/sobre` | `AboutPage` + `Organization` + `PostalAddress` | manifesto |
-| `/contato` | `ContactPage` + `Organization` + `ContactPoint` | formulário |
 | `/privacidade` | `WebPage` + `BreadcrumbList` | política |
 | `/termos` | `WebPage` | termos |
-| `/links` | `SEO` sem jsonLd | página de canais |
 | 404 | `SEO` com `robots` restrito | não indexar |
 
 > **404/NotFound:** usa `<SEO ... robots="noindex, follow">` (ou similar) para não indexar a rota de erro; `robots.txt` também bloqueia `/404`.
@@ -66,10 +64,10 @@ Camadas de SEO/performance que vivem fora do React:
 | Arquivo | Papel |
 | ------- | ----- |
 | `robots.txt` | `Allow: /`; `Disallow: /404` e `/links`; regras separadas permitindo `GPTBot`, `ChatGPT-User`, `Google-Extended`; `Sitemap: https://unificando.com.br/sitemap.xml` |
-| `llms.txt` | Descrição do laboratório para LLMs — resumo, 8 páginas principais, 3 projetos (PDF/Med/Radar), DevTools npm, capacidades, contato |
+| `llms.txt` | Descrição do laboratório para LLMs — resumo, 7 páginas principais, 3 projetos (PDF/Med/Radar), DevTools npm, capacidades, contato |
 | `sitemap.xml` | **Gerado** por `scripts/generate-sitemap.js` (ver seção 4) |
 | `manifest.json` | PWA manifest: nome completo, short_name, theme `#0f172a`, background `#f8fafc`, lang `pt-BR`, ícones SVG + PNG 512 |
-| `og-image.svg` | Imagem padrão de Open Graph/Twitter |
+| `og-image.png` | Imagem padrão de Open Graph/Twitter |
 | `favicon.png`, `logo.svg`, `logo_dark.svg`, `logo_thumbnail.svg`, `LOGO_UNIFICANDO.svg`, `LOGO_PERFIL.png` | Favicons e identidade |
 | `ads.txt` | Declaração de ads (se houver parceiros) |
 
@@ -86,9 +84,7 @@ Camadas de SEO/performance que vivem fora do React:
 | `/` | 1.0 | weekly |
 | `/laboratorio` | 0.9 | monthly |
 | `/metodo-unificando` | 0.8 | monthly |
-| `/contato` | 0.8 | monthly |
 | `/sobre` | 0.7 | monthly |
-| `/links` | 0.5 | monthly |
 | `/privacidade` | 0.3 | yearly |
 | `/termos` | 0.3 | yearly |
 

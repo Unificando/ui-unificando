@@ -47,7 +47,7 @@ export const Laboratory: React.FC = () => {
             construímos nasce de uma necessidade real — e o que não resolve
             problema, não entra.
           </p>
-          <CtaButton label="FALAR SOBRE UM PROJETO" />
+          <CtaButton label="FALAR SOBRE UM PROJETO" trackingLocation="lab_hero" />
         </div>
       </section>
 
@@ -167,7 +167,7 @@ export const Laboratory: React.FC = () => {
             Projetos autorais, ferramentas utilitárias ou sistemas com IA — toda
             ideia começa com uma conversa.
           </p>
-          <CtaButton label="FALAR SOBRE UM PROJETO" size="lg" />
+          <CtaButton label="FALAR SOBRE UM PROJETO" size="lg" trackingLocation="lab_footer" />
         </div>
       </section>
     </PageTransition>

@@ -19,7 +19,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const isLinksPage = location.pathname === ROUTES.LINKS;
 
   return (
-    <div className="min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+    <div className="min-h-screen flex flex-col selection:bg-[#ccff00] selection:text-slate-950">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-slate-950 focus:px-6 focus:py-3 focus:border-4 focus:border-slate-950 focus:font-black focus:uppercase focus:text-sm"

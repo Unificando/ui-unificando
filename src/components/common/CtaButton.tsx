@@ -1,11 +1,11 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../routes";
+import { SOCIAL_LINKS } from "../../constants/social";
 import { trackCtaClick } from "../../utils/analytics";
 
 interface CtaButtonProps {
   label?: string;
   size?: "md" | "lg";
+  variant?: "lime" | "dark";
   className?: string;
   trackingLabel?: string;
   trackingLocation?: string;
@@ -14,36 +14,37 @@ interface CtaButtonProps {
 export const CtaButton: React.FC<CtaButtonProps> = ({
   label = "Vamos construir algo?",
   size = "md",
+  variant = "lime",
   className,
   trackingLabel,
   trackingLocation = "cta_button",
 }) => {
-  const navigate = useNavigate();
-
-  const handleClick = () => {
-    if (trackingLabel) {
-      trackCtaClick({
-        label: trackingLabel,
-        location: trackingLocation,
-        to: ROUTES.CONTACT,
-      });
-    }
-    navigate(ROUTES.CONTACT);
-  };
-
   const sizeClasses =
     size === "lg" ? "px-12 py-6 text-base" : "px-10 py-5 text-sm md:text-base";
 
+  const variantClasses =
+    variant === "dark"
+      ? "bg-slate-950 text-[#ccff00] border-2 border-slate-950 shadow-[6px_6px_0px_#000] hover:bg-slate-800"
+      : "bg-[#ccff00] text-slate-950 hover:bg-white shadow-[6px_6px_0px_#fff]";
+
   return (
-    <button
-      type="button"
-      onClick={handleClick}
-      className={`bg-[#ccff00] text-slate-950 font-black hover:bg-white transition-all uppercase tracking-[0.2em] shadow-[6px_6px_0px_#fff] ${sizeClasses} ${
+    <a
+      href={SOCIAL_LINKS.whatsapp}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => {
+        trackCtaClick({
+          label: trackingLabel ?? label,
+          location: trackingLocation,
+          to: "external_whatsapp",
+        });
+      }}
+      className={`inline-block text-center font-black transition-all uppercase tracking-[0.2em] ${variantClasses} ${sizeClasses} ${
         className ?? ""
       }`}
-      style={{ borderRadius: "0px" }}
     >
       {label}
-    </button>
+      <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
+    </a>
   );
 };

@@ -60,7 +60,7 @@ Flat config: `@eslint/js` + `typescript-eslint` (recommended) + `eslint-plugin-r
 
 - `index.html` (SPA — o Nginx faz fallback para ele).
 - Chunks JS por página (code-splitting via `React.lazy`).
-- Assets (CSS, imagens) de `src/assets` e **todo o conteúdo de `public/`** (sitemap.xml gerado, robots.txt, llms.txt, manifest.json, favicons, og-image.svg, etc.).
+- Assets (CSS, imagens) de `src/assets` e **todo o conteúdo de `public/`** (sitemap.xml gerado, robots.txt, llms.txt, manifest.json, favicons, og-image.png, etc.).
 
 ---
 
