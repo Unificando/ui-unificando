@@ -3,7 +3,7 @@ import React from "react";
 import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
 import { Link } from "react-router-dom";
-import { ROUTES } from "../routes";
+import { ROUTES, SITE_URL } from "../routes";
 
 export const About: React.FC = () => {
   return (
@@ -18,13 +18,13 @@ export const About: React.FC = () => {
           "datePublished": "2024-01-01",
           "dateModified": "2026-12-28",
           "mainEntity": {
-            "@id": "https://unificando.com.br/#organization",
+            "@id": `${SITE_URL}/#organization`,
             "@type": "Organization",
             "name": "Unificando",
             "foundingDate": "2024",
             "description": "Laboratório de projetos autorais, ferramentas utilitárias e sistemas com inteligência artificial.",
-            "url": "https://unificando.com.br",
-            "logo": "https://unificando.com.br/LOGO_UNIFICANDO.svg",
+            "url": SITE_URL,
+            "logo": `${SITE_URL}/LOGO_UNIFICANDO.svg`,
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Recife",
