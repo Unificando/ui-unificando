@@ -6,7 +6,6 @@ const TODAY = new Date().toISOString().split("T")[0];
 const routes = [
   { path: "/", priority: "1.0", changeFreq: "weekly" },
   { path: "/laboratorio", priority: "0.9", changeFreq: "monthly" },
-  { path: "/metodo-unificando", priority: "0.8", changeFreq: "monthly" },
   { path: "/sobre", priority: "0.7", changeFreq: "monthly" },
   { path: "/privacidade", priority: "0.3", changeFreq: "yearly" },
   { path: "/termos", priority: "0.3", changeFreq: "yearly" },

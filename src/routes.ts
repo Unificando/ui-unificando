@@ -1,7 +1,7 @@
 export const ROUTES = {
   HOME: "/",
   LAB: "/laboratorio",
-  HOW_IT_WORKS: "/metodo-unificando",
+  LEGACY_METHOD: "/metodo-unificando",
   ABOUT: "/sobre",
   LEGACY_CONTACT: "/contato",
   PRIVACY: "/privacidade",

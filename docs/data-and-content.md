@@ -24,7 +24,7 @@ O site separa **conteúdo** (dados) de **apresentação** (componentes). Texto, 
 | WhatsApp / Instagram (número, handles, texto pré-pronto) | `src/constants/social.ts` → `CONTACT_INFO`, `SOCIAL_LINKS` | Header, Footer, CtaButton, LinksPage |
 | Overlay de ruído (textura) | `src/constants/backgrounds.ts` → `NOISE_BACKGROUND` | Hero, CTA, Laboratory |
 | Rotas e caminhos | `src/routes.ts` → `ROUTES` | todo o app (navegação, SEO, sitemap indireto) |
-| Texto de navegação (Início/Laboratório/Método/Sobre) | `src/components/layout/Layout.tsx` → `navItems` | `Header` |
+| Texto de navegação (Início/Laboratório/Sobre) | `src/components/layout/Layout.tsx` → `navItems` | `Header` |
 | Texto do SEO/JSON-LD de cada página | `<SEO ... />` em cada `src/pages/*.tsx` | — |
 | `public/llms.txt` (resumo p/ LLMs) | `public/llms.txt` | AI crawlers |
 | `public/robots.txt`, `public/sitemap.xml` (gerado), `public/manifest.json` | arquivos estáticos + `scripts/generate-sitemap.js` | crawlers/PWA |

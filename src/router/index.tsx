@@ -11,11 +11,6 @@ const Laboratory = React.lazy(() =>
     default: module.Laboratory,
   })),
 );
-const HowItWorks = React.lazy(() =>
-  import("../pages/HowItWorks").then((module) => ({
-    default: module.HowItWorks,
-  })),
-);
 const About = React.lazy(() =>
   import("../pages/About").then((module) => ({ default: module.About })),
 );
@@ -55,7 +50,10 @@ export const AppRouter: React.FC = () => {
             path={ROUTES.LEGACY_SERVICES}
             element={<Navigate to={ROUTES.LAB} replace />}
           />
-          <Route path={ROUTES.HOW_IT_WORKS} element={<HowItWorks />} />
+          <Route
+            path={ROUTES.LEGACY_METHOD}
+            element={<Navigate to={ROUTES.HOME} replace />}
+          />
           <Route path={ROUTES.ABOUT} element={<About />} />
           <Route
             path={ROUTES.LEGACY_CONTACT}

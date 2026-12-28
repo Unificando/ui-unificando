@@ -43,8 +43,7 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 | `src/components/common/` | Componentes transversais: `SEO`, `CtaButton`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`. |
 | `src/components/layout/` | `Layout`, `Header`, `Footer` (estrutura global). |
 | `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`, `CtaSection`. |
-| `src/features/method/components/` | `MethodPhase` (timeline das fases do método). |
-| `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `HowItWorks`, `About`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `NotFound`. |
+| `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `About`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `NotFound`. |
 | `src/hooks/` | `useHeaderMenu` (+ testes). |
 | `src/utils/` | `analytics.ts` (+ testes). |
 | `src/data/` | Dados centralizados de capacidades/P&D (`capabilities.ts`). |
@@ -65,7 +64,7 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 export const ROUTES = {
   HOME: "/",
   LAB: "/laboratorio",
-  HOW_IT_WORKS: "/metodo-unificando",
+  LEGACY_METHOD: "/metodo-unificando", // redireciona para a Home (página removida)
   ABOUT: "/sobre",
   LEGACY_CONTACT: "/contato", // redireciona para a Home (a página de contato foi removida; contato é só via WhatsApp)
   PRIVACY: "/privacidade",
@@ -91,7 +90,6 @@ export const ROUTES = {
 | ---- | ------ | ------------------ |
 | `/` | Home | Hero, Projetos (ProjectCard), DevTools (npm + servidores), Roadmap, Capacidades, Soluções, Jornada, CTA |
 | `/laboratorio` | Laboratory | Header, grid de capacidades (`LAB_CAPABILITIES`), áreas de P&D (`LAB_PD_AREAS`), DevTools, CTA |
-| `/metodo-unificando` | HowItWorks | Timeline de 3 fases (`MethodPhase`), princípios, transparência, CTA |
 | `/sobre` | About | Manifesto, o que somos/não somos, princípios, quem constrói |
 | `/privacidade` | PrivacyPolicy | Política LGPD (documento extenso) |
 | `/termos` | TermsOfService | Termos de uso |

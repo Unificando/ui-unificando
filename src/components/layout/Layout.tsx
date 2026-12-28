@@ -10,7 +10,6 @@ const ChatWidget = React.lazy(() => import("../common/ChatWidget"));
 const navItems: NavItem[] = [
   { label: "Início", path: ROUTES.HOME },
   { label: "Laboratório", path: ROUTES.LAB },
-  { label: "Método", path: ROUTES.HOW_IT_WORKS },
   { label: "Sobre", path: ROUTES.ABOUT },
 ];
 

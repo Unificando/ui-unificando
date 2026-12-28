@@ -36,7 +36,6 @@ Toda página usa `<SEO>` no topo do seu JSX. O componente injeta tudo via **reac
 | ------ | ------- | --------- |
 | Home | `WebSite` + `Organization` (com `founder`) | endereço `PostalAddress` (Recife/PE/BR), `ContactPoint`, logo, sameAs Instagram |
 | `/laboratorio` | `CollectionPage` | coleção de capacidades |
-| `/metodo-unificando` | `HowTo` com 3 `HowToStep` | processo em etapas (prototipação → validação → deploy) |
 | `/sobre` | `AboutPage` + `Organization` + `PostalAddress` | manifesto |
 | `/privacidade` | `WebPage` + `BreadcrumbList` | política |
 | `/termos` | `WebPage` | termos |
@@ -83,7 +82,6 @@ Camadas de SEO/performance que vivem fora do React:
 | ---- | -------- | ---------- |
 | `/` | 1.0 | weekly |
 | `/laboratorio` | 0.9 | monthly |
-| `/metodo-unificando` | 0.8 | monthly |
 | `/sobre` | 0.7 | monthly |
 | `/privacidade` | 0.3 | yearly |
 | `/termos` | 0.3 | yearly |

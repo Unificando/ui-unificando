@@ -164,7 +164,7 @@ Local: `src/components/layout/Header.tsx` (usa `src/hooks/useHeaderMenu.ts`).
 - **Fundo:** `bg-slate-950` + borda inferior `border-b-4 border-[#ccff00]`, fixo no topo, `z-50`.
 - **Logo:** bloco neon `bg-[#ccff00] p-2 border-2 border-slate-950 shadow-[4px_4px_0px_#fff]`, com `hover:-translate-y-1 hover:shadow-[6px_6px_0px_#fff]`.
 - **Nav desktop** (`lg:flex`): links `text-xs font-black uppercase tracking-widest`; item ativo com `bg-[#ccff00] text-slate-950 border-[#ccff00]` (borda dupla transparente→neon no hover).
-- **Não existe dropdown "Soluções".** O nav é plano: Início, Laboratório, Método, Sobre (definido em `Layout.tsx` → `navItems`).
+- **Não existe dropdown "Soluções".** O nav é plano: Início, Laboratório, Sobre (definido em `Layout.tsx` → `navItems`).
 - **Menu mobile:** botão hamburger (até `lg`) alterna um painel slide-in `fixed inset-0 top-20 bg-slate-950 z-40` com `translate-x-full` ↔ `translate-x-0` (transição 300ms), links em `text-[#ccff00] text-2xl font-black uppercase`. O hook `useHeaderMenu` fecha o menu ao trocar de rota ajustando estado durante o render (sem timers).
 
 ### 5.3 Footer
@@ -173,7 +173,7 @@ Local: `src/components/layout/Footer.tsx`.
 
 - Fundo `bg-white`, separador `border-t-8 border-slate-950`, grid `grid-cols-2 md:grid-cols-4`.
 - Logo em bloco neon com sombra `shadow-[6px_6px_0px_#000] md:shadow-[8px_8px_0px_#000]`.
-- Colunas "Laboratório" (Projetos/Capacidades/Método), "Links" (Sobre/WhatsApp), ícone social Instagram (botão quadrado `border-4` com hover neon).
+- Colunas "Laboratório" (Projetos), "Links" (Sobre/WhatsApp), ícone social Instagram (botão quadrado `border-4` com hover neon).
 - Rodapé com copyright `bg-slate-950 text-[#ccff00]`, links Privacidade/Termos, bloco `bg-slate-50 border-4` "Recife - PE" e assinatura do Renato.
 
 ### 5.7 LoadingFallback

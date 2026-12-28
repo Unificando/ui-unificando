@@ -53,14 +53,6 @@ export const Footer: React.FC = () => {
                 PROJETOS
               </Link>
             </li>
-            <li>
-              <Link
-                to={ROUTES.HOW_IT_WORKS}
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-2"
-              >
-                MÉTODO
-              </Link>
-            </li>
           </ul>
         </div>
         <div className="text-left">

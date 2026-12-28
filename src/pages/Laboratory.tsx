@@ -83,7 +83,6 @@ export const Laboratory: React.FC = () => {
                   <div className="inline-block bg-slate-950 text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest mb-6 group-hover:bg-[#ccff00] group-hover:text-slate-950 transition-colors">
                     {item.tag}
                   </div>
-                  <div className="inline-block bg-slate-950 text-[#ccff00] font-mono font-black text-sm tracking-widest px-3 py-1 mb-6">{item.icon}</div>
                   <h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter mb-4">
                     {item.title}
                   </h3>
@@ -125,9 +124,6 @@ export const Laboratory: React.FC = () => {
                 transition={{ delay: index * 0.1 }}
                 className="bg-white border-4 border-slate-950 p-8 shadow-[8px_8px_0px_#000] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[12px_12px_0px_#000] transition-all"
               >
-                <div className="inline-block bg-slate-950 text-[#ccff00] font-black uppercase tracking-widest text-[10px] px-3 py-1 border-2 border-slate-950 mb-4">
-                  {area.tag}
-                </div>
                 <h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter mb-3">
                   {area.title}
                 </h3>
