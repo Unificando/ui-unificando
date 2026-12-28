@@ -57,7 +57,7 @@ O design da Unificando segue o estilo **Neo-Brutalista**, caracterizado por:
 | `green-500`    | `#22c55e`  | Indicador "No ar" (status de projetos) |
 
 > **Regra de ouro:** `purple`/`violet`/`indigo` são **proibidos** no projeto.
-> O código ainda contém usos residuais de indigo (ver "Divergências conhecidas" na seção 10) que devem ser removidos em manutenções futuras — não os replique.
+> Resta indigo só em `PrivacyPolicy.tsx` (e-mail e numeração, linhas 56 e 115; ver seção 10) — não o replique.
 
 ### 1.1 Estado dos Tokens (Tailwind v4)
 
@@ -139,7 +139,7 @@ Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pres
 
 ## 5. Componentes Chave
 
-> Importante: o projeto **não tem uma biblioteca de primitivos genéricos** (`Button`, `Card`, `Section`, `Container`). Os botões são classes Tailwind inline em cada seção. O único CTA de contato do site é o botão "Falar no WhatsApp" do Header.
+> Importante: o projeto **não tem uma biblioteca de primitivos genéricos** (`Button`, `Card`, `Section`, `Container`). Os botões são classes Tailwind inline em cada seção. O CTA de contato é o botão "Falar no WhatsApp" do Header; a conversa com o visitante é o `ChatWidget`.
 
 ### 5.1 Header
 
@@ -162,9 +162,8 @@ Local: `src/components/layout/Footer.tsx`.
 
 ### 5.7 LoadingFallback
 
-Local: `src/components/common/LoadingFallback.tsx`. Spinner `animate-spin rounded-full border-t-2 border-b-2 border-indigo-600` + texto `sr-only`. Usado como fallback do `Suspense` do router.
+Local: `src/components/common/LoadingFallback.tsx`. Spinner quadrado `animate-spin motion-reduce:animate-none border-4 border-slate-950 border-t-[#ccff00]`, `aria-hidden`. Usado como fallback do `Suspense` do router.
 
-- **Divergência:** usa `indigo-600` (cor proibida no design system) e `rounded-full` (regra anti-clichê) — item de dívida técnica; não replicar em código novo.
 
 ### 5.8 ErrorBoundary
 
@@ -289,7 +288,6 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 ### 9.3 Loading (Skeletons / spinners)
 
 - **Estilo desejado:** blocos `bg-slate-200` com `animate-pulse` (mudança de opacidade sólida, sem shimmer).
-- **Atenção:** o `LoadingFallback` atual usa spinner circular com `border-indigo-600` — divergência a corrigir (seção 10).
 
 ### 9.4 Acessibilidade (Focus States)
 
@@ -304,6 +302,7 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 
 Documentado para guiar manutenções futuras — **não** são padrões a replicar:
 
-4. **Documentação antiga** citava `animate-in`/`fade-in`/shimmer e dropdown com `scheduleClose` — **removidos** nas refatorações de 2026-09-03; este documento já reflete o estado atual.
+1. **Indigo residual** em `src/pages/PrivacyPolicy.tsx` (`text-indigo-600`, `bg-indigo-50`, `border-indigo-600`). Trocar por `#ccff00`/`slate-950`.
+2. **Documentação antiga** citava `animate-in`/`fade-in`/shimmer e dropdown com `scheduleClose` — **removidos** nas refatorações de 2026-09-03; este documento já reflete o estado atual.
 
 ---

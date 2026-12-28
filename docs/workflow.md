@@ -79,11 +79,11 @@ A pasta `.refactor/` guarda o que foi produzido durante refatorações/auditoria
 
 Documentado em `docs/design-system.md` (seção 10) e aqui para referência rápida:
 
-- **Indigo residual:** `LoadingFallback.tsx` (spinner) e `Layout.tsx` (`selection:bg-indigo-100`) violam o purple ban.
+- **Indigo residual:** só em `PrivacyPolicy.tsx` (e-mail e numeração) viola o purple ban.
 - **Code-splitting de framer-motion** (entra no bundle inicial).
 - **Cobertura de componentes com jsdom** (hoje só lógica pura é testada).
 - **Tokens de design não centralizados** (`@theme` ausente).
-- **Dados dos ProjectCards da Home** ainda no JSX (não centralizados em `data/`).
+- **Cobertura do hub:** chat, busca e cases dependem do hub no ar; sem teste de integração (só lógica pura).
 
 Itens de **dívida técnica** (visual/refactor) só devem ser corrigidos com autorização — não são blockers do dia a dia.
 
