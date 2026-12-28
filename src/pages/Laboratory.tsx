@@ -14,7 +14,6 @@ export const Laboratory: React.FC = () => {
         title="Laboratório | Unificando — Projetos Autorais & IA"
         description="O que o laboratório sabe fazer: IA aplicada, produtos utilitários, automações e desenvolvimento web — projetos autorais da ideia ao deploy."
         canonical={ROUTES.LAB}
-        keywords="laboratório digital, projetos autorais, IA aplicada, produtos utilitários, automação com IA, desenvolvimento web, desenvolvimento de produto, P&D, Recife"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",

@@ -12,5 +12,4 @@ export interface SEOProps {
   ogImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   robots?: string;
-  keywords?: string;
 }

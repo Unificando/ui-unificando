@@ -16,11 +16,17 @@ Os testes usam o **runner de testes nativo do Node** (`node:test`) — **não** 
 
 ## 2. Arquivos de Teste
 
-| Arquivo | Módulo testado | Cobertura |
-| ------- | -------------- | --------- |
-| `src/utils/analytics.test.ts` | `pushDataLayer` / `trackCtaClick` (`src/utils/analytics.ts`) | Inicialização do `window.dataLayer`, push de eventos, acúmulo, comportamento sem `window` (SSR) e evento `cta_click` com label/location/to. Simula `window` via `Object.defineProperty(globalThis, "window", ...)` |
+| Arquivo | Módulo testado |
+| ------- | -------------- |
+| `src/utils/analytics.test.ts` | `pushDataLayer` / `trackCtaClick` |
+| `src/utils/cases.test.ts` | cases do hub |
+| `src/utils/chat.test.ts` | parser SSE e eventos do chat |
+| `src/utils/chatMarkdown.test.ts` | markdown do chat e `isSafeHref` |
+| `src/utils/consent.test.ts` | consentimento de cookies |
+| `src/utils/hubStatus.test.ts` | status dos projetos |
+| `src/utils/needSearch.test.ts` | busca semântica |
 
-**Total:** 17 casos. A auditoria de engenharia de 2026-09-03 registrou **100% de cobertura line/branch** nesses módulos de lógica — os testes cobrem todos os ramos (branches) das funções.
+**Total:** 22 casos (`npm test`). CI em `.github/workflows/ci.yml` roda lint, `tsc`, testes e build.
 
 ---
 

@@ -23,7 +23,6 @@ export const Home: React.FC = () => {
         title="Unificando | Laboratório de Projetos Autorais & IA"
         description="Laboratório de projetos autorais e P&D: ferramentas utilitárias, sistemas com inteligência artificial e produtos digitais — da ideia ao deploy."
         canonical={ROUTES.HOME}
-        keywords="Unificando, laboratório digital, projetos autorais, IA aplicada, ferramentas utilitárias, produtos digitais, P&D, inteligência artificial, desenvolvimento de produto, Recife"
         jsonLd={{
           "@context": "https://schema.org",
           "@graph": [

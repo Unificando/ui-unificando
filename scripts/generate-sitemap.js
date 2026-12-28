@@ -1,7 +1,6 @@
 import { writeFileSync } from "fs";
 
 const SITE_URL = "https://unificando.com.br";
-const TODAY = new Date().toISOString().split("T")[0];
 
 const routes = [
   { path: "/", priority: "1.0", changeFreq: "weekly" },
@@ -17,7 +16,6 @@ ${routes
   .map(
     (route) => `  <url>
     <loc>${SITE_URL}${route.path}</loc>
-    <lastmod>${TODAY}</lastmod>
     <priority>${route.priority}</priority>
     <changefreq>${route.changeFreq}</changefreq>
   </url>`

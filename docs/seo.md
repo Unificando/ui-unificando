@@ -75,7 +75,7 @@ Camadas de SEO/performance que vivem fora do React:
 ## 4. Sitemap (`scripts/generate-sitemap.js`)
 
 - Node puro (sem libs): monta XML via template string e grava em **`public/sitemap.xml`** (o Vite copia para `dist/` no build).
-- `SITE_URL = "https://unificando.com.br"`; `lastmod` = data do dia de execução.
+- `SITE_URL = "https://unificando.com.br"`; sem `lastmod` (o Google ignora datas imprecisas).
 - **8 URLs** com priority/changefreq:
 
 | Path | Priority | Changefreq |

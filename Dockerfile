@@ -6,20 +6,10 @@ WORKDIR /app
 
 # Instala dependências (cache eficiente)
 COPY package*.json ./
-RUN npm install --legacy-peer-deps
+RUN npm ci
 
 # Copia código fonte
 COPY . .
-
-# Argumentos de build (passados via docker-compose ou --build-arg)
-ARG VITE_TURNSTILE_SITE_KEY
-ARG VITE_N8N_WEBHOOK_URL
-ARG VITE_CHATWOOT_TOKEN
-
-# Persiste como variáveis de ambiente para o build
-ENV VITE_TURNSTILE_SITE_KEY=$VITE_TURNSTILE_SITE_KEY
-ENV VITE_N8N_WEBHOOK_URL=$VITE_N8N_WEBHOOK_URL
-ENV VITE_CHATWOOT_TOKEN=$VITE_CHATWOOT_TOKEN
 
 # Gera o build de produção (pasta /dist)
 RUN npm run build
@@ -34,6 +24,7 @@ RUN rm -rf /etc/nginx/conf.d/*
 
 # Copia config otimizada para SPA
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY security-headers.conf /etc/nginx/snippets/security-headers.conf
 
 # Copia os arquivos estáticos gerados no build
 COPY --from=builder /app/dist /usr/share/nginx/html
@@ -44,13 +35,13 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 RUN touch /var/run/nginx.pid && \
   chown -R nginx:nginx /var/run/nginx.pid /usr/share/nginx/html /var/cache/nginx /var/log/nginx /etc/nginx/conf.d
 
-# Healthcheck simples para garantir que o Nginx está respondendo
+# Healthcheck simples (wget do BusyBox; curl não vem na imagem alpine)
 HEALTHCHECK --interval=30s --timeout=3s \
-  CMD curl -f http://localhost/ || exit 1
+  CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1
 
 # Troca para usuário não-privilegiado
 USER nginx
 
-EXPOSE 80
+EXPOSE 8080
 
 CMD ["nginx", "-g", "daemon off;"]

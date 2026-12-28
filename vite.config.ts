@@ -16,7 +16,6 @@ const pin = (build: (path: string, q: URLSearchParams) => string) => ({
 export default defineConfig({
   server: {
     port: 11004,
-    host: "0.0.0.0",
     proxy: {
       "/api/v1/chat": { target: hub },
       "/api/v1/search": pin((_, q) => `/api/v1/search?surface=unificando&pageSize=10&q=${encodeURIComponent(q.get("q") ?? "")}`),

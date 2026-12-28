@@ -5,6 +5,7 @@ import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
 import { LoadingFallback } from "../components/common/LoadingFallback";
 import { ChatMessageContent } from "../components/common/chat/ChatMessageContent";
+import { isSafeHref } from "../utils/chatMarkdown";
 import { fetchCase, type Case } from "../utils/cases";
 import { NotFound } from "./NotFound";
 
@@ -46,12 +47,12 @@ export const ProjectCase: React.FC = () => {
           ))}
         </div>
         <div className="flex flex-wrap gap-6 mb-12">
-          {c.liveUrl && (
+          {c.liveUrl && isSafeHref(c.liveUrl) && (
             <a href={c.liveUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-black uppercase tracking-widest border-b-2 border-slate-950">
               Acessar →
             </a>
           )}
-          {c.githubUrl && (
+          {c.githubUrl && isSafeHref(c.githubUrl) && (
             <a href={c.githubUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-black uppercase tracking-widest border-b-2 border-slate-950">
               GitHub →
             </a>

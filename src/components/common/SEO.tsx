@@ -9,7 +9,6 @@ export const SEO: React.FC<SEOProps> = ({
   ogImage,
   jsonLd,
   robots,
-  keywords,
 }) => {
   const siteUrl = import.meta.env.VITE_SITE_URL || "https://unificando.com.br";
   const fullCanonical = canonical ? `${siteUrl}${canonical}` : siteUrl;
@@ -17,21 +16,16 @@ export const SEO: React.FC<SEOProps> = ({
     ? `${siteUrl}${ogImage}`
     : `${siteUrl}/og-image.png`;
 
-  const defaultKeywords = "Unificando, laboratório digital, projetos autorais, IA aplicada, ferramentas utilitárias, produtos digitais, P&D, inteligência artificial, desenvolvimento de produto, Recife";
-
   return (
     <Helmet>
       {/* Visual */}
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords || defaultKeywords} />
       {!robots?.includes("noindex") && <link rel="canonical" href={fullCanonical} />}
       {robots ? <meta name="robots" content={robots} /> : <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />}
 
       {/* AI Crawlers */}
       {!robots?.includes("noindex") && <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large" />}
-      <meta name="chatgpt" content="all" />
-      <meta name="ai-crawler" content="all" />
       <link rel="llms" href="/llms.txt" title="AI Discovery" type="text/plain" />
 
       {/* Social / Open Graph */}

@@ -15,7 +15,7 @@
 
 | Comando | O que faz |
 | ------- | --------- |
-| `npm run dev` | Servidor de desenvolvimento Vite em `http://localhost:11004` (`vite.config.ts`: `port: 11004`, `host: "0.0.0.0"`). |
+| `npm run dev` | Servidor de desenvolvimento Vite em `http://localhost:11004` (`vite.config.ts`: `port: 11004`, host padrão (somente localhost)). |
 | `npm run build` | **`node scripts/generate-sitemap.js && vite build`** — gera `public/sitemap.xml` e, em seguida, o build de produção em `dist/`. |
 | `npm run preview` | Serve o build (`dist/`) localmente para inspeção. |
 | `npm run sitemap` | Gera apenas o sitemap (`scripts/generate-sitemap.js`). |
@@ -33,7 +33,7 @@
 
 - Plugin React (`@vitejs/plugin-react`).
 - Alias `@` → `./src`.
-- Dev server: porta `11004`, host `0.0.0.0` (acessível na rede local).
+- Dev server: porta `11004`, somente localhost (use `--host` se precisar abrir na rede).
 - `build.sourcemap: false` (sem sourcemaps em produção, performance > debug).
 
 ### `postcss.config.js`
@@ -68,9 +68,8 @@ Flat config: `@eslint/js` + `typescript-eslint` (recommended) + `eslint-plugin-r
 
 ### Dockerfile (multi-stage)
 
-1. **Stage builder** (`node:22-alpine`): instala dependências (`npm install --legacy-peer-deps`), copia o código, define args de build e roda `npm run build`.
-   - `ARG`/`ENV`: `VITE_TURNSTILE_SITE_KEY`, `VITE_N8N_WEBHOOK_URL`, `VITE_CHATWOOT_TOKEN` — **nota:** hoje o código-fonte **não consome essas variáveis** (apenas `VITE_SITE_URL` é lida em `src/components/common/SEO.tsx`). Os ARGs são remanescentes legados do Dockerfile; não são necessários para o build atual.
-2. **Stage prod** (`nginx:alpine`): remove confs padrão, copia `nginx.conf` → `/etc/nginx/conf.d/default.conf`, copia `dist/` → `/usr/share/nginx/html`, ajusta permissões para usuário não-root (`nginx`), adiciona `HEALTHCHECK` (curl local), `USER nginx`, `EXPOSE 80`, roda `nginx -g "daemon off;"`.
+1. **Stage builder** (`node:22-alpine`): instala dependências (`npm ci`), copia o código e roda `npm run build`.
+2. **Stage prod** (`nginx:alpine`): remove confs padrão, copia `nginx.conf` → `/etc/nginx/conf.d/default.conf`, copia `dist/` → `/usr/share/nginx/html`, ajusta permissões para usuário não-root (`nginx`), copia `security-headers.conf` → `/etc/nginx/snippets/`, adiciona `HEALTHCHECK` (wget local), `USER nginx`, `EXPOSE 8080`, roda `nginx -g "daemon off;"`.
 
 ### nginx.conf (SPA + segurança)
 
@@ -83,7 +82,7 @@ Flat config: `@eslint/js` + `typescript-eslint` (recommended) + `eslint-plugin-r
 
 ### docker-compose.yml
 
-- Build com args de env (`VITE_*`), expõe `127.0.0.1:11004:80` (apenas localhost).
+- Build com args de env (`VITE_*`), expõe `127.0.0.1:11004:8080` (apenas localhost).
 - Hardening: `read_only: true`, `tmpfs` para `/tmp`, `/var/cache/nginx`, `/var/run` (uid/gid 101), `cap_drop: ALL`, `no-new-privileges`, `restart: always`.
 - Container: `unificando-frontend`.
 
@@ -102,7 +101,6 @@ docker compose up -d --build                    # sobe o Nginx servindo dist/ na
 | Variável | Onde é lida | Default |
 | -------- | ----------- | ------- |
 | `VITE_SITE_URL` | `src/components/common/SEO.tsx` (base de URLs canônicas/og) e `src/vite-env.d.ts` | `https://unificando.com.br` |
-| `VITE_TURNSTILE_SITE_KEY`, `VITE_N8N_WEBHOOK_URL`, `VITE_CHATWOOT_TOKEN` | **não são lidas no código atual** (legado do Dockerfile) | — |
 
 ---
 

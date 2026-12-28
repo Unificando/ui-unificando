@@ -3,12 +3,8 @@ services:
     container_name: unificando-frontend
     build:
       context: .
-      args:
-        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY}
-        VITE_N8N_WEBHOOK_URL: ${VITE_N8N_WEBHOOK_URL}
-        VITE_CHATWOOT_TOKEN: ${VITE_CHATWOOT_TOKEN}
     ports:
-      - "127.0.0.1:11004:80"
+      - "127.0.0.1:11004:8080"
     restart: always
     environment:
       - NGINX_ENTRYPOINT_LOCAL_RESOLVERS=0
