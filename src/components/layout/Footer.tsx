@@ -4,6 +4,7 @@ import { ROUTES } from "../../routes";
 import { SOCIAL_LINKS } from "../../constants/social";
 import { PROJECTS } from "../../constants/projects";
 import { DEVTOOLS } from "../../constants/devtools";
+import { openConsentPreferences } from "../../utils/consent";
 import LogoUnificando from "../../assets/img/LOGO_UNIFICANDO.svg";
 
 const GITHUB_URL = "https://github.com/renatojuniordw";
@@ -108,6 +109,9 @@ export const Footer: React.FC = () => {
           <Link to={ROUTES.TERMS} className={linkCls}>
             Termos
           </Link>
+          <button type="button" onClick={openConsentPreferences} className={linkCls}>
+            Cookies
+          </button>
         </nav>
       </div>
     </footer>
