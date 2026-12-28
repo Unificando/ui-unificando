@@ -11,11 +11,11 @@ Antes de dar uma tarefa como concluída, os 4 comandos precisam estar **verdes**
 ```bash
 npm run lint        # ESLint 10 (flat config)
 npx tsc --noEmit    # TypeScript strict
-npm test            # node --test (17 casos, cobertura 100% na lógica)
+npm test            # node --test (29 casos, cobertura 100% na lógica)
 npm run build       # gera sitemap + build de produção (valida o bundle)
 ```
 
-Estado em 2026-09-05: todos verdes. Mantenha assim — qualquer PR/edição que quebre um desses gates precisa ser corrigida antes de terminar.
+Estado em 2026-12-28 (branch `feat/integracao-cortex`): todos verdes. Mantenha assim — qualquer PR/edição que quebre um desses gates precisa ser corrigida antes de terminar.
 
 ---
 

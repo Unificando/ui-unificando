@@ -15,7 +15,7 @@
 
 | Comando | O que faz |
 | ------- | --------- |
-| `npm run dev` | Servidor de desenvolvimento Vite em `http://localhost:11004` (`vite.config.ts`: `port: 11004`, host padrão (somente localhost)). |
+| `npm run dev` | Servidor de desenvolvimento Vite em `http://localhost:11004` (somente localhost). Faz proxy de `/api/v1/*` para o hub (ver §3). |
 | `npm run build` | **`node scripts/generate-sitemap.js && vite build`** — gera `public/sitemap.xml` e, em seguida, o build de produção em `dist/`. |
 | `npm run preview` | Serve o build (`dist/`) localmente para inspeção. |
 | `npm run sitemap` | Gera apenas o sitemap (`scripts/generate-sitemap.js`). |
@@ -34,6 +34,8 @@
 - Plugin React (`@vitejs/plugin-react`).
 - Alias `@` → `./src`.
 - Dev server: porta `11004`, somente localhost (use `--host` se precisar abrir na rede).
+- **Proxy dev → hub** (espelha o `nginx.conf`, com os mesmos parâmetros fixos `surface=unificando`): `/api/v1/chat`, `/api/v1/search`, `/api/v1/public/projects`, `/api/v1/cases`. Alvo `http://localhost:11020`, ou `HUB_URL`. Sem hub no ar, o chat falha e os cards usam o fallback de `src/constants/projects.ts`.
+- `__BUILD_DATE__` (define) com a data do build.
 - `build.sourcemap: false` (sem sourcemaps em produção, performance > debug).
 
 ### `postcss.config.js`
@@ -74,7 +76,11 @@ Flat config: `@eslint/js` + `typescript-eslint` (recommended) + `eslint-plugin-r
 ### nginx.conf (SPA + segurança)
 
 - `try_files $uri $uri/ /index.html` — fallback SPA para qualquer rota.
-- **Security headers:** CSP (permite GTM, GA4, Google Fonts, Cloudflare, Facebook), `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `HSTS`, `Cross-Origin-Opener-Policy: same-origin`.
+- **Security headers** (`security-headers.conf`, incluído no server e em todo `location` com `add_header`): CSP (scripts só `self` + GTM; conexões `self` + GA/GTM; fontes Google), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `HSTS`, `Cross-Origin-Opener-Policy`, `Permissions-Policy` (câmera, microfone, geolocalização e pagamento bloqueados).
+- **301 reais:** `/contato` e `/metodo-unificando` → `/`; `/servicos` → `/laboratorio`.
+- **Proxy do hub** (resolver do Docker, variável `$hub = http://hub-api:11020`, então o Nginx sobe mesmo sem o hub): `POST /api/v1/chat` e `/chat/feedback` (SSE sem buffer, `limit_req` 30/min por IP, corpo ≤ 16k); `GET /api/v1/search` (só `q`, `pageSize=10`); `GET /api/v1/public/projects`; `GET /api/v1/cases` e `/cases/:slug`. A superfície `unificando` é fixa no Nginx: o cliente não alcança projetos internos nem cases de cliente. O IP real vem de `X-Forwarded-For` só de redes privadas (`set_real_ip_from`); o hub precisa de `TRUST_PROXY=true`.
+- **`/llms.txt`** com SSI: a seção de projetos vem do hub; falhou, vale o fallback do arquivo.
+- `Cache-Control: no-cache` no shell da SPA.
 - Compression gzip (texto, JSON, JS).
 - Cache de estáticos (`ico|css|js|png|svg|woff2...`) por **1 ano** (`Cache-Control: public`).
 - Bloqueio de arquivos ocultos (`location ~ /\. { deny all; }`).
@@ -82,7 +88,8 @@ Flat config: `@eslint/js` + `typescript-eslint` (recommended) + `eslint-plugin-r
 
 ### docker-compose.yml
 
-- Build com args de env (`VITE_*`), expõe `127.0.0.1:11004:8080` (apenas localhost).
+- Expõe `127.0.0.1:11004:8080` (apenas localhost).
+- **Rede externa do hub:** entra em `${HUB_NETWORK:-cortex-unificando-prod_default}`, que precisa existir antes do `up`. Hub em outro lugar: ajuste `set $hub` no `nginx.conf` e remova a rede.
 - Hardening: `read_only: true`, `tmpfs` para `/tmp`, `/var/cache/nginx`, `/var/run` (uid/gid 101), `cap_drop: ALL`, `no-new-privileges`, `restart: always`.
 - Container: `unificando-frontend`.
 
@@ -100,7 +107,9 @@ docker compose up -d --build                    # sobe o Nginx servindo dist/ na
 
 | Variável | Onde é lida | Default |
 | -------- | ----------- | ------- |
-| `VITE_SITE_URL` | `src/components/common/SEO.tsx` (base de URLs canônicas/og) e `src/vite-env.d.ts` | `https://unificando.com.br` |
+| `VITE_SITE_URL` | `src/components/common/SEO.tsx` (base de URLs canônicas/og) e `src/vite-env.d.ts` | `SITE_URL` (`https://unificando.com.br`) |
+| `HUB_URL` | `vite.config.ts` (só dev) | `http://localhost:11020` |
+| `HUB_NETWORK` | `docker-compose.yml` | `cortex-unificando-prod_default` |
 
 ---
 
@@ -108,8 +117,8 @@ docker compose up -d --build                    # sobe o Nginx servindo dist/ na
 
 1. Rodar gates: `npm run lint`, `npx tsc --noEmit`, `npm test`.
 2. `npm run build` (regenera `sitemap.xml`; gera `dist/`).
-3. `docker compose up -d --build` (ou equivalente no servidor).
-4. Validar: resposta HTTP no domínio, `sitemap.xml` acessível, headers de segurança presentes, páginas principais 200.
+3. `docker compose up -d --build` (a rede do hub precisa existir).
+4. Validar: resposta HTTP no domínio, `sitemap.xml` acessível, headers de segurança presentes, páginas principais 200, `/api/v1/public/projects` responde e o chat abre.
 
 ---
 

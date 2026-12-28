@@ -24,9 +24,11 @@ Os testes usam o **runner de testes nativo do Node** (`node:test`) — **não** 
 | `src/utils/chatMarkdown.test.ts` | markdown do chat e `isSafeHref` |
 | `src/utils/consent.test.ts` | consentimento de cookies |
 | `src/utils/hubStatus.test.ts` | status dos projetos |
+| `src/utils/chatMessages.test.ts` | persistência do histórico do chat |
 | `src/utils/needSearch.test.ts` | busca semântica |
+| `src/routes.test.ts` | `llms.txt` × `SITEMAP_ROUTES` |
 
-**Total:** 22 casos (`npm test`). CI em `.github/workflows/ci.yml` roda lint, `tsc`, testes e build.
+**Total:** 29 casos (`npm test`). CI em `.github/workflows/ci.yml` roda lint, `tsc`, testes e build.
 
 ---
 
@@ -36,7 +38,7 @@ Os testes usam o **runner de testes nativo do Node** (`node:test`) — **não** 
 - **Suíte:** agrupar com `describe("nomeDoModulo", () => { it("caso", ...) ... })`.
 - **Assertions strict:** `assert.equal`, `assert.deepEqual`, `assert.doesNotThrow`.
 - **Hooks:** usar `beforeEach` para resetar estado (ex.: simulação de `window`).
-- **Localização:** os testes ficam **ao lado do módulo testado** (em `utils/` e `hooks/`) — não há pasta `__tests__`.
+- **Localização:** os testes ficam **ao lado do módulo testado** (em `utils/` e na raiz de `src/`) — não há pasta `__tests__`.
 
 ### Regras ESLint para testes
 

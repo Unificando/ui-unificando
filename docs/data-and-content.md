@@ -18,15 +18,18 @@ O site separa **conteúdo** (dados) de **apresentação** (componentes). Texto, 
 | Capacidades resumidas da Home | `src/data/capabilities.ts` → `HOME_CAPABILITIES` | `src/features/home/components/CapabilitiesSection.tsx` |
 | Áreas de P&D (4 itens) | `src/data/capabilities.ts` → `LAB_PD_AREAS` | `src/pages/Laboratory.tsx` |
 | Módulos de Soluções | `src/data/capabilities.ts` → `SOLUTIONS_MODULES` | `src/features/home/components/SolutionsSection.tsx` |
-| Projetos (ProjectCard da Home) | `src/features/home/components/ProjectsSection.tsx` (ou `ProjectCard` — ver seção 4) | `src/pages/Home.tsx` |
+| Projetos da vitrine (fallback) | `src/constants/projects.ts` → `PROJECTS` (status e cases reais vêm do hub — seção 4) | `ProjectsSection`, `NeedSearch`, `LinksPage`, `Footer` |
+| Cases dos projetos (`/projetos/:slug`) | **hub (cortex)**, não neste repo | `ProjectCase` |
+| Base de conhecimento do chat | **hub (cortex)** | `ChatWidget` |
+| Textos e chaves do consentimento de cookies | `src/utils/consent.ts`, `ConsentBanner.tsx` | `Layout`, `Footer` |
 | DevTools npm (`@unificando/prompts`, `@unificando/refina`) | `src/constants/devtools.ts` → `DEVTOOLS` | `src/features/home/components/DevToolsSection.tsx` |
 | Servidores abertos (`MCP Med Unificando`) | `src/constants/devtools.ts` → `OPEN_SERVERS` | `DevToolsSection` |
-| WhatsApp / Instagram (número, handles, texto pré-pronto) | `src/constants/social.ts` → `CONTACT_INFO`, `SOCIAL_LINKS` | Header, Footer, CtaButton, LinksPage |
+| WhatsApp / Instagram (número, handles, texto pré-pronto) | `src/constants/social.ts` → `CONTACT_INFO`, `SOCIAL_LINKS` | Header, Footer, LinksPage |
 | Overlay de ruído (textura) | `src/constants/backgrounds.ts` → `NOISE_BACKGROUND` | Hero, CTA, Laboratory |
-| Rotas e caminhos | `src/routes.ts` → `ROUTES` | todo o app (navegação, SEO, sitemap indireto) |
+| Rotas, URL do site e rotas do sitemap | `src/routes.ts` → `ROUTES`, `SITE_URL`, `SITEMAP_ROUTES` | app, SEO, `generate-sitemap.js` |
 | Texto de navegação (Início/Laboratório/Sobre) | `src/components/layout/Layout.tsx` → `navItems` | `Header` |
 | Texto do SEO/JSON-LD de cada página | `<SEO ... />` em cada `src/pages/*.tsx` | — |
-| `public/llms.txt` (resumo p/ LLMs) | `public/llms.txt` | AI crawlers |
+| `public/llms.txt` (resumo p/ LLMs; projetos vêm do hub via SSI, com este texto de fallback) | `public/llms.txt` | AI crawlers |
 | `public/robots.txt`, `public/sitemap.xml` (gerado), `public/manifest.json` | arquivos estáticos + `scripts/generate-sitemap.js` | crawlers/PWA |
 
 ---
@@ -63,9 +66,7 @@ Os comentários do arquivo reforçam: "Laboratory, Home e Solutions consomem est
 
 ## 4. Projetos em destaque (Home)
 
-Os **ProjectCards** da Home (ex.: "PDF Unificando", "Med Unificando", "Radar Unificando") são renderizados pela `ProjectsSection` com o `ProjectCard`. Os dados atuais dos projetos (título, descrição, link para subdomínio, status) estão no JSX da `ProjectsSection.tsx` (não centralizados em `data/` até o momento da escrita deste doc) — **confira o arquivo** ao editar o portfólio. A fonte de verdade de posicionamento dos produtos também está em `public/llms.txt`.
-
-> Dica: se o portfólio crescer, mover os dados dos cards para `src/data/` seguindo o padrão de `capabilities.ts` seria a evolução natural (decisão de arquitetura — ver `docs/workflow.md`).
+Os cards vêm de `PROJECTS` (`src/constants/projects.ts`), que serve de **fallback**. Com o hub no ar, `useHubStatus` sobrepõe o **status** (o do hub vence o do código, inclusive no card do MCP) e liga o card ao case em `/projetos/:slug`. `isLive` (`status === "No ar"` e link) decide o que aparece como no ar. Para mudar status ou cases, edite no hub; o código só precisa ser alterado para um projeto novo ou para o texto do card. A busca da Home (`NeedSearch`) usa o ranking do hub e devolve os cards correspondentes de `PROJECTS`.
 
 ---
 
@@ -76,7 +77,7 @@ Os **ProjectCards** da Home (ex.: "PDF Unificando", "Med Unificando", "Radar Uni
 | Produto | URL | Descrição (fonte: `llms.txt`) |
 | ------- | --- | ----------------------------- |
 | PDF Unificando | https://pdf.unificando.com.br | Suíte de 16 ferramentas PDF gratuitas com processamento efêmero — privacidade por design, sem cadastro |
-| Med Unificando (desativado dez/2026) | https://github.com/renatojuniordw/med-unificando | Busca semântica em linguagem natural sobre medicamentos intercambiáveis da ANVISA, embeddings 100% locais (ONNX), preços CMED |
+| Med Unificando (desativado em dez/2026) | https://github.com/renatojuniordw/med-unificando | Busca semântica em linguagem natural sobre medicamentos intercambiáveis da ANVISA, embeddings 100% locais (ONNX), preços CMED |
 | Radar Unificando | https://radar.unificando.com.br | Busca de vagas em tempo real (Gupy via MCP + InHire) com assistente de carreira IA: score ATS, currículo adaptado, recomendação de cursos |
 
 > Os subdomínios **não** aparecem no `sitemap.xml` do site institucional (possuem sitemaps próprios); aparecem em `llms.txt` e no conteúdo das páginas.

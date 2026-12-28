@@ -19,14 +19,14 @@ Interface front-end do site institucional **Unificando — Laboratório de Proje
 ```
 src/
 ├── components/      # UI transversal (common/) e layout (Header/Footer)
-├── features/        # Seções por feature (home/, method/)
+├── features/        # Seções por feature (home/)
 ├── pages/           # Páginas (uma por rota, lazy)
 ├── router/          # AppRouter: lazy + Suspense + AnimatePresence
 ├── routes.ts        # Constante ROUTES (fonte única dos caminhos)
-├── hooks/           # Lógica reutilizável (validação, menu)
-├── utils/           # Funções puras (analytics)
+├── hooks/           # Lógica reutilizável (chat, status do hub, menu)
+├── utils/           # Funções puras (analytics, consent, chat, hub, cases)
 ├── data/            # Conteúdo centralizado (capacidades, P&D)
-├── constants/       # Constantes de marca (social, devtools, backgrounds)
+├── constants/       # Projetos (fallback do hub), devtools, social, backgrounds
 ├── types/           # Tipos TypeScript compartilhados
 ├── App.tsx          # Layout + Router + scroll-to-top
 ├── index.tsx        # Entry point (providers)
