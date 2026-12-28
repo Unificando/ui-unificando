@@ -157,7 +157,7 @@ Local: `src/components/layout/Footer.tsx`.
 
 - Fundo `bg-white`, separador `border-t-8 border-slate-950`, grid `grid-cols-2 md:grid-cols-4`.
 - Logo em bloco neon com sombra `shadow-[6px_6px_0px_#000] md:shadow-[8px_8px_0px_#000]`.
-- Colunas "Laboratório" (Projetos), "Links" (Sobre), ícone social Instagram (botão quadrado `border-4` com hover neon).
+- Marca + bio, ícones GitHub/Instagram; `<nav>` com colunas "Produtos" e "Devtools" (derivadas de `PROJECTS`/`DEVTOOLS` com status "No ar") e "Mais" (Central de links, Sobre o autor); faixa legal (Privacidade/Termos) alinhada à esquerda para não ficar sob o widget do chat. Não repete os itens do Header.
 - Rodapé com copyright `bg-slate-950 text-[#ccff00]`, links Privacidade/Termos, bloco `bg-slate-50 border-4` "Recife - PE" e assinatura do Renato.
 
 ### 5.7 LoadingFallback
