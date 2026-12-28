@@ -73,7 +73,7 @@ export const HowItWorks: React.FC = () => {
                 "Desenhamos a arquitetura da solução",
                 "Criamos protótipo funcional",
               ]}
-              icon="📂"
+              icon="01"
               side="left"
               variant="lime"
               example="O Radar Unificando começou como um protótipo de busca de vagas — em uma tarde, já era possível consultar o Gupy ao vivo."
@@ -89,7 +89,7 @@ export const HowItWorks: React.FC = () => {
                 "Coletamos e priorizamos feedback",
                 "Ajustamos escopo e funcionalidades",
               ]}
-              icon="⚡"
+              icon="02"
               side="right"
               variant="white"
               example="O Med Unificando (hoje desativado) foi validado com usuários reais antes de ganhar preços CMED, exportação, sincronização automática e o MCP Server para agentes de IA."
@@ -105,7 +105,7 @@ export const HowItWorks: React.FC = () => {
                 "Monitoramento e iteração contínua",
                 "Documentação e transferência de conhecimento",
               ]}
-              icon="🌐"
+              icon="03"
               side="left"
               variant="lime"
               iconClassName="bg-white text-slate-950 shadow-[8px_8px_0px_#000]"

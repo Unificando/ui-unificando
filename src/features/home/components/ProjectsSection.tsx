@@ -1,6 +1,7 @@
 import React from "react";
 import { ProjectCard } from "./ProjectCard";
 import { PROJECTS } from "../../../constants/projects";
+import { NeedSearch } from "./NeedSearch";
 import { useHubStatus } from "../../../hooks/useHubStatus";
 
 export const ProjectsSection: React.FC = () => {
@@ -11,7 +12,7 @@ export const ProjectsSection: React.FC = () => {
       className="py-24 md:py-32 bg-white border-b-2 border-slate-950 scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="mb-16">
+        <div className="mb-10">
           <span className="inline-block bg-slate-950 text-[#ccff00] font-black uppercase tracking-[0.2em] text-[10px] px-3 py-1 mb-6">
             PROJETOS EM DESTAQUE
           </span>
@@ -27,7 +28,9 @@ export const ProjectsSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <NeedSearch />
+
+        <div id="projetos-lista" className="grid md:grid-cols-2 gap-6 scroll-mt-24">
           {projects.map((project, i) => (
             <ProjectCard key={project.title} project={project} index={i} />
           ))}

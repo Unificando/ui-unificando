@@ -83,7 +83,7 @@ export const Laboratory: React.FC = () => {
                   <div className="inline-block bg-slate-950 text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest mb-6 group-hover:bg-[#ccff00] group-hover:text-slate-950 transition-colors">
                     {item.tag}
                   </div>
-                  <div className="text-4xl mb-6">{item.icon}</div>
+                  <div className="inline-block bg-slate-950 text-[#ccff00] font-mono font-black text-sm tracking-widest px-3 py-1 mb-6">{item.icon}</div>
                   <h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter mb-4">
                     {item.title}
                   </h3>

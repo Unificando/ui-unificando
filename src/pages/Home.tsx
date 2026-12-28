@@ -5,7 +5,6 @@ import { ROUTES } from "../routes";
 import { useHubStatus } from "../hooks/useHubStatus";
 import { DEVTOOLS, OPEN_SERVERS } from "../constants/devtools";
 import { HeroSection } from "../features/home/components/HeroSection";
-import { NeedSearch } from "../features/home/components/NeedSearch";
 import { ProjectsSection } from "../features/home/components/ProjectsSection";
 import { DevToolsSection } from "../features/home/components/DevToolsSection";
 import { RoadmapSection } from "../features/home/components/RoadmapSection";
@@ -70,7 +69,6 @@ export const Home: React.FC = () => {
       />
 
       <HeroSection />
-      <NeedSearch />
       <ProjectsSection />
       <DevToolsSection
         id="devtools"

@@ -13,42 +13,42 @@ export type Capability = {
 
 export const LAB_CAPABILITIES: Capability[] = [
   {
-    icon: "🧠",
+    icon: "IA",
     tag: "01 • IA APLICADA",
     title: "Inteligência Artificial",
     description:
       "Agentes, RAG, embeddings locais e LLMs aplicados a problemas reais — com privacidade por design e custo sob controle.",
   },
   {
-    icon: "⚡",
+    icon: "UTIL",
     tag: "02 • UTILITÁRIOS",
     title: "Produtos Utilitários",
     description:
       "Ferramentas rápidas, gratuitas e sem complicação que resolvem dores específicas — de PDFs a buscas semânticas.",
   },
   {
-    icon: "🔀",
+    icon: "AUTO",
     tag: "03 • AUTOMAÇÃO",
     title: "Automação & Integrações",
     description:
       "Fluxos inteligentes com n8n, APIs públicas e agentes que reduzem operação manual em semanas.",
   },
   {
-    icon: "🌐",
+    icon: "WEB",
     tag: "04 • WEB",
     title: "Desenvolvimento Web",
     description:
       "Sistemas e interfaces de alta performance — da arquitetura ao deploy, com foco em velocidade e manutenibilidade.",
   },
   {
-    icon: "🔒",
+    icon: "LGPD",
     tag: "05 • PRIVACIDADE",
     title: "Dados & Privacidade",
     description:
       "LGPD por design, processamento efêmero e redação automática de dados sensíveis como premissa, não como extra.",
   },
   {
-    icon: "🧪",
+    icon: "P&D",
     tag: "06 • P&D",
     title: "Experimentação",
     description:
@@ -58,19 +58,19 @@ export const LAB_CAPABILITIES: Capability[] = [
 
 export const HOME_CAPABILITIES: Capability[] = [
   {
-    icon: "⚡",
+    icon: "UTIL",
     title: "Produtos Utilitários",
     description:
       "Ferramentas que resolvem problemas específicos — PDF, conversão, automação. Rápidas, gratuitas e sem complicação.",
   },
   {
-    icon: "🧠",
+    icon: "IA",
     title: "IA Aplicada",
     description:
       "Agentes inteligentes, automações de processo, cálculos automatizados e sistemas que aprendem e evoluem com uso.",
   },
   {
-    icon: "🛠",
+    icon: "DEV",
     title: "Desenvolvimento Web",
     description:
       "Sistemas web, APIs, integrações e sites. Da prototipação ao deploy, com tecnologia de ponta.",
