@@ -1,7 +1,5 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { SOCIAL_LINKS } from "../../../constants/social";
-import { trackCtaClick } from "../../../utils/analytics";
 import { NOISE_BACKGROUND } from "../../../constants/backgrounds";
 
 export const HeroSection: React.FC = () => {
@@ -58,19 +56,6 @@ export const HeroSection: React.FC = () => {
               </span>
             </motion.button>
 
-            <motion.a
-              href={SOCIAL_LINKS.whatsapp}
-              onClick={() => trackCtaClick({ label: "Falar sobre um projeto", location: "home_hero", to: "external_whatsapp" })}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="border-2 border-white text-white px-6 py-4 md:px-10 md:py-6 text-sm md:text-base font-black uppercase tracking-[0.2em] hover:bg-white hover:text-slate-950 transition-all"
-              style={{ borderRadius: "1px" }}
-            >
-              FALAR SOBRE UM PROJETO
-              <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
-            </motion.a>
           </div>
 
         </motion.div>

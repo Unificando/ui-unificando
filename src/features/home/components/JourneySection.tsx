@@ -1,5 +1,4 @@
 import React from "react";
-import { CtaButton } from "../../../components/common/CtaButton";
 
 export const JourneySection: React.FC = () => {
   return (
@@ -41,11 +40,9 @@ export const JourneySection: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-white font-bold mb-12 max-w-lg mx-auto text-[11px] uppercase tracking-[0.2em] leading-loose">
+        <p className="text-white font-bold max-w-lg mx-auto text-[11px] uppercase tracking-[0.2em] leading-loose">
           Projetos autorais, produtos utilitários ou sistemas com IA — o processo é o mesmo.
         </p>
-
-        <CtaButton trackingLocation="home_journey" />
       </div>
     </section>
   );

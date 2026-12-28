@@ -40,9 +40,9 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 | `src/routes.ts` | Constante `ROUTES` — fonte única dos caminhos. |
 | `src/router/index.tsx` | `AppRouter`: lazy loading, Suspense, AnimatePresence, tabela de rotas. |
 | `src/index.css` | Único CSS global: `@import "tailwindcss"`, Inter, smooth scroll. |
-| `src/components/common/` | Componentes transversais: `SEO`, `CtaButton`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`. |
+| `src/components/common/` | Componentes transversais: `SEO`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`. |
 | `src/components/layout/` | `Layout`, `Header`, `Footer` (estrutura global). |
-| `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`, `CtaSection`. |
+| `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`. |
 | `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `About`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `NotFound`. |
 | `src/hooks/` | `useHeaderMenu` (+ testes). |
 | `src/utils/` | `analytics.ts` (+ testes). |
@@ -66,7 +66,7 @@ export const ROUTES = {
   LAB: "/laboratorio",
   LEGACY_METHOD: "/metodo-unificando", // redireciona para a Home (página removida)
   ABOUT: "/sobre",
-  LEGACY_CONTACT: "/contato", // redireciona para a Home (a página de contato foi removida; contato é só via WhatsApp)
+  LEGACY_CONTACT: "/contato", // redireciona para a Home (página removida; o único CTA de contato é o botão do Header)
   PRIVACY: "/privacidade",
   TERMS: "/termos",
   LINKS: "/links",
@@ -93,7 +93,7 @@ export const ROUTES = {
 | `/sobre` | About | Manifesto, o que somos/não somos, princípios, quem constrói |
 | `/privacidade` | PrivacyPolicy | Política LGPD (documento extenso) |
 | `/termos` | TermsOfService | Termos de uso |
-| `/links` | LinksPage | Todos os canais (página sem Header/Footer/WhatsApp — ver `Layout.tsx`) |
+| `/links` | LinksPage | Projetos no ar e canais (página sem Header/Footer/chat — ver `Layout.tsx`) |
 | `*` | NotFound | 404 + SEO noindex |
 | `/servicos` | (redirect) | `<Navigate to="/laboratorio" replace />` |
 
@@ -114,7 +114,7 @@ constants/ + data/  ──►  pages/ + features/  ──►  components/common/
   - `HelmetProvider` (metadados por página);
   - `dataLayer` do Google (via `src/utils/analytics.ts`), acessado por `window`.
   - Estado local via `useState` em componentes (menu mobile, busca da home).
-- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; `CtaButton`, Header e LinksPage emitem `cta_click` (destino `external_whatsapp`).
+- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; Header e LinksPage emitem `cta_click` (destino `external_whatsapp`).
 
 ---
 

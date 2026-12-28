@@ -68,17 +68,6 @@ export const Footer: React.FC = () => {
                 SOBRE
               </Link>
             </li>
-            <li>
-              <a
-                href={SOCIAL_LINKS.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:bg-[#ccff00] hover:px-2 transition-all inline-block py-2"
-              >
-                WHATSAPP
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-            </li>
           </ul>
         </div>
       </div>

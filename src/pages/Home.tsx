@@ -11,7 +11,6 @@ import { RoadmapSection } from "../features/home/components/RoadmapSection";
 import { CapabilitiesSection } from "../features/home/components/CapabilitiesSection";
 import { SolutionsSection } from "../features/home/components/SolutionsSection";
 import { JourneySection } from "../features/home/components/JourneySection";
-import { CtaSection } from "../features/home/components/CtaSection";
 
 // Fora do componente: referência estável para o hook não refazer a busca a cada render.
 const TOOLS = [...DEVTOOLS, ...OPEN_SERVERS];
@@ -86,7 +85,6 @@ export const Home: React.FC = () => {
       <CapabilitiesSection />
       <SolutionsSection />
       <JourneySection />
-      <CtaSection />
     </PageTransition>
   );
 };

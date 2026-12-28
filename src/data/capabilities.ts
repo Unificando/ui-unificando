@@ -1,7 +1,6 @@
 import { ROUTES } from "../routes";
 
 export type Capability = {
-  icon?: string;
   tag?: string;
   title: string;
   description: string;
@@ -52,19 +51,16 @@ export const LAB_CAPABILITIES: Capability[] = [
 
 export const HOME_CAPABILITIES: Capability[] = [
   {
-    icon: "UTIL",
     title: "Produtos Utilitários",
     description:
       "Ferramentas que resolvem problemas específicos — PDF, conversão, automação. Rápidas, gratuitas e sem complicação.",
   },
   {
-    icon: "IA",
     title: "IA Aplicada",
     description:
       "Agentes inteligentes, automações de processo, cálculos automatizados e sistemas que aprendem e evoluem com uso.",
   },
   {
-    icon: "DEV",
     title: "Desenvolvimento Web",
     description:
       "Sistemas web, APIs, integrações e sites. Da prototipação ao deploy, com tecnologia de ponta.",

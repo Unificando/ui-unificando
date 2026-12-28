@@ -4,8 +4,6 @@ import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
 import { Link } from "react-router-dom";
 import { ROUTES } from "../routes";
-import { SOCIAL_LINKS } from "../constants/social";
-import { trackCtaClick } from "../utils/analytics";
 
 export const About: React.FC = () => {
   return (
@@ -210,16 +208,6 @@ export const About: React.FC = () => {
             >
               VER PROJETOS
             </Link>
-            <a
-              href={SOCIAL_LINKS.whatsapp}
-              onClick={() => trackCtaClick({ label: "Falar no WhatsApp", location: "about_footer", to: "external_whatsapp" })}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block border-2 border-white text-white px-8 py-4 text-xs font-black uppercase tracking-[0.2em] hover:bg-white hover:text-slate-950 transition-all"
-            >
-              FALAR NO WHATSAPP
-              <span className="sr-only"> (abre em nova aba)</span>
-            </a>
           </div>
         </div>
       </section>

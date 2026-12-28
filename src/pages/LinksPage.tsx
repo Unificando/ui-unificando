@@ -20,7 +20,7 @@ export const LinksPage: React.FC = () => {
     <>
       <SEO
         title="Links | Unificando — Laboratório de Projetos Autorais & IA"
-        description="Projetos no ar, WhatsApp e redes do laboratório Unificando."
+        description="Projetos no ar e redes do laboratório Unificando."
         canonical={ROUTES.LINKS}
         robots="noindex, follow"
       />
@@ -62,16 +62,6 @@ export const LinksPage: React.FC = () => {
           </nav>
 
           <div className="w-full space-y-4">
-            <a
-              href={SOCIAL_LINKS.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("Falar no WhatsApp", "links_whatsapp", "external_whatsapp")}
-              className={cardCls}
-            >
-              <span className="block font-black uppercase text-slate-950">Falar no WhatsApp <span aria-hidden="true">↗</span></span>
-              <span className="sr-only">(abre em nova aba)</span>
-            </a>
             <Link
               to={ROUTES.HOME}
               onClick={() => track("Visitar o site", "links_site", ROUTES.HOME)}

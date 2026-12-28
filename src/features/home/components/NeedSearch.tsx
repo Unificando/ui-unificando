@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { SOCIAL_LINKS } from "../../../constants/social";
 import { searchCards } from "../../../utils/needSearch";
 import type { ProjectCardData } from "./ProjectCard";
 
@@ -116,9 +115,8 @@ export const NeedSearch: React.FC = () => {
             <p className="font-medium text-slate-700">
               Nenhum projeto encontrado para “{lastQuery}”. Hoje temos ferramentas de PDF, busca de vagas e devtools de IA.
             </p>
-            <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer" className={linkCls}>
-              Falar sobre uma ideia no WhatsApp →
-              <span className="sr-only"> (abre em nova aba)</span>
+            <a href="#projetos-lista" className={linkCls}>
+              Ver todos os projetos ↓
             </a>
           </div>
         )}

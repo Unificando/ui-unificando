@@ -130,7 +130,7 @@ Sombras são um elemento central do Brutalismo. Sempre sem `blur`, sempre com co
 | Hard Lg (preto)      | `shadow-[8px_8px_0px_#000]` | Cards, módulos de destaque              |
 | Hard Md (preto)      | `shadow-[4px_4px_0px_#000]` | Badges, sub-cards, inputs               |
 | Hard Sm (preto)      | `shadow-[2px_2px_0px_#000]` | Elementos menores, labels               |
-| Hard White           | `shadow-[4px_4px_0px_#fff]` (logo) / `shadow-[6px_6px_0px_#fff]` (CtaButton) | Destaques neon sobre fundo claro |
+| Hard White           | `shadow-[4px_4px_0px_#fff]` (logo) | Destaques neon sobre fundo claro |
 | Hard Neon            | `shadow-[3px_3px_0px_#ccff00]` / `shadow-[4px_4px_0px_#ccff00]` | Destaques sobre fundo escuro (footer, ErrorBoundary) |
 
 Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pressionar (`focus:translate-x-[2px] focus:translate-y-[2px] focus:shadow-[2px_2px_0px_#000]`) ou ampliar ao passar o mouse (`group-hover:shadow-[8px_8px_0px_#000]`).
@@ -139,25 +139,9 @@ Padrões de hover: elementos interativos costumam reduzir o deslocamento ao pres
 
 ## 5. Componentes Chave
 
-> Importante: o projeto **não tem uma biblioteca de primitivos genéricos** (`Button`, `Card`, `Section`, `Container`). Existe apenas um primitivo de CTA reutilizável (`CtaButton`). Cards, badges e seções são construídos inline com classes utilitárias em cada página/feature. Abaixo, o catálogo **real** de componentes de `src/components/` e os padrões visuais de facto usados no JSX.
+> Importante: o projeto **não tem uma biblioteca de primitivos genéricos** (`Button`, `Card`, `Section`, `Container`). Os botões são classes Tailwind inline em cada seção. O único CTA de contato do site é o botão "Falar no WhatsApp" do Header.
 
-### 5.1 CtaButton (único primitivo)
-
-Local: `src/components/common/CtaButton.tsx`. É um link para o WhatsApp (`SOCIAL_LINKS.whatsapp`, nova aba) e sempre dispara `cta_click`; `variant="dark"` para uso sobre fundo lima.
-
-```tsx
-// Props: label (default "Vamos construir algo?"), size ("md" | "lg"), className, trackingLabel, trackingLocation
-<CtaButton
-  label="Falar com o laboratório"
-  size="lg"
-  trackingLabel="hero_cta"
-  trackingLocation="hero"
-/>
-```
-
-Estilo base: `bg-[#ccff00] text-slate-950 font-black hover:bg-white transition-all uppercase tracking-[0.2em] shadow-[6px_6px_0px_#fff]` + `borderRadius: 0` inline. Sizes: `md` = `px-10 py-5 text-sm md:text-base`; `lg` = `px-12 py-6 text-base`.
-
-### 5.2 Header
+### 5.1 Header
 
 Local: `src/components/layout/Header.tsx` (usa `src/hooks/useHeaderMenu.ts`).
 
@@ -173,7 +157,7 @@ Local: `src/components/layout/Footer.tsx`.
 
 - Fundo `bg-white`, separador `border-t-8 border-slate-950`, grid `grid-cols-2 md:grid-cols-4`.
 - Logo em bloco neon com sombra `shadow-[6px_6px_0px_#000] md:shadow-[8px_8px_0px_#000]`.
-- Colunas "Laboratório" (Projetos), "Links" (Sobre/WhatsApp), ícone social Instagram (botão quadrado `border-4` com hover neon).
+- Colunas "Laboratório" (Projetos), "Links" (Sobre), ícone social Instagram (botão quadrado `border-4` com hover neon).
 - Rodapé com copyright `bg-slate-950 text-[#ccff00]`, links Privacidade/Termos, bloco `bg-slate-50 border-4` "Recife - PE" e assinatura do Renato.
 
 ### 5.7 LoadingFallback
@@ -299,7 +283,7 @@ Estes são os snippets que aparecem repetidos no JSX — use como referência ao
 
 ### 9.1 Erro (Danger)
 
-- **Cor de facto:** `red-500`/`red-600` (Tailwind) — ex.: bloco "o que não somos" com sombra `[4px_4px_0px_#ef4444]` (About), `#25D366` (WhatsApp).
+- **Cor de facto:** `red-500`/`red-600` (Tailwind) — ex.: bloco "o que não somos" com sombra `[4px_4px_0px_#ef4444]` (About)).
 - **Estética:** blocos sólidos com borda `border-4 border-slate-950` e sombra hard.
 
 ### 9.3 Loading (Skeletons / spinners)

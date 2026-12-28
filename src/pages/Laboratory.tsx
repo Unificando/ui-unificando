@@ -2,7 +2,6 @@ import React from "react";
 import { motion } from "framer-motion";
 import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
-import { CtaButton } from "../components/common/CtaButton";
 import { ROUTES } from "../routes";
 import { DevToolsSection } from "../features/home/components/DevToolsSection";
 import { NOISE_BACKGROUND } from "../constants/backgrounds";
@@ -42,12 +41,11 @@ export const Laboratory: React.FC = () => {
               FAZER.
             </span>
           </h1>
-          <p className="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-12">
+          <p className="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
             Cada produto no ar é uma demonstração prática. Aqui, o que
             construímos nasce de uma necessidade real — e o que não resolve
             problema, não entra.
           </p>
-          <CtaButton label="FALAR SOBRE UM PROJETO" trackingLocation="lab_hero" />
         </div>
       </section>
 
@@ -148,24 +146,6 @@ export const Laboratory: React.FC = () => {
         description="Ferramentas de engenharia de prompt abertas e em uso — agnósticas de stack e de LLM."
         className="py-24 bg-white border-b-8 border-slate-950"
       />
-
-      {/* CTA */}
-      <section className="py-24 md:py-32 bg-slate-950 text-white text-center relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay"
-          style={{ backgroundImage: NOISE_BACKGROUND }}
-        />
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10 flex flex-col items-center">
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-8">
-            TEM UMA IDEIA?
-          </h2>
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-12">
-            Projetos autorais, ferramentas utilitárias ou sistemas com IA — toda
-            ideia começa com uma conversa.
-          </p>
-          <CtaButton label="FALAR SOBRE UM PROJETO" size="lg" trackingLocation="lab_footer" />
-        </div>
-      </section>
     </PageTransition>
   );
 };
