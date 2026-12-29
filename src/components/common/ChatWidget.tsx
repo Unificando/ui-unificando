@@ -244,7 +244,7 @@ const ChatWidget: React.FC = () => {
                     id="tinho-chat-title"
                     className="truncate text-xs font-black uppercase tracking-widest text-slate-950"
                   >
-                    Tinho · IA do Renato
+                    Tinho · IA da Unificando
                   </h2>
                 </div>
                 <p id="tinho-chat-desc" className="mt-0.5 truncate text-[11px] font-semibold text-slate-900">
@@ -306,7 +306,7 @@ const ChatWidget: React.FC = () => {
                         Bem-vindo
                       </p>
                       <p className="mt-1.5 text-sm leading-relaxed text-slate-900">
-                        Oi, sou o <strong className="font-extrabold">Tinho</strong> — apelido de colégio do Renato que virou assistente de IA. Posso responder com base nos projetos, experimentos e artigos publicados aqui na Unificando.
+                        Oi, sou o <strong className="font-extrabold">Tinho</strong>, a IA da Unificando. Posso responder com base nos projetos, experimentos e artigos publicados aqui.
                       </p>
                     </div>
 
