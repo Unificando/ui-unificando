@@ -30,7 +30,6 @@ export const CapabilitiesSection: React.FC = () => {
               transition={{ delay: index * 0.1 }}
               className={`p-8 md:p-12 bg-white ${index !== 2 ? 'border-b-2 md:border-b-0 md:border-r-2' : ''} border-slate-950 hover:bg-slate-950 hover:text-white transition-colors duration-300 group`}
             >
-              <div className="text-4xl mb-8">{item.icon}</div>
               <h3 className="font-black mb-4 text-sm uppercase tracking-[0.2em] group-hover:text-[#ccff00] transition-colors">
                 {item.title}
               </h3>

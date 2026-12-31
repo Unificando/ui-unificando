@@ -1,15 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
-export type ProjectCardData = {
-  title: string;
-  status: string;
-  statusColor: string;
-  description: string;
-  tags: string[];
-  link?: string;
-  ctaLabel?: string;
-};
+import type { ProjectCardData } from "../../../types/ui";
 
 interface ProjectCardProps {
   project: ProjectCardData;
@@ -50,6 +43,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           </span>
         ))}
       </div>
+
+      {project.caseSlug && (
+        <Link
+          to={`/projetos/${project.caseSlug}`}
+          className="mr-6 text-xs font-black uppercase tracking-widest text-slate-950 inline-flex items-center gap-2 border-b-2 border-slate-950 pb-1"
+        >
+          Ver case <span aria-hidden="true">→</span>
+        </Link>
+      )}
 
       {project.link && (
         <a

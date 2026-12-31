@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { PageTransition } from "../components/common/PageTransition";
 import { SEO } from "../components/common/SEO";
-import { ROUTES } from "../routes";
+import { ROUTES, SITE_URL } from "../routes";
 
 export const PrivacyPolicy: React.FC = () => {
   const sections = [
@@ -25,7 +25,7 @@ export const PrivacyPolicy: React.FC = () => {
           </li>
           <li className="flex items-start gap-3">
             <span className="bg-slate-950 text-[#ccff00] px-2 border-2 border-slate-950 font-black">✓</span>
-            <span>Pessoas que entram em contato pelo formulário, e-mail ou WhatsApp.</span>
+            <span>Pessoas que entram em contato por e-mail ou WhatsApp.</span>
           </li>
         </ul>
       ),
@@ -65,8 +65,9 @@ export const PrivacyPolicy: React.FC = () => {
           <p>Os dados coletados variam conforme o produto utilizado e podem incluir:</p>
           <div className="grid sm:grid-cols-2 gap-4">
              {[
-               "Nome e WhatsApp (apenas via contato)",
-               "Dados de navegação e analytics (GA4, Meta Pixel)",
+               "Nome e telefone (quando você chama no WhatsApp)",
+               "Dados de navegação e analytics (GA4, somente com o seu consentimento)",
+               "Mensagens enviadas ao assistente de IA Tinho (chat do site)",
                "Dados técnicos (IP, navegador, data e hora)",
                "Arquivos enviados ao PDF Unificando (processamento efêmero)",
              ].map((d, i) => (
@@ -76,7 +77,7 @@ export const PrivacyPolicy: React.FC = () => {
              ))}
           </div>
           <p className="text-sm font-black uppercase text-slate-600 italic">
-            * Os produtos do laboratório funcionam sem cadastro. No Med Unificando (hoje desativado), as buscas por IA são processadas 100% no navegador — nenhum dado de busca é enviado a servidores ou APIs externas.
+            * Os produtos do laboratório funcionam sem cadastro. No Med Unificando (hoje desativado), as buscas por IA eram processadas no nosso próprio servidor, sem envio a provedores externos de IA.
           </p>
         </div>
       ),
@@ -86,8 +87,7 @@ export const PrivacyPolicy: React.FC = () => {
       content: (
         <div className="flex flex-wrap gap-4">
           {[
-            "Formulário de contato",
-            "Cookies de analytics e publicidade",
+            "Cookies de analytics (com consentimento)",
             "Uploads efêmeros de arquivos",
             "Logs de segurança e infraestrutura",
           ].map((c, i) => (
@@ -106,8 +106,8 @@ export const PrivacyPolicy: React.FC = () => {
             {[
               "Responder contatos e conversas sobre projetos",
               "Operar e melhorar os produtos do laboratório",
-              "Medir audiência e desempenho (GA4, Meta Pixel)",
-              "Exibir publicidade relevante (AdSense)",
+              "Medir audiência e desempenho (GA4, somente com o seu consentimento)",
+              "Responder perguntas feitas ao assistente Tinho",
               "Garantir segurança e estabilidade dos serviços",
               "Cumprir obrigações legais",
             ].map((u, i) => (
@@ -125,7 +125,7 @@ export const PrivacyPolicy: React.FC = () => {
       content: (
         <div className="bg-slate-950 text-white p-6 border-4 border-slate-950 shadow-[8px_8px_0px_#ccff00]">
           <p className="font-mono font-bold text-sm uppercase leading-relaxed">
-            O laboratório aplica IA com responsabilidade. NÃO utilizamos dados de usuários para treinar modelos de IA. Onde a IA é usada em nossos produtos, o processamento é local (como era no Med Unificando, hoje desativado) ou acontece através de provedores terceiros, sujeitos às políticas próprias de cada provedor.
+            O laboratório aplica IA com responsabilidade. NÃO utilizamos dados de usuários para treinar modelos de IA. Onde a IA é usada em nossos produtos, o processamento é local (como era no Med Unificando, hoje desativado) ou acontece através de provedores terceiros, sujeitos às políticas próprias de cada provedor. As mensagens enviadas ao assistente Tinho são processadas pela OpenAI para gerar a resposta. Perguntas e respostas ficam registradas nos nossos servidores por até 90 dias, para qualidade e segurança. No seu navegador, o histórico recente fica só na sessão e some ao fechá-la. Não envie dados pessoais ou sensíveis no chat.
           </p>
         </div>
       ),
@@ -133,15 +133,15 @@ export const PrivacyPolicy: React.FC = () => {
     {
       title: "8. Compartilhamento",
       content:
-        "Os dados são compartilhados apenas com parceiros essenciais: Google (Analytics e AdSense), Meta (Pixel) e provedores de infraestrutura e hospedagem. O Unificando nunca vende seus dados.",
+        "Os dados são compartilhados apenas com parceiros essenciais: Google (Analytics, somente com o seu consentimento), OpenAI (mensagens do chat) e provedores de infraestrutura e hospedagem. O Unificando nunca vende seus dados.",
     },
     {
       title: "9. Cookies & Rastreamento",
       content: (
         <div className="space-y-4">
-          <p>Utilizamos cookies e tecnologias similares para medir audiência (Google Analytics), conversões (Meta Pixel) e exibir anúncios (Google AdSense). Esses serviços podem coletar dados de navegação conforme suas próprias políticas.</p>
+          <p>Utilizamos cookies e tecnologias similares para medir audiência (Google Analytics). Eles só são ativados depois que você aceita no aviso de cookies; até lá, nada é carregado. Você pode mudar a escolha a qualquer momento em "Cookies", no rodapé do site. O Google pode coletar dados de navegação conforme a própria política.</p>
           <p className="text-sm font-black uppercase text-slate-600 italic">
-            Você pode gerenciar ou bloquear cookies nas configurações do seu navegador, além de controlar anúncios personalizados nas plataformas do Google e da Meta.
+            Você também pode gerenciar ou bloquear cookies nas configurações do seu navegador.
           </p>
         </div>
       ),
@@ -176,14 +176,14 @@ export const PrivacyPolicy: React.FC = () => {
           "name": "Política de Privacidade - Unificando",
           "description": "Explicação completa sobre como tratamos seus dados sob a LGPD.",
           "datePublished": "2024-01-01",
-          "dateModified": "2026-09-02",
+          "dateModified": "2026-12-31",
           "breadcrumb": {
              "@type": "BreadcrumbList",
              "itemListElement": [{
                "@type": "ListItem",
                "position": 1,
                "name": "Início",
-               "item": "https://unificando.com.br"
+               "item": SITE_URL
              },{
                "@type": "ListItem",
                "position": 2,
@@ -202,7 +202,7 @@ export const PrivacyPolicy: React.FC = () => {
               <span className="bg-[#ccff00] px-4 -rotate-1 inline-block border-8 border-slate-950 shadow-[10px_10px_0px_#000]">PRIVACIDADE.</span>
             </h1>
             <div className="flex items-center gap-4">
-               <span className="bg-slate-950 text-white px-3 py-1 font-black uppercase text-xs">ATUALIZADO SET/2026</span>
+               <span className="bg-slate-950 text-white px-3 py-1 font-black uppercase text-xs">ATUALIZADO DEZ/2026</span>
                <span className="font-mono font-black text-xs uppercase text-slate-400 italic">LGPD COMPLIANT_</span>
             </div>
           </div>

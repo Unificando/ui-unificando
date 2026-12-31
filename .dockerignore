@@ -4,6 +4,11 @@ dist
 .vscode
 .gemini
 .env
+.env.*
+.agents
+.ag-kit-backups
+.refactor
+docs
 docker-compose.yml
 Dockerfile
 README.md

@@ -4,69 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google Tag Manager + GA4: carregados de forma adiada (idle ou primeira interação) para não bloquear o carregamento inicial -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-
-      function loadGoogleTags() {
-        if (window.__gtmLoaded) return;
-        window.__gtmLoaded = true;
-
-        (function (w, d, s, l, i) {
-          w[l] = w[l] || [];
-          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-          var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s),
-            dl = l != "dataLayer" ? "&l=" + l : "";
-          j.async = true;
-          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-          f.parentNode.insertBefore(j, f);
-        })(window, document, "script", "dataLayer", "GTM-NV6BPT7T");
-
-        var gaScript = document.createElement("script");
-        gaScript.async = true;
-        gaScript.src = "https://www.googletagmanager.com/gtag/js?id=G-F0XYHKBGM1";
-        document.head.appendChild(gaScript);
-        gtag("js", new Date());
-        gtag("config", "G-F0XYHKBGM1");
-      }
-
-      var interactionEvents = ["scroll", "mousemove", "touchstart", "keydown"];
-      function onFirstInteraction() {
-        interactionEvents.forEach(function (evt) {
-          window.removeEventListener(evt, onFirstInteraction, { passive: true });
-        });
-        loadGoogleTags();
-      }
-      interactionEvents.forEach(function (evt) {
-        window.addEventListener(evt, onFirstInteraction, { passive: true });
-      });
-      window.addEventListener("load", function () {
-        if ("requestIdleCallback" in window) {
-          requestIdleCallback(loadGoogleTags, { timeout: 8000 });
-        } else {
-          setTimeout(loadGoogleTags, 6000);
-        }
-      });
-    </script>
-    <!-- End Google Tag Manager + GA4 -->
+    <!-- GTM + GA4: carregados por src/utils/consent.ts, só após o aceite do visitante -->
     <title>Unificando | Laboratório de Projetos Autorais &amp; IA</title>
     <meta
       name="description"
       content="Laboratório de Projetos Autorais & IA: ferramentas utilitárias, sistemas com inteligência artificial e produtos digitais — da ideia ao deploy."
     />
-    <meta name="keywords" content="Unificando, laboratório digital, projetos autorais, IA aplicada, ferramentas utilitárias, produtos digitais, P&D, inteligência artificial, desenvolvimento de produto, Recife" />
     <meta name="author" content="Unificando" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <link rel="llms" href="/llms.txt" title="AI Discovery" type="text/plain" />
     <!-- Bing AI Crawler -->
     <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large" />
-    <!-- ChatGPT / AI Crawlers -->
-    <meta name="chatgpt" content="all" />
-    <meta name="ai-crawler" content="all" />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
@@ -80,8 +27,11 @@
     />
     <meta
       property="og:image"
-      content="https://unificando.com.br/og-image.svg"
+      content="https://unificando.com.br/og-image.png"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Unificando — laboratório de projetos autorais e IA" />
     <meta property="og:url" content="https://unificando.com.br" />
     <meta property="og:site_name" content="Unificando" />
 
@@ -97,10 +47,11 @@
     />
     <meta
       name="twitter:image"
-      content="https://unificando.com.br/og-image.svg"
+      content="https://unificando.com.br/og-image.png"
     />
 
     <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" href="/favicon.png" />
@@ -108,32 +59,14 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Sem onload inline: a CSP não permite script inline -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
     />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
   </head>
 
   <body class="bg-slate-50 text-slate-900">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NV6BPT7T"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
     <div id="root"></div>
     <script type="module" src="/src/index.tsx"></script>
   </body>

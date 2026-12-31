@@ -1,13 +1,13 @@
 import React from "react";
-import { ProjectCard, ProjectCardData } from "./ProjectCard";
-import { DEVTOOLS } from "../../../constants/devtools";
+import { ProjectCard } from "./ProjectCard";
+import type { ProjectCardData } from "../../../types/ui";
 
 interface DevToolsSectionProps {
   id?: string;
   title: React.ReactNode;
   description: string;
   className?: string;
-  items?: ProjectCardData[];
+  items: ProjectCardData[];
 }
 
 export const DevToolsSection: React.FC<DevToolsSectionProps> = ({
@@ -15,7 +15,7 @@ export const DevToolsSection: React.FC<DevToolsSectionProps> = ({
   title,
   description,
   className = "py-24 md:py-32 bg-white border-b-2 border-slate-950",
-  items = DEVTOOLS,
+  items,
 }) => {
   return (
     <section id={id} className={`${className} scroll-mt-24`}>

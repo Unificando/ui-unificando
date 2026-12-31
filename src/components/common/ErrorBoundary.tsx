@@ -1,4 +1,5 @@
 import React from "react";
+import { pushDataLayer } from "../../utils/analytics";
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -22,6 +23,8 @@ export class ErrorBoundary extends React.Component<
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
     console.error("ErrorBoundary caught:", error, info);
+    // Só chega ao GA4 se o visitante aceitou os cookies (o dataLayer só é lido depois do consentimento).
+    pushDataLayer({ event: "js_error", error_message: error.message.slice(0, 200) });
   }
 
   render() {

@@ -2,20 +2,20 @@ import React from "react";
 import { motion } from "framer-motion";
 import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
-import { CtaButton } from "../components/common/CtaButton";
 import { ROUTES } from "../routes";
 import { DevToolsSection } from "../features/home/components/DevToolsSection";
+import { useVitrine } from "../hooks/useVitrine";
 import { NOISE_BACKGROUND } from "../constants/backgrounds";
 import { LAB_CAPABILITIES, LAB_PD_AREAS } from "../data/capabilities";
 
 export const Laboratory: React.FC = () => {
+  const { devtools } = useVitrine();
   return (
     <PageTransition>
       <SEO
         title="Laboratório | Unificando — Projetos Autorais & IA"
         description="O que o laboratório sabe fazer: IA aplicada, produtos utilitários, automações e desenvolvimento web — projetos autorais da ideia ao deploy."
         canonical={ROUTES.LAB}
-        keywords="laboratório digital, projetos autorais, IA aplicada, produtos utilitários, automação com IA, desenvolvimento web, desenvolvimento de produto, P&D, Recife"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
@@ -42,12 +42,11 @@ export const Laboratory: React.FC = () => {
               FAZER.
             </span>
           </h1>
-          <p className="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-12">
+          <p className="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
             Cada produto no ar é uma demonstração prática. Aqui, o que
             construímos nasce de uma necessidade real — e o que não resolve
             problema, não entra.
           </p>
-          <CtaButton label="FALAR SOBRE UM PROJETO" />
         </div>
       </section>
 
@@ -83,7 +82,6 @@ export const Laboratory: React.FC = () => {
                   <div className="inline-block bg-slate-950 text-white text-[10px] font-black px-3 py-1 uppercase tracking-widest mb-6 group-hover:bg-[#ccff00] group-hover:text-slate-950 transition-colors">
                     {item.tag}
                   </div>
-                  <div className="text-4xl mb-6">{item.icon}</div>
                   <h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter mb-4">
                     {item.title}
                   </h3>
@@ -125,9 +123,6 @@ export const Laboratory: React.FC = () => {
                 transition={{ delay: index * 0.1 }}
                 className="bg-white border-4 border-slate-950 p-8 shadow-[8px_8px_0px_#000] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[12px_12px_0px_#000] transition-all"
               >
-                <div className="inline-block bg-slate-950 text-[#ccff00] font-black uppercase tracking-widest text-[10px] px-3 py-1 border-2 border-slate-950 mb-4">
-                  {area.tag}
-                </div>
                 <h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter mb-3">
                   {area.title}
                 </h3>
@@ -142,6 +137,7 @@ export const Laboratory: React.FC = () => {
 
       {/* DevTools / Open Source */}
       <DevToolsSection
+        items={devtools}
         title={
           <>
             P&D PUBLICADO
@@ -152,24 +148,6 @@ export const Laboratory: React.FC = () => {
         description="Ferramentas de engenharia de prompt abertas e em uso — agnósticas de stack e de LLM."
         className="py-24 bg-white border-b-8 border-slate-950"
       />
-
-      {/* CTA */}
-      <section className="py-24 md:py-32 bg-slate-950 text-white text-center relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay"
-          style={{ backgroundImage: NOISE_BACKGROUND }}
-        />
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 relative z-10 flex flex-col items-center">
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-8">
-            TEM UMA IDEIA?
-          </h2>
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed mb-12">
-            Projetos autorais, ferramentas utilitárias ou sistemas com IA — toda
-            ideia começa com uma conversa.
-          </p>
-          <CtaButton label="FALAR SOBRE UM PROJETO" size="lg" />
-        </div>
-      </section>
     </PageTransition>
   );
 };

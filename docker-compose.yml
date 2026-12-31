@@ -3,12 +3,8 @@ services:
     container_name: unificando-frontend
     build:
       context: .
-      args:
-        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY}
-        VITE_N8N_WEBHOOK_URL: ${VITE_N8N_WEBHOOK_URL}
-        VITE_CHATWOOT_TOKEN: ${VITE_CHATWOOT_TOKEN}
     ports:
-      - "127.0.0.1:11004:80"
+      - "127.0.0.1:11004:8080"
     restart: always
     environment:
       - NGINX_ENTRYPOINT_LOCAL_RESOLVERS=0
@@ -21,3 +17,13 @@ services:
       - /var/run:uid=101,gid=101
     cap_drop:
       - ALL
+    # Rede do hub (cortex-unificando): o nginx faz proxy do chat para hub-api:11020.
+    # Se o hub roda em outro lugar, ajuste o `set $hub` em nginx.conf e remova esta rede.
+    networks:
+      - default
+      - hub
+
+networks:
+  hub:
+    external: true
+    name: ${HUB_NETWORK:-cortex-unificando-prod_default}

@@ -1,18 +1,19 @@
 import React from "react";
-import { ProjectCard, ProjectCardData } from "./ProjectCard";
+import { ProjectCard } from "./ProjectCard";
+import type { ProjectCardData } from "../../../types/ui";
 
 const roadmap: ProjectCardData[] = [
   {
     title: "Sistema de Afiliados",
-    status: "Em validação",
-    statusColor: "bg-yellow-500",
+    status: "Em desenvolvimento",
+    statusColor: "bg-amber-500",
     description: "Plataforma inteligente para gestão e monitoramento de afiliados com IA.",
     tags: ["React", "IA"],
   },
   {
     title: "Cálculo Previdenciário",
-    status: "Ideia",
-    statusColor: "bg-blue-500",
+    status: "Em desenvolvimento",
+    statusColor: "bg-amber-500",
     description: "Automação de cálculos previdenciários com inteligência artificial.",
     tags: ["IA", "Python"],
   },

@@ -6,7 +6,7 @@
 
 ## 1. Visão Geral
 
-Aplicação **SPA (Single Page Application)** construída com **Vite 6 + React 19 + TypeScript 5.8 (strict)** e estilizada com **Tailwind CSS v4** (CSS-first, sem `tailwind.config`). Animações com **Framer Motion 12**; navegação com **react-router-dom 7**; gestão de metadados/SEO com **react-helmet-async**. Não há backend próprio — o site é estático e o "backend" é o próprio WhatsApp (formulário de contato redireciona para `wa.me`).
+Aplicação **SPA (Single Page Application)** construída com **Vite 6 + React 19 + TypeScript 5.8 (strict)** e estilizada com **Tailwind CSS v4** (CSS-first, sem `tailwind.config`). Animações com **Framer Motion 12**; navegação com **react-router-dom 7**; gestão de metadados/SEO com **react-helmet-async**. Não há backend próprio: o site é estático e fala com o **hub (cortex-unificando)** por um proxy same-origin do Nginx (chat RAG, busca semântica, status dos projetos e cases — ver §4 e `docs/build-and-deploy.md`). O contato direto é o botão do Header (`wa.me`).
 
 ### Stack de entrada (`src/index.tsx`)
 
@@ -26,7 +26,7 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 
 ### `src/App.tsx`
 
-- Monta `Layout` (Header fixo + `<main>` com `pt-20` + Footer + WhatsAppFloating) envolvendo `AppRouter`.
+- Monta `Layout` (Header fixo + `<main>` com `pt-20` + Footer + `ChatWidget` lazy + `ConsentBanner`) envolvendo `AppRouter`.
 - Faz **scroll-to-top** em toda mudança de rota (`useEffect` em `location.pathname` → `window.scrollTo(0, 0)`).
 
 ---
@@ -37,20 +37,18 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 | ------- | --------- |
 | `src/index.tsx` | Entry point (providers). |
 | `src/App.tsx` | Componente raiz: Layout + Router + scroll-to-top. |
-| `src/routes.ts` | Constante `ROUTES` — fonte única dos caminhos. |
+| `src/routes.ts` | `ROUTES` (fonte única dos caminhos), `SITE_URL` e `SITEMAP_ROUTES` (alimenta sitemap e teste do `llms.txt`). |
 | `src/router/index.tsx` | `AppRouter`: lazy loading, Suspense, AnimatePresence, tabela de rotas. |
 | `src/index.css` | Único CSS global: `@import "tailwindcss"`, Inter, smooth scroll. |
-| `src/components/common/` | Componentes transversais: `SEO`, `CtaButton`, `Modal`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`, `WhatsAppFloating`, `icons/WhatsAppIcon`. |
+| `src/components/common/` | Componentes transversais: `SEO`, `PageTransition`, `ErrorBoundary`, `LoadingFallback`, `ConsentBanner` (LGPD), `ChatWidget` + `chat/` (ícones, `ChatMessage`, `ChatMessageContent`). |
 | `src/components/layout/` | `Layout`, `Header`, `Footer` (estrutura global). |
-| `src/components/contact/` | `ContactForm` (formulário de contato + validação + envio WhatsApp). |
-| `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`, `CtaSection`. |
-| `src/features/method/components/` | `MethodPhase` (timeline das fases do método). |
-| `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `HowItWorks`, `About`, `Contact`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `NotFound`. |
-| `src/hooks/` | `useContactValidation`, `useHeaderMenu` (+ testes). |
-| `src/utils/` | `analytics.ts`, `validators.ts` (+ testes). |
+| `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`, `NeedSearch` (busca semântica). |
+| `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `About`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `ProjectCase`, `NotFound`. |
+| `src/hooks/` | `useHeaderMenu`, `useChat` (stream SSE do chat), `useVitrine` (cards montados a partir dos cases do hub). |
+| `src/utils/` | Lógica pura, cada módulo com `.test.ts` ao lado: `analytics`, `consent` (GTM/GA4 só após aceite), `chat` (parser SSE), `chatMarkdown` (markdown seguro + `isSafeHref`), `chatMessages` (persistência em `sessionStorage`), `vitrine`, `cases`, `chatLinks`, `needSearch`. |
 | `src/data/` | Dados centralizados de capacidades/P&D (`capabilities.ts`). |
-| `src/constants/` | `devtools.ts`, `social.ts`, `backgrounds.ts` (conteúdo estático e constantes de marca). |
-| `src/types/` | Tipos compartilhados: `index.ts` (re-export), `layout.ts`, `ui.ts`, `contact.ts`, `form.ts`. |
+| `src/constants/` | `projects.ts` e `devtools.ts` (fallback dos cards quando o hub não responde), `social.ts`, `backgrounds.ts`. |
+| `src/types/` | Tipos compartilhados: `index.ts` (re-export), `layout.ts`, `ui.ts`. |
 | `src/assets/img/` | `LOGO_UNIFICANDO.svg`. |
 | `src/vite-env.d.ts` | Tipagem de `import.meta.env` (declara `VITE_SITE_URL`). |
 
@@ -66,12 +64,13 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 export const ROUTES = {
   HOME: "/",
   LAB: "/laboratorio",
-  HOW_IT_WORKS: "/metodo-unificando",
+  LEGACY_METHOD: "/metodo-unificando", // redireciona para a Home (página removida)
   ABOUT: "/sobre",
-  CONTACT: "/contato",
+  LEGACY_CONTACT: "/contato", // redireciona para a Home (página removida; o único CTA de contato é o botão do Header)
   PRIVACY: "/privacidade",
   TERMS: "/termos",
   LINKS: "/links",
+  PROJECT_CASE: "/projetos/:slug",
   LEGACY_SERVICES: "/servicos",
 } as const;
 ```
@@ -83,7 +82,7 @@ export const ROUTES = {
 - **Code-splitting:** todas as páginas, exceto `Home` (import estático — é a landing crítico de LCP), são carregadas com `React.lazy(() => import("../pages/X").then(m => ({default: m.X})))`.
 - **Loading:** `Suspense` com fallback `LoadingFallback`.
 - **Transições:** `AnimatePresence mode="wait"` + `<Routes location={location} key={location.pathname}>` — a saída da página atual completa antes da entrada da próxima (fade via `PageTransition` em cada página).
-- **Redirect legado:** `/servicos` → `<Navigate to={ROUTES.LAB} replace />` (preserva SEO de URLs antigas).
+- **Redirects legados:** `/servicos` → Laboratório; `/contato` e `/metodo-unificando` → Home (páginas removidas). No Nginx os três são 301 reais.
 - **Catch-all:** `path="*"` → `NotFound`.
 
 ### 3.3 Tabela rota → página → conteúdo
@@ -92,16 +91,16 @@ export const ROUTES = {
 | ---- | ------ | ------------------ |
 | `/` | Home | Hero, Projetos (ProjectCard), DevTools (npm + servidores), Roadmap, Capacidades, Soluções, Jornada, CTA |
 | `/laboratorio` | Laboratory | Header, grid de capacidades (`LAB_CAPABILITIES`), áreas de P&D (`LAB_PD_AREAS`), DevTools, CTA |
-| `/metodo-unificando` | HowItWorks | Timeline de 3 fases (`MethodPhase`), princípios, transparência, CTA |
 | `/sobre` | About | Manifesto, o que somos/não somos, princípios, quem constrói |
-| `/contato` | Contact | Benefícios + ContactForm (grid 2 colunas, fundo lime) |
 | `/privacidade` | PrivacyPolicy | Política LGPD (documento extenso) |
 | `/termos` | TermsOfService | Termos de uso |
-| `/links` | LinksPage | Todos os canais (página sem Header/Footer/WhatsApp — ver `Layout.tsx`) |
+| `/projetos/:slug` | ProjectCase | Case do projeto vindo do hub (`/api/v1/cases/:slug`); sem case, estado de não encontrado |
+| `/links` | LinksPage | Projetos no ar e canais (página sem Header/Footer/chat — ver `Layout.tsx`) |
 | `*` | NotFound | 404 + SEO noindex |
 | `/servicos` | (redirect) | `<Navigate to="/laboratorio" replace />` |
+| `/contato`, `/metodo-unificando` | (redirect) | `<Navigate to="/" replace />` |
 
-**Nota:** a página `/links` é renderizada **sem** `Header`, `Footer` e `WhatsAppFloating` (`Layout.tsx` verifica `location.pathname === ROUTES.LINKS`). É o único caso de layout especial.
+**Nota:** a página `/links` é renderizada **sem** `Header`, `Footer` e `ChatWidget` (`Layout.tsx` verifica `location.pathname === ROUTES.LINKS`). É o único caso de layout especial.
 
 ---
 
@@ -112,13 +111,19 @@ constants/ + data/  ──►  pages/ + features/  ──►  components/common/
    (conteúdo)            (orquestração)             (UI + helpers)
 ```
 
-- **Dados de conteúdo** ficam em `src/data/capabilities.ts` (`LAB_CAPABILITIES`, `HOME_CAPABILITIES`, `LAB_PD_AREAS`, `SOLUTIONS_MODULES`) e `src/constants/` (`DEVTOOLS`, `OPEN_SERVERS`, `SOCIAL_LINKS`, `CONTACT_INFO`, `NOISE_BACKGROUND`).
+- **Dados de conteúdo** ficam em `src/data/capabilities.ts` (`LAB_CAPABILITIES`, `HOME_CAPABILITIES`, `LAB_PD_AREAS`, `SOLUTIONS_MODULES`) e `src/constants/` (`DEVTOOLS`, `OTHER_TOOLS`, `SOCIAL_LINKS`, `CONTACT_INFO`, `NOISE_BACKGROUND`, `PROJECTS`).
+- **Hub (cortex-unificando)**, sempre via `/api/v1/*` same-origin:
+  - `POST /api/v1/chat` (SSE) → `useChat` + `ChatWidget`; histórico em `sessionStorage` (`unificando:tinho-chat:v1`, até 30 mensagens).
+  - `GET /api/v1/search?q=` → `NeedSearch` (`needSearch.ts`, `pickCards` cruza o resultado com os cards da vitrine).
+  - `GET /api/v1/cases` → `useVitrine`: os cards (projetos e ferramentas) vêm dos cases. Sem resposta, vale o fallback de `constants/`. A mesma lista dá ao chat o `page` enviado em `/projetos/:slug` e os links das fontes (`chatLinks.ts`).
 - **Componentes** recebem esses dados por props e renderizam; não buscam dados próprios.
 - **Estado:** não há store global (sem Redux/Zustand/Context de estado). O único "estado global" relevante é:
   - `HelmetProvider` (metadados por página);
-  - `dataLayer` do Google (via `src/utils/analytics.ts`), acessado por `window`.
-  - Estado local via `useState` em componentes (formulário, menu mobile, modal).
-- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; componentes como `CtaButton`, `WhatsAppFloating` e `ContactForm` emitem eventos `cta_click`, `lead_submit`, `lead_submit_success`, `lead_submit_error`.
+  - `dataLayer` do Google (via `src/utils/analytics.ts`), acessado por `window`;
+  - consentimento de cookies (`src/utils/consent.ts`, `localStorage` `unificando:consent:v1`).
+  - Estado local via `useState` em componentes (menu mobile, busca da home).
+- **Eventos de produto:** `src/utils/analytics.ts` expõe `pushDataLayer` e `trackCtaClick`; os CTAs (Header, LinksPage, cards) emitem `cta_click` com a `location` de origem.
+- **Consentimento (LGPD):** GTM `GTM-NV6BPT7T` e GA4 `G-F0XYHKBGM1` **não** carregam no `index.html`; `loadGoogleTags()` só roda após "aceitar" no `ConsentBanner` (ou se já houver `granted` salvo). Recusar depois de aceitar desliga o GA4 na hora. O rodapé reabre o banner (`openConsentPreferences`).
 
 ---
 
@@ -137,7 +142,7 @@ constants/ + data/  ──►  pages/ + features/  ──►  components/common/
 
 - Bundle inicial: React + ReactDOM + Router + Helmet + Framer Motion + Home (eager) + `index.css`.
 - Demais páginas entram sob demanda via lazy (cada uma um chunk próprio).
-- Google Fonts (Inter) e GTM/GA4 são carregados de forma adiada (idle/primeira interação) — ver `docs/seo.md`.
+- Google Fonts (Inter) carrega de forma adiada; GTM/GA4 só após o aceite de cookies — ver `docs/seo.md`. O `ChatWidget` é lazy.
 - O sitemap é gerado em build por `scripts/generate-sitemap.js` — ver `docs/build-and-deploy.md`.
 
 ---

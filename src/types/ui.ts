@@ -1,19 +1,21 @@
 import type React from "react";
 
-export type ModalType = "success" | "error" | "warning";
-
-export interface ModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  title: string;
-  message: string;
-  type?: ModalType;
-}
-
 export interface PageTransitionProps {
   children: React.ReactNode;
   className?: string;
 }
+
+export type ProjectCardData = {
+  title: string;
+  status: string;
+  statusColor: string;
+  description: string;
+  tags: string[];
+  link?: string;
+  ctaLabel?: string;
+  hubSlug?: string; // slug do projeto no cortex: liga status, case e busca ao card
+  caseSlug?: string; // preenchido quando o cortex tem case publicado do projeto
+};
 
 export interface SEOProps {
   title: string;
@@ -22,5 +24,4 @@ export interface SEOProps {
   ogImage?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   robots?: string;
-  keywords?: string;
 }

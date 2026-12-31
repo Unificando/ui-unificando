@@ -144,3 +144,6 @@ vite.config.ts.timestamp-*
 
 # Refactoring artifacts (pipeline @unificando/prompts)
 .refactor/
+
+.agents/
+.ag-kit-backups/

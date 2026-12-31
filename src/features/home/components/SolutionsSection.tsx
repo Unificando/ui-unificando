@@ -1,11 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { SOLUTIONS_MODULES } from "../../../data/capabilities";
 
 export const SolutionsSection: React.FC = () => {
-  const navigate = useNavigate();
-
   return (
     <section
       id="solutions"
@@ -47,12 +45,12 @@ export const SolutionsSection: React.FC = () => {
                 </p>
               </div>
 
-              <button
-                onClick={() => navigate(module.to)}
+              <Link
+                to={module.to}
                 className="text-slate-950 font-black inline-flex items-center gap-2 group-hover:gap-4 transition-all uppercase text-[11px] tracking-[0.2em] border-b-2 border-slate-950 pb-1 w-max"
               >
-                Conhecer <span>→</span>
-              </button>
+                Conhecer <span aria-hidden="true">→</span>
+              </Link>
             </motion.div>
           ))}
         </div>

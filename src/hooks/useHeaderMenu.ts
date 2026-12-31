@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 export const useHeaderMenu = () => {
@@ -13,6 +13,18 @@ export const useHeaderMenu = () => {
     setPrevPathname(location.pathname);
     setIsMenuOpen(false);
   }
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsMenuOpen(false);
+      // devolve o foco ao botão que abriu o menu (o drawer fica inert ao fechar)
+      document.querySelector<HTMLElement>('[aria-controls="mobile-nav"]')?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isMenuOpen]);
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);

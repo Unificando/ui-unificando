@@ -11,11 +11,11 @@ Antes de dar uma tarefa como concluída, os 4 comandos precisam estar **verdes**
 ```bash
 npm run lint        # ESLint 10 (flat config)
 npx tsc --noEmit    # TypeScript strict
-npm test            # node --test (15 casos, cobertura 100% na lógica)
+npm test            # node --test (29 casos, cobertura 100% na lógica)
 npm run build       # gera sitemap + build de produção (valida o bundle)
 ```
 
-Estado em 2026-09-05: todos verdes. Mantenha assim — qualquer PR/edição que quebre um desses gates precisa ser corrigida antes de terminar.
+Estado em 2026-12-28 (branch `feat/integracao-cortex`): todos verdes. Mantenha assim — qualquer PR/edição que quebre um desses gates precisa ser corrigida antes de terminar.
 
 ---
 
@@ -79,13 +79,11 @@ A pasta `.refactor/` guarda o que foi produzido durante refatorações/auditoria
 
 Documentado em `docs/design-system.md` (seção 10) e aqui para referência rápida:
 
-- **Indigo residual:** `LoadingFallback.tsx` (spinner) e `Layout.tsx` (`selection:bg-indigo-100`) violam o purple ban.
-- **Modal soft:** `Modal.tsx` usa `rounded-2xl`/`shadow-2xl` (foge do brutalist).
-- **Dockerfile legado:** ARGs `VITE_TURNSTILE_SITE_KEY`/`VITE_N8N_WEBHOOK_URL`/`VITE_CHATWOOT_TOKEN` não são lidos pelo código (apenas `VITE_SITE_URL` é usado).
+- **Indigo residual:** só em `PrivacyPolicy.tsx` (e-mail e numeração) viola o purple ban.
 - **Code-splitting de framer-motion** (entra no bundle inicial).
 - **Cobertura de componentes com jsdom** (hoje só lógica pura é testada).
 - **Tokens de design não centralizados** (`@theme` ausente).
-- **Dados dos ProjectCards da Home** ainda no JSX (não centralizados em `data/`).
+- **Cobertura do hub:** chat, busca e cases dependem do hub no ar; sem teste de integração (só lógica pura).
 
 Itens de **dívida técnica** (visual/refactor) só devem ser corrigidos com autorização — não são blockers do dia a dia.
 
