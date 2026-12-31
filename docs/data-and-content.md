@@ -18,12 +18,12 @@ O site separa **conteúdo** (dados) de **apresentação** (componentes). Texto, 
 | Capacidades resumidas da Home | `src/data/capabilities.ts` → `HOME_CAPABILITIES` | `src/features/home/components/CapabilitiesSection.tsx` |
 | Áreas de P&D (4 itens) | `src/data/capabilities.ts` → `LAB_PD_AREAS` | `src/pages/Laboratory.tsx` |
 | Módulos de Soluções | `src/data/capabilities.ts` → `SOLUTIONS_MODULES` | `src/features/home/components/SolutionsSection.tsx` |
-| Projetos da vitrine (fallback) | `src/constants/projects.ts` → `PROJECTS` (status e cases reais vêm do hub — seção 4) | `ProjectsSection`, `NeedSearch`, `LinksPage`, `Footer` |
+| Projetos da vitrine (só fallback; a fonte é o hub) | `src/constants/projects.ts` → `PROJECTS` (status e cases reais vêm do hub — seção 4) | `ProjectsSection`, `NeedSearch`, `LinksPage`, `Footer` |
 | Cases dos projetos (`/projetos/:slug`) | **hub (cortex)**, não neste repo | `ProjectCase` |
 | Base de conhecimento do chat | **hub (cortex)** | `ChatWidget` |
 | Textos e chaves do consentimento de cookies | `src/utils/consent.ts`, `ConsentBanner.tsx` | `Layout`, `Footer` |
 | DevTools npm (`@unificando/prompts`, `@unificando/refina`) | `src/constants/devtools.ts` → `DEVTOOLS` | `src/features/home/components/DevToolsSection.tsx` |
-| Servidores abertos (`MCP Med Unificando`) | `src/constants/devtools.ts` → `OPEN_SERVERS` | `DevToolsSection` |
+| Servidores abertos (`MCP Med Unificando`) | `src/constants/devtools.ts` → `OTHER_TOOLS` (fallback) | `DevToolsSection` |
 | WhatsApp / Instagram (número, handles, texto pré-pronto) | `src/constants/social.ts` → `CONTACT_INFO`, `SOCIAL_LINKS` | Header, Footer, LinksPage |
 | Overlay de ruído (textura) | `src/constants/backgrounds.ts` → `NOISE_BACKGROUND` | Hero, CTA, Laboratory |
 | Rotas, URL do site e rotas do sitemap | `src/routes.ts` → `ROUTES`, `SITE_URL`, `SITEMAP_ROUTES` | app, SEO, `generate-sitemap.js` |
@@ -64,9 +64,14 @@ Os comentários do arquivo reforçam: "Laboratory, Home e Solutions consomem est
 
 ---
 
-## 4. Projetos em destaque (Home)
+## 4. Vitrine (Home, `/laboratorio`, rodapé e `/links`)
 
-Os cards vêm de `PROJECTS` (`src/constants/projects.ts`), que serve de **fallback**. Com o hub no ar, `useHubStatus` sobrepõe o **status** (o do hub vence o do código, inclusive no card do MCP) e liga o card ao case em `/projetos/:slug`. `isLive` (`status === "No ar"` e link) decide o que aparece como no ar. Para mudar status ou cases, edite no hub; o código só precisa ser alterado para um projeto novo ou para o texto do card. A busca da Home (`NeedSearch`) usa o ranking do hub e devolve os cards correspondentes de `PROJECTS`.
+Os cards vêm dos cases do hub (`GET /api/v1/cases`), convertidos por `src/utils/vitrine.ts`:
+
+- **Projetos:** todo case que não é pacote npm, na ordem editorial (`order`).
+- **Ferramentas:** cases com o bloco `tool` (pacotes npm e, na Home, o MCP e a extensão).
+
+Título, resumo, links, tags e status são editados no case, no cortex. Um case novo na superfície `unificando` aparece sem mexer neste repo. `PROJECTS`, `DEVTOOLS` e `OTHER_TOOLS` (`src/constants/`) são só o fallback para o hub fora do ar.
 
 ---
 

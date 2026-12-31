@@ -75,6 +75,12 @@ export const ProjectCase: React.FC = () => {
           )}
         </div>
 
+        {c.role && (
+          <Block title="Meu papel">
+            <ChatMessageContent text={c.role} />
+          </Block>
+        )}
+
         <Block title={c.overviewTitle}>
           <ChatMessageContent text={c.overview} />
         </Block>
@@ -109,6 +115,40 @@ export const ProjectCase: React.FC = () => {
         {c.sections.map((s) => (
           <Block key={s.title} title={s.title}>
             <ChatMessageContent text={s.body} />
+          </Block>
+        ))}
+
+        {c.sidebar.length > 0 && (
+          <Block title={c.sidebarTitle}>
+            <dl className="grid md:grid-cols-2 border-2 border-slate-950">
+              {c.sidebar.map((item) => (
+                <div key={item.label} className="p-4 border border-slate-950">
+                  <dt className="text-[10px] font-black uppercase tracking-widest text-slate-500">{item.label}</dt>
+                  <dd className="text-sm font-bold text-slate-950">{item.name}</dd>
+                </div>
+              ))}
+            </dl>
+          </Block>
+        )}
+
+        {c.cards.map((card) => (
+          <Block key={card.title} title={card.title}>
+            {card.body && <ChatMessageContent text={card.body} />}
+            <div className="flex flex-wrap gap-6 mt-3">
+              {[...(card.link ? [card.link] : []), ...card.links]
+                .filter((l) => isSafeHref(l.href))
+                .map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-black uppercase tracking-widest border-b-2 border-slate-950"
+                  >
+                    {l.label} →<span className="sr-only"> (abre em nova aba)</span>
+                  </a>
+                ))}
+            </div>
           </Block>
         ))}
       </article>

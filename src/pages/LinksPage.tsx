@@ -4,15 +4,16 @@ import { SEO } from "../components/common/SEO";
 import { ROUTES } from "../routes";
 import LogoUnificando from "../assets/img/LOGO_UNIFICANDO.svg";
 import { SOCIAL_LINKS } from "../constants/social";
-import { PROJECTS, isLive } from "../constants/projects";
+import { isLive } from "../constants/projects";
+import { useVitrine } from "../hooks/useVitrine";
 import { trackCtaClick } from "../utils/analytics";
 
 const cardCls =
   "group block w-full bg-white border-4 border-slate-950 p-4 shadow-[6px_6px_0px_#000] hover:-translate-y-1 hover:bg-[#ccff00] transition-all";
 
-const live = PROJECTS.filter(isLive);
-
 export const LinksPage: React.FC = () => {
+  const { projects, servers } = useVitrine();
+  const live = [...projects, ...servers].filter(isLive);
   const track = (label: string, location: string, to: string) =>
     trackCtaClick({ label, location, to });
 

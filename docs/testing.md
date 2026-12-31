@@ -19,11 +19,11 @@ Os testes usam o **runner de testes nativo do Node** (`node:test`) — **não** 
 | Arquivo | Módulo testado |
 | ------- | -------------- |
 | `src/utils/analytics.test.ts` | `pushDataLayer` / `trackCtaClick` |
-| `src/utils/cases.test.ts` | cases do hub |
 | `src/utils/chat.test.ts` | parser SSE e eventos do chat |
 | `src/utils/chatMarkdown.test.ts` | markdown do chat e `isSafeHref` |
 | `src/utils/consent.test.ts` | consentimento de cookies |
-| `src/utils/hubStatus.test.ts` | status dos projetos |
+| `src/utils/vitrine.test.ts` | cards montados a partir dos cases |
+| `src/utils/chatLinks.test.ts` | `page` do chat e links das fontes |
 | `src/utils/chatMessages.test.ts` | persistência do histórico do chat |
 | `src/utils/needSearch.test.ts` | busca semântica |
 | `src/routes.test.ts` | `llms.txt` × `SITEMAP_ROUTES` |

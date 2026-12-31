@@ -1,7 +1,22 @@
-import type { ProjectCardData } from "../types/ui";
-
 // Cases dos projetos da vitrine, via proxy same-origin do nginx (que fixa surface=unificando).
-export type CaseCard = { slug: string };
+export type CaseCard = {
+  slug: string;
+  path: string;
+  cardTitle: string;
+  summary: string;
+  techs: string[];
+  status: string;
+  liveUrl: string | null;
+  githubUrl: string | null;
+  tool: {
+    order: number;
+    name: string;
+    description: string;
+    npmUrl: string | null;
+    githubUrl: string | null;
+    docs: { href: string; label: string } | null;
+  } | null;
+};
 
 export type Case = {
   slug: string;
@@ -18,6 +33,15 @@ export type Case = {
   features: { title: string; description: string }[];
   caseStudy: { challenge: string; solution: string; result: string } | null;
   sections: { title: string; body: string }[];
+  role: string | null;
+  sidebarTitle: string;
+  sidebar: { label: string; name: string }[];
+  cards: {
+    title: string;
+    body: string | null;
+    link: { href: string; label: string } | null;
+    links: { href: string; label: string }[];
+  }[];
 };
 
 async function getData<T>(url: string, signal?: AbortSignal): Promise<T | null> {
@@ -31,15 +55,15 @@ export async function fetchCases(signal?: AbortSignal): Promise<CaseCard[]> {
   return (await getData<CaseCard[]>("/api/v1/cases", signal)) ?? [];
 }
 
+// Uma busca por carga de página, compartilhada entre vitrine e chat; falha limpa o cache para tentar de novo.
+let shared: Promise<CaseCard[]> | undefined;
+export const loadCases = () =>
+  (shared ??= fetchCases().catch((e) => {
+    shared = undefined;
+    throw e;
+  }));
+
 /** `null` quando o projeto não tem case publicado na vitrine. */
 export function fetchCase(slug: string, signal?: AbortSignal): Promise<Case | null> {
   return getData<Case>(`/api/v1/cases/${encodeURIComponent(slug)}`, signal);
-}
-
-/** Marca os cards cujo projeto tem case publicado. */
-export function applyCases(cards: ProjectCardData[], items: CaseCard[]): ProjectCardData[] {
-  const slugs = new Set(items.map((i) => i.slug));
-  return cards.map((c) => {
-    return c.hubSlug && slugs.has(c.hubSlug) ? { ...c, caseSlug: c.hubSlug } : c;
-  });
 }

@@ -7,6 +7,8 @@ import {
   type ChatSource,
   type ChatTurn,
 } from "../utils/chat";
+import { loadCases } from "../utils/cases";
+import { chatPage, sourceHref } from "../utils/chatLinks";
 import {
   cited,
   loadPersistedMessages,
@@ -62,7 +64,10 @@ export function useChat(announce: (text: string) => void) {
     let text = "";
     let sources: ChatSource[] = [];
     try {
-      for await (const ev of streamChat({ message: trimmed, history }, ac.signal)) {
+      // sem a lista de cases o chat funciona igual, só sem `page` e sem links
+      const cases = await loadCases().catch(() => []);
+      const page = chatPage(window.location.pathname, cases);
+      for await (const ev of streamChat({ message: trimmed, history, page }, ac.signal)) {
         if (ev.type === "meta") patchLast({ traceId: ev.traceId });
         else if (ev.type === "sources") sources = ev.sources;
         else if (ev.type === "token") {
@@ -71,7 +76,7 @@ export function useChat(announce: (text: string) => void) {
         } else if (ev.type === "error") throw new Error(ev.message);
       }
       if (!text) throw new Error("empty");
-      patchLast({ text, sources: cited(text, sources) });
+      patchLast({ text, sources: cited(text, sources).map((s) => ({ ...s, href: sourceHref(s, cases) })) });
     } catch (e) {
       if (ac.signal.aborted) {
         patchLast({

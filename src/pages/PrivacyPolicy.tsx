@@ -77,7 +77,7 @@ export const PrivacyPolicy: React.FC = () => {
              ))}
           </div>
           <p className="text-sm font-black uppercase text-slate-600 italic">
-            * Os produtos do laboratório funcionam sem cadastro. No Med Unificando (hoje desativado), as buscas por IA são processadas 100% no navegador — nenhum dado de busca é enviado a servidores ou APIs externas.
+            * Os produtos do laboratório funcionam sem cadastro. No Med Unificando (hoje desativado), as buscas por IA eram processadas no nosso próprio servidor, sem envio a provedores externos de IA.
           </p>
         </div>
       ),
@@ -125,7 +125,7 @@ export const PrivacyPolicy: React.FC = () => {
       content: (
         <div className="bg-slate-950 text-white p-6 border-4 border-slate-950 shadow-[8px_8px_0px_#ccff00]">
           <p className="font-mono font-bold text-sm uppercase leading-relaxed">
-            O laboratório aplica IA com responsabilidade. NÃO utilizamos dados de usuários para treinar modelos de IA. Onde a IA é usada em nossos produtos, o processamento é local (como era no Med Unificando, hoje desativado) ou acontece através de provedores terceiros, sujeitos às políticas próprias de cada provedor. As mensagens enviadas ao assistente Tinho são processadas para gerar a resposta; o histórico recente fica só na sessão do seu navegador e some ao fechá-la. Não envie dados pessoais ou sensíveis no chat.
+            O laboratório aplica IA com responsabilidade. NÃO utilizamos dados de usuários para treinar modelos de IA. Onde a IA é usada em nossos produtos, o processamento é local (como era no Med Unificando, hoje desativado) ou acontece através de provedores terceiros, sujeitos às políticas próprias de cada provedor. As mensagens enviadas ao assistente Tinho são processadas pela OpenAI para gerar a resposta. Perguntas e respostas ficam registradas nos nossos servidores por até 90 dias, para qualidade e segurança. No seu navegador, o histórico recente fica só na sessão e some ao fechá-la. Não envie dados pessoais ou sensíveis no chat.
           </p>
         </div>
       ),
@@ -133,7 +133,7 @@ export const PrivacyPolicy: React.FC = () => {
     {
       title: "8. Compartilhamento",
       content:
-        "Os dados são compartilhados apenas com parceiros essenciais: Google (Analytics, somente com o seu consentimento) e provedores de infraestrutura e hospedagem. O Unificando nunca vende seus dados.",
+        "Os dados são compartilhados apenas com parceiros essenciais: Google (Analytics, somente com o seu consentimento), OpenAI (mensagens do chat) e provedores de infraestrutura e hospedagem. O Unificando nunca vende seus dados.",
     },
     {
       title: "9. Cookies & Rastreamento",
@@ -176,7 +176,7 @@ export const PrivacyPolicy: React.FC = () => {
           "name": "Política de Privacidade - Unificando",
           "description": "Explicação completa sobre como tratamos seus dados sob a LGPD.",
           "datePublished": "2024-01-01",
-          "dateModified": "2026-12-28",
+          "dateModified": "2026-12-31",
           "breadcrumb": {
              "@type": "BreadcrumbList",
              "itemListElement": [{

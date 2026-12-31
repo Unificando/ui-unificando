@@ -20,7 +20,6 @@ export default defineConfig({
     proxy: {
       "/api/v1/chat": { target: hub },
       "/api/v1/search": pin((_, q) => `/api/v1/search?surface=unificando&pageSize=10&q=${encodeURIComponent(q.get("q") ?? "")}`),
-      "/api/v1/public/projects": pin(() => "/api/v1/public/projects?surface=unificando"),
       "/api/v1/cases": pin((p) => (p === "/api/v1/cases" ? `${p}?surface=unificando&pageSize=100` : `${p}?surface=unificando`)),
     },
   },

@@ -1,5 +1,7 @@
 import type { ProjectCardData } from "../types/ui";
 
+// PROJECTS é só o fallback: a vitrine vem de /api/v1/cases.
+
 /** Card de projeto no ar e com link (rodapé e /links). */
 export const isLive = (p: ProjectCardData) => Boolean(p.link) && p.status === "No ar";
 
@@ -34,16 +36,5 @@ export const PROJECTS: ProjectCardData[] = [
       "Busca de vagas em tempo real (Gupy + InHire, todas as áreas) com IA: score ATS, currículo adaptado e recomendação de cursos.",
     link: "https://radar.unificando.com.br",
     tags: ["Next.js", "MCP", "IA"],
-  },
-  {
-    title: "Extensão Radar",
-    hubSlug: "radar-unificando-extension",
-    status: "No ar",
-    statusColor: "bg-green-500",
-    description:
-      "Side panel do Chrome para buscar vagas e acionar o assistente de carreira com IA sem sair do navegador. Disponível na Chrome Web Store.",
-    link: "https://chromewebstore.google.com/detail/radar-unificando-%E2%80%94-an%C3%A1lis/kcbfealbhifapbhnlbajfgefafjiobdh",
-    ctaLabel: "Instalar na Chrome Web Store",
-    tags: ["Chrome MV3", "IA", "Chrome Web Store"],
   },
 ];

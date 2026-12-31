@@ -8,7 +8,7 @@ const EXAMPLES = [
   "Prompts prontos para auditar código",
 ];
 
-export const NeedSearch: React.FC = () => {
+export const NeedSearch: React.FC<{ cards: ProjectCardData[] }> = ({ cards: catalog }) => {
   const [value, setValue] = useState("");
   const [lastQuery, setLastQuery] = useState("");
   const [cards, setCards] = useState<ProjectCardData[] | null>(null);
@@ -26,7 +26,7 @@ export const NeedSearch: React.FC = () => {
     setLastQuery(q);
     setState("loading");
     try {
-      setCards(await searchCards(q, ac.signal));
+      setCards(await searchCards(catalog, q, ac.signal));
       setState("idle");
     } catch {
       if (!ac.signal.aborted) setState("error");

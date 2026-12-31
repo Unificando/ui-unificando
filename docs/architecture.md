@@ -44,10 +44,10 @@ A ordem dos provedores define o ciclo de vida da árvore React:
 | `src/components/layout/` | `Layout`, `Header`, `Footer` (estrutura global). |
 | `src/features/home/components/` | Seções da Home: `HeroSection`, `ProjectsSection`, `ProjectCard`, `DevToolsSection`, `RoadmapSection`, `CapabilitiesSection`, `SolutionsSection`, `JourneySection`, `NeedSearch` (busca semântica). |
 | `src/pages/` | Páginas (uma por rota): `Home`, `Laboratory`, `About`, `PrivacyPolicy`, `TermsOfService`, `LinksPage`, `ProjectCase`, `NotFound`. |
-| `src/hooks/` | `useHeaderMenu`, `useChat` (stream SSE do chat), `useHubStatus` (status + cases do hub sobre os cards). |
-| `src/utils/` | Lógica pura, cada módulo com `.test.ts` ao lado: `analytics`, `consent` (GTM/GA4 só após aceite), `chat` (parser SSE), `chatMarkdown` (markdown seguro + `isSafeHref`), `chatMessages` (persistência em `sessionStorage`), `hubStatus`, `cases`, `needSearch`. |
+| `src/hooks/` | `useHeaderMenu`, `useChat` (stream SSE do chat), `useVitrine` (cards montados a partir dos cases do hub). |
+| `src/utils/` | Lógica pura, cada módulo com `.test.ts` ao lado: `analytics`, `consent` (GTM/GA4 só após aceite), `chat` (parser SSE), `chatMarkdown` (markdown seguro + `isSafeHref`), `chatMessages` (persistência em `sessionStorage`), `vitrine`, `cases`, `chatLinks`, `needSearch`. |
 | `src/data/` | Dados centralizados de capacidades/P&D (`capabilities.ts`). |
-| `src/constants/` | `projects.ts` (`PROJECTS`, fallback quando o hub não responde), `devtools.ts`, `social.ts`, `backgrounds.ts`. |
+| `src/constants/` | `projects.ts` e `devtools.ts` (fallback dos cards quando o hub não responde), `social.ts`, `backgrounds.ts`. |
 | `src/types/` | Tipos compartilhados: `index.ts` (re-export), `layout.ts`, `ui.ts`. |
 | `src/assets/img/` | `LOGO_UNIFICANDO.svg`. |
 | `src/vite-env.d.ts` | Tipagem de `import.meta.env` (declara `VITE_SITE_URL`). |
@@ -111,11 +111,11 @@ constants/ + data/  ──►  pages/ + features/  ──►  components/common/
    (conteúdo)            (orquestração)             (UI + helpers)
 ```
 
-- **Dados de conteúdo** ficam em `src/data/capabilities.ts` (`LAB_CAPABILITIES`, `HOME_CAPABILITIES`, `LAB_PD_AREAS`, `SOLUTIONS_MODULES`) e `src/constants/` (`DEVTOOLS`, `OPEN_SERVERS`, `SOCIAL_LINKS`, `CONTACT_INFO`, `NOISE_BACKGROUND`, `PROJECTS`).
+- **Dados de conteúdo** ficam em `src/data/capabilities.ts` (`LAB_CAPABILITIES`, `HOME_CAPABILITIES`, `LAB_PD_AREAS`, `SOLUTIONS_MODULES`) e `src/constants/` (`DEVTOOLS`, `OTHER_TOOLS`, `SOCIAL_LINKS`, `CONTACT_INFO`, `NOISE_BACKGROUND`, `PROJECTS`).
 - **Hub (cortex-unificando)**, sempre via `/api/v1/*` same-origin:
   - `POST /api/v1/chat` (SSE) → `useChat` + `ChatWidget`; histórico em `sessionStorage` (`unificando:tinho-chat:v1`, até 30 mensagens).
-  - `GET /api/v1/search?q=` → `NeedSearch` (`needSearch.ts`, `pickCards` cruza o resultado com `PROJECTS`).
-  - `GET /api/v1/public/projects` e `/api/v1/cases` → `useHubStatus`: o status do hub vence o do código e o card ganha link para o case. Sem resposta, vale `PROJECTS`.
+  - `GET /api/v1/search?q=` → `NeedSearch` (`needSearch.ts`, `pickCards` cruza o resultado com os cards da vitrine).
+  - `GET /api/v1/cases` → `useVitrine`: os cards (projetos e ferramentas) vêm dos cases. Sem resposta, vale o fallback de `constants/`. A mesma lista dá ao chat o `page` enviado em `/projetos/:slug` e os links das fontes (`chatLinks.ts`).
 - **Componentes** recebem esses dados por props e renderizam; não buscam dados próprios.
 - **Estado:** não há store global (sem Redux/Zustand/Context de estado). O único "estado global" relevante é:
   - `HelmetProvider` (metadados por página);

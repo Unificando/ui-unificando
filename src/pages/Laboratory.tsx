@@ -4,10 +4,12 @@ import { SEO } from "../components/common/SEO";
 import { PageTransition } from "../components/common/PageTransition";
 import { ROUTES } from "../routes";
 import { DevToolsSection } from "../features/home/components/DevToolsSection";
+import { useVitrine } from "../hooks/useVitrine";
 import { NOISE_BACKGROUND } from "../constants/backgrounds";
 import { LAB_CAPABILITIES, LAB_PD_AREAS } from "../data/capabilities";
 
 export const Laboratory: React.FC = () => {
+  const { devtools } = useVitrine();
   return (
     <PageTransition>
       <SEO
@@ -135,6 +137,7 @@ export const Laboratory: React.FC = () => {
 
       {/* DevTools / Open Source */}
       <DevToolsSection
+        items={devtools}
         title={
           <>
             P&D PUBLICADO

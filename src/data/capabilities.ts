@@ -71,7 +71,7 @@ export const LAB_PD_AREAS: Capability[] = [
   {
     title: "Busca semântica 100% local",
     description:
-      "Embeddings no navegador, sem enviar dados para APIs externas. Aplicado no Med Unificando (hoje desativado; código no GitHub).",
+      "Embeddings gerados no próprio servidor, sem enviar as buscas a provedores de IA. Aplicado no Med Unificando (hoje desativado; código no GitHub).",
   },
   {
     title: "Robustez contra prompt injection",

@@ -1,5 +1,6 @@
 import type { ProjectCardData } from "../types/ui";
 
+// Fallback dos cards quando o hub não responde (a fonte é /api/v1/cases).
 export const DEVTOOLS: ProjectCardData[] = [
   {
     title: "@unificando/prompts",
@@ -23,7 +24,7 @@ export const DEVTOOLS: ProjectCardData[] = [
   },
 ];
 
-export const OPEN_SERVERS: ProjectCardData[] = [
+export const OTHER_TOOLS: ProjectCardData[] = [
   {
     title: "MCP Med Unificando",
     hubSlug: "med-unificando",
@@ -34,5 +35,16 @@ export const OPEN_SERVERS: ProjectCardData[] = [
     link: "https://github.com/renatojuniordw/med-unificando",
     ctaLabel: "Ver no GitHub",
     tags: ["MCP", "Streamable HTTP", "Read-only"],
+  },
+  {
+    title: "Extensão Radar",
+    hubSlug: "radar-unificando-extension",
+    status: "No ar",
+    statusColor: "bg-green-500",
+    description:
+      "Side panel do Chrome para buscar vagas e acionar o assistente de carreira com IA sem sair do navegador. Disponível na Chrome Web Store.",
+    link: "https://chromewebstore.google.com/detail/radar-unificando-%E2%80%94-an%C3%A1lis/kcbfealbhifapbhnlbajfgefafjiobdh",
+    ctaLabel: "Instalar na Chrome Web Store",
+    tags: ["Chrome MV3", "IA", "Chrome Web Store"],
   },
 ];

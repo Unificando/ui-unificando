@@ -1,6 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { pickCards } from "./needSearch.ts";
+import { pickCards as pick } from "./needSearch.ts";
+import { DEVTOOLS } from "../constants/devtools.ts";
+import { PROJECTS } from "../constants/projects.ts";
+
+const pickCards = (hits: { projectSlug: string }[], max?: number) => pick([...PROJECTS, ...DEVTOOLS], hits, max);
 
 describe("pickCards", () => {
   it("mapeia projetos do hub para cards, sem repetir, na ordem do ranking", () => {

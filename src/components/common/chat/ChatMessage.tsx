@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { isSafeHref } from "../../../utils/chatMarkdown";
 import type { Message } from "../../../utils/chatMessages";
 import {
   BookIcon,
@@ -26,6 +28,23 @@ const ThinkingIndicator: React.FC<{ reducedMotion: boolean }> = ({ reducedMotion
     </span>
   </div>
 );
+
+const linkCls = "font-bold underline decoration-2 underline-offset-2 hover:bg-[#ccff00]";
+
+// `href` volta do sessionStorage: só é usado se passar no `isSafeHref`.
+const SourceTitle: React.FC<{ title: string; href?: string }> = ({ title, href }) => {
+  if (!href || !isSafeHref(href)) return <>{title}</>;
+  return href.startsWith("/") ? (
+    <Link to={href} className={linkCls}>
+      {title}
+    </Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+      {title}
+      <span className="sr-only"> (abre em nova aba)</span>
+    </a>
+  );
+};
 
 interface ChatMessageProps {
   message: Message;
@@ -137,7 +156,7 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
                     {s.n}
                   </span>
                   <span className="min-w-0 leading-snug text-slate-900">
-                    {s.title}
+                    <SourceTitle title={s.title} href={s.href} />
                     {s.heading ? <span className="text-slate-600"> — {s.heading}</span> : null}
                   </span>
                 </li>

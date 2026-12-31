@@ -34,7 +34,7 @@
 - Plugin React (`@vitejs/plugin-react`).
 - Alias `@` → `./src`.
 - Dev server: porta `11004`, somente localhost (use `--host` se precisar abrir na rede).
-- **Proxy dev → hub** (espelha o `nginx.conf`, com os mesmos parâmetros fixos `surface=unificando`): `/api/v1/chat`, `/api/v1/search`, `/api/v1/public/projects`, `/api/v1/cases`. Alvo `http://localhost:11020`, ou `HUB_URL`. Sem hub no ar, o chat falha e os cards usam o fallback de `src/constants/projects.ts`.
+- **Proxy dev → hub** (espelha o `nginx.conf`, com os mesmos parâmetros fixos `surface=unificando`): `/api/v1/chat`, `/api/v1/search`, `/api/v1/cases`. Alvo `http://localhost:11020`, ou `HUB_URL`. Sem hub no ar, o chat falha e os cards usam o fallback de `src/constants/projects.ts`.
 - `__BUILD_DATE__` (define) com a data do build.
 - `build.sourcemap: false` (sem sourcemaps em produção, performance > debug).
 
@@ -78,7 +78,7 @@ Flat config: `@eslint/js` + `typescript-eslint` (recommended) + `eslint-plugin-r
 - `try_files $uri $uri/ /index.html` — fallback SPA para qualquer rota.
 - **Security headers** (`security-headers.conf`, incluído no server e em todo `location` com `add_header`): CSP (scripts só `self` + GTM; conexões `self` + GA/GTM; fontes Google), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `HSTS`, `Cross-Origin-Opener-Policy`, `Permissions-Policy` (câmera, microfone, geolocalização e pagamento bloqueados).
 - **301 reais:** `/contato` e `/metodo-unificando` → `/`; `/servicos` → `/laboratorio`.
-- **Proxy do hub** (resolver do Docker, variável `$hub = http://hub-api:11020`, então o Nginx sobe mesmo sem o hub): `POST /api/v1/chat` e `/chat/feedback` (SSE sem buffer, `limit_req` 30/min por IP, corpo ≤ 16k); `GET /api/v1/search` (só `q`, `pageSize=10`); `GET /api/v1/public/projects`; `GET /api/v1/cases` e `/cases/:slug`. A superfície `unificando` é fixa no Nginx: o cliente não alcança projetos internos nem cases de cliente. O IP real vem de `X-Forwarded-For` só de redes privadas (`set_real_ip_from`); o hub precisa de `TRUST_PROXY=true`.
+- **Proxy do hub** (resolver do Docker, variável `$hub = http://hub-api:11020`, então o Nginx sobe mesmo sem o hub): `POST /api/v1/chat` e `/chat/feedback` (SSE sem buffer, `limit_req` 30/min por IP, corpo ≤ 32k); `GET /api/v1/search` (só `q`, `pageSize=10`); `GET /api/v1/cases` e `/cases/:slug`. A superfície `unificando` é fixa no Nginx: o cliente não alcança projetos internos nem cases de cliente. O IP real vem de `X-Forwarded-For` só de redes privadas (`set_real_ip_from`); o hub precisa de `TRUST_PROXY=true`.
 - **`/llms.txt`** com SSI: a seção de projetos vem do hub; falhou, vale o fallback do arquivo.
 - `Cache-Control: no-cache` no shell da SPA.
 - Compression gzip (texto, JSON, JS).
@@ -118,7 +118,7 @@ docker compose up -d --build                    # sobe o Nginx servindo dist/ na
 1. Rodar gates: `npm run lint`, `npx tsc --noEmit`, `npm test`.
 2. `npm run build` (regenera `sitemap.xml`; gera `dist/`).
 3. `docker compose up -d --build` (a rede do hub precisa existir).
-4. Validar: resposta HTTP no domínio, `sitemap.xml` acessível, headers de segurança presentes, páginas principais 200, `/api/v1/public/projects` responde e o chat abre.
+4. Validar: resposta HTTP no domínio, `sitemap.xml` acessível, headers de segurança presentes, páginas principais 200, `/api/v1/cases` responde e o chat abre.
 
 ---
 

@@ -16,7 +16,7 @@ export const About: React.FC = () => {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           "datePublished": "2024-01-01",
-          "dateModified": "2026-12-28",
+          "dateModified": "2026-12-31",
           "mainEntity": {
             "@id": `${SITE_URL}/#organization`,
             "@type": "Organization",
@@ -183,7 +183,7 @@ export const About: React.FC = () => {
           </h2>
           <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed mb-8">
             A Unificando é um projeto de <strong className="text-white">Renato Bezerra</strong> — 
-            Engenheiro de Software com +7 anos de experiência, especializado em front-end de alta performance, 
+            Engenheiro de Software com +9 anos de experiência, especializado em front-end de alta performance, 
             IA generativa e automações inteligentes.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-12">

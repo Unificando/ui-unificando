@@ -3,6 +3,9 @@ export interface ChatSource {
   n: number;
   title: string;
   heading: string | null;
+  path?: string;
+  route?: string; // path do case, quando a fonte é um projeto
+  href?: string; // preenchido no front (`sourceHref`)
 }
 export interface ChatTurn {
   role: "user" | "assistant";
@@ -16,7 +19,7 @@ export type ChatEvent =
   | { type: "error"; message: string };
 
 // Limites idênticos aos do hub (validar aqui evita ida e volta com 400).
-export const CHAT_LIMITS = { message: 500, sentHistory: 6, historyContent: 1000 } as const;
+export const CHAT_LIMITS = { message: 500, sentHistory: 6, historyContent: 4000 } as const;
 
 export class ChatRequestError extends Error {
   readonly status: number;
@@ -68,7 +71,7 @@ export function toChatEvent(event: string, data: string): ChatEvent | null {
 }
 
 export async function* streamChat(
-  body: { message: string; history: ChatTurn[] },
+  body: { message: string; history: ChatTurn[]; page?: string },
   signal?: AbortSignal,
 ): AsyncGenerator<ChatEvent> {
   const res = await fetch("/api/v1/chat", {

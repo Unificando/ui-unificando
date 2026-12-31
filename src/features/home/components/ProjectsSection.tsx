@@ -1,11 +1,10 @@
 import React from "react";
 import { ProjectCard } from "./ProjectCard";
-import { PROJECTS } from "../../../constants/projects";
 import { NeedSearch } from "./NeedSearch";
-import { useHubStatus } from "../../../hooks/useHubStatus";
+import { useVitrine } from "../../../hooks/useVitrine";
 
 export const ProjectsSection: React.FC = () => {
-  const projects = useHubStatus(PROJECTS);
+  const { projects, devtools, servers } = useVitrine();
   return (
     <section
       id="projetos"
@@ -28,7 +27,7 @@ export const ProjectsSection: React.FC = () => {
           </p>
         </div>
 
-        <NeedSearch />
+        <NeedSearch cards={[...projects, ...devtools, ...servers]} />
 
         <div id="projetos-lista" className="grid md:grid-cols-2 gap-6 scroll-mt-24">
           {projects.map((project, i) => (

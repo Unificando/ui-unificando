@@ -2,8 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../routes";
 import { SOCIAL_LINKS } from "../../constants/social";
-import { PROJECTS, isLive } from "../../constants/projects";
-import { DEVTOOLS } from "../../constants/devtools";
+import { isLive } from "../../constants/projects";
+import { useVitrine } from "../../hooks/useVitrine";
 import { openConsentPreferences } from "../../utils/consent";
 import LogoUnificando from "../../assets/img/LOGO_UNIFICANDO.svg";
 
@@ -11,9 +11,6 @@ const GITHUB_URL = "https://github.com/renatojuniordw";
 const AUTHOR_URL = "https://renatobezerra.com.br";
 
 // Só o que está no ar: itens desativados continuam visíveis na Home, não no rodapé.
-const products = PROJECTS.filter(isLive);
-const devtools = DEVTOOLS.filter(isLive);
-
 const linkCls =
   "inline-flex items-center min-h-[44px] lg:min-h-[32px] px-1.5 -mx-1.5 text-xs font-black uppercase tracking-widest hover:bg-[#ccff00] focus-visible:bg-[#ccff00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950 transition-colors";
 const iconCls =
@@ -30,6 +27,9 @@ const External: React.FC<{ href: string; children: React.ReactNode }> = ({ href,
 );
 
 export const Footer: React.FC = () => {
+  const vitrine = useVitrine();
+  const products = [...vitrine.projects, ...vitrine.servers].filter(isLive);
+  const devtools = vitrine.devtools.filter(isLive);
   return (
     <footer className="bg-white text-slate-950 pt-10 md:pt-14 pb-6 border-t-8 border-slate-950">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
